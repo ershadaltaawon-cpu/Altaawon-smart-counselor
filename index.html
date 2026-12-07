@@ -1362,8 +1362,22 @@
 
     @media print {
       body * { visibility: hidden; }
-      #printPoster, #printPoster * { visibility: visible; }
-      #printPoster {
+      body.print-schedule-mode #printScheduleArea,
+      body.print-schedule-mode #printScheduleArea * { visibility: visible; }
+      body.print-schedule-mode #printScheduleArea {
+        position: fixed;
+        inset: 0;
+        background: #fff;
+        display: block !important;
+        padding: 28px 34px;
+        direction: rtl;
+        text-align: right;
+        overflow: visible;
+        z-index: 99999;
+      }
+      body:not(.print-schedule-mode) #printPoster,
+      body:not(.print-schedule-mode) #printPoster * { visibility: visible; }
+      body:not(.print-schedule-mode) #printPoster {
         position: fixed;
         inset: 0;
         background: #fff;
@@ -1376,7 +1390,7 @@
       }
     }
 
-    #printPoster { display: none; }
+    #printPoster, #printScheduleArea { display: none; }
   </style>
 </head>
 <body>
@@ -1415,6 +1429,7 @@
       <button class="nav-pill" onclick="handleTopic('gov_unis')">🏛️ UOB وبوليتكنيك</button>
       <button class="nav-pill" onclick="handleTopic('private_unis')">🎓 الجامعات الخاصة (14)</button>
       <button class="nav-pill" onclick="handleTopic('career_world')">🧭 عالم المهن والميول</button>
+      <button class="nav-pill" onclick="handleTopic('brochure')">📄 نشرة سوق العمل</button>
       <button class="nav-pill" onclick="handleTopic('study_abroad')">✈️ الدراسة بالخارج</button>
       <button class="nav-pill" onclick="handleTopic('study_usa')">🇺🇸 الدراسة في أمريكا</button>
       <button class="nav-pill" onclick="handleTopic('community')">🤝 خدمة المجتمع</button>
@@ -1433,6 +1448,7 @@
         <button class="chip-btn" onclick="handleTopic('embassies')">منح السفارات بالبحرين</button>
         <button class="chip-btn" onclick="handleTopic('private_unis')">الجامعات الخاصة والتكاليف</button>
         <button class="chip-btn" onclick="handleTopic('study_usa')">خطوات وميزانية الدراسة في أمريكا</button>
+        <button class="chip-btn" onclick="handleTopic('brochure')">نشرة التخصصات وسوق العمل</button>
         <button class="chip-btn" onclick="handleTopic('quiz')">اختبار الميول السريع</button>
         <button class="chip-btn" onclick="handleTopic('teams_contact')">مراسلة المرشد عبر تيمز</button>
         <button class="chip-btn" onclick="handleTopic('credits')">الإشراف والإعداد والشكر</button>
@@ -1549,6 +1565,9 @@
       إشراف عام: أ. محمود عبدالحسين الإسكافي مدير المدرسة
     </p>
   </div>
+
+  <!-- Printable Study Schedule Area -->
+  <div id="printScheduleArea"></div>
 
   <script>
     const DEFAULT_CONFIG = {
@@ -1815,6 +1834,7 @@
           <button class="action-btn" onclick="handleTopic('gov_unis')">🏛️ ما تفاصيل جامعة البحرين وبوليتكنيك؟</button>
           <button class="action-btn" onclick="handleTopic('private_unis')">🎓 ما الجامعات الخاصة وتكاليفها؟</button>
           <button class="action-btn" onclick="handleTopic('career_world')">🧭 كيف أكتشف ميولي ومهنتي المناسبة؟</button>
+          <button class="action-btn" onclick="handleTopic('brochure')">📄 نشرة سوق العمل والتخصصات المطلوبة</button>
           <button class="action-btn" onclick="handleTopic('study_abroad')">✈️ ما ضوابط الدراسة خارج البحرين؟</button>
           <button class="action-btn" onclick="handleTopic('study_usa')">🇺🇸 كيف أستعد للدراسة وميزانيتها في أمريكا؟</button>
           <button class="action-btn" onclick="handleTopic('community')">🤝 كيف أنجز وأوثّق ساعات خدمة المجتمع؟</button>
@@ -2304,6 +2324,71 @@
       if (timelineEl) timelineEl.innerHTML = timelineHtml + courseSummaryHtml;
     }
 
+
+    function printStudySchedule(btn) {
+      const card = btn.closest('.planner-calc-card');
+      const printArea = document.getElementById('printScheduleArea');
+      if (!card || !printArea) return;
+
+      updateStudyPlanner(card);
+
+      const studyVal = card.querySelector('.pl-kpi-study')?.textContent || '';
+      const restVal = card.querySelector('.pl-kpi-rest')?.textContent || '';
+      const spanVal = card.querySelector('.pl-kpi-span')?.textContent || '';
+      const endVal = card.querySelector('.pl-kpi-end')?.textContent || '';
+      const timelineContent = card.querySelector('.pl-timeline')?.innerHTML || '';
+      const todayDate = new Date().toLocaleDateString('ar-BH', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+      });
+
+      printArea.innerHTML = `
+        <div style="border-bottom:3px solid #0f4c81; padding-bottom:12px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <h1 style="font-size:1.35rem; color:#093256; margin:0 0 4px;">📅 جدول تنظيم الوقت اليومي للمذاكرة والراحة</h1>
+            <p style="font-size:0.85rem; color:#475569; margin:0;">مكتب الإرشاد الأكاديمي والتوجيه المهني وخدمة المجتمع • مدرسة التعاون الثانوية للبنين</p>
+          </div>
+          <div style="text-align:left; font-size:0.8rem; color:#334155;">
+            <div><strong>التاريخ:</strong> ${todayDate}</div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin-bottom:14px;">
+          <div style="border:1px solid #cbd5e1; border-radius:10px; padding:8px; text-align:center; background:#f8fafc;">
+            <div style="font-size:0.95rem; font-weight:800; color:#093256;">${studyVal}</div>
+            <div style="font-size:0.74rem; color:#475569;">إجمالي وقت المذاكرة</div>
+          </div>
+          <div style="border:1px solid #cbd5e1; border-radius:10px; padding:8px; text-align:center; background:#f8fafc;">
+            <div style="font-size:0.95rem; font-weight:800; color:#0f766e;">${restVal}</div>
+            <div style="font-size:0.74rem; color:#475569;">إجمالي وقت الراحة</div>
+          </div>
+          <div style="border:1px solid #cbd5e1; border-radius:10px; padding:8px; text-align:center; background:#f8fafc;">
+            <div style="font-size:0.95rem; font-weight:800; color:#093256;">${spanVal}</div>
+            <div style="font-size:0.74rem; color:#475569;">المدة الكلية للجدول</div>
+          </div>
+          <div style="border:1px solid #cbd5e1; border-radius:10px; padding:8px; text-align:center; background:#f8fafc;">
+            <div style="font-size:0.95rem; font-weight:800; color:#093256;">${endVal}</div>
+            <div style="font-size:0.74rem; color:#475569;">وقت الانتهاء المتوقع</div>
+          </div>
+        </div>
+
+        <div class="schedule-timeline">${timelineContent}</div>
+
+        <div style="margin-top:18px; padding-top:10px; border-top:1px dashed #cbd5e1; font-size:0.78rem; color:#475569; text-align:center;">
+          مرشد التعاون الذكي • إعداد المرشد الأكاديمي والمهني: أ. عبدالنبي منصور محمد آل سعيد
+        </div>
+      `;
+
+      document.body.classList.add('print-schedule-mode');
+      const cleanup = () => {
+        document.body.classList.remove('print-schedule-mode');
+        window.removeEventListener('afterprint', cleanup);
+      };
+      window.addEventListener('afterprint', cleanup);
+      setTimeout(() => {
+        window.print();
+      }, 100);
+    }
+
     /* Interactive USA Annual Budget Calculator */
     function updateUsaBudget(card) {
       if (!card) return;
@@ -2567,6 +2652,9 @@
               </div>
 
               <div class="schedule-timeline pl-timeline"></div>
+              <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="action-btn solid" style="flex:1;" onclick="printStudySchedule(this)">🖨️ طباعة جدول تنظيم الوقت</button>
+              </div>
             </div>
 
             <div class="btn-grid">
@@ -2715,6 +2803,82 @@
 
         case 'private_unis':
           return renderPrivateUnisHtml('all');
+
+        case 'brochure':
+          return `
+            <div class="card-title">📄 نشرة إرشادية: بوصلة المستقبل (للطلبة وأولياء الأمور)</div>
+            <p style="font-size:0.84rem; margin-bottom:8px;">
+              <strong>مكتب الإرشاد الأكاديمي والتوجيه المهني وخدمة المجتمع</strong> — خلاصة مؤشرات سوق العمل المحلي والإقليمي لمساعدتك في اختيار تخصص جامعي واعد:
+            </p>
+
+            <div class="info-box">
+              <h4>📊 أولًا: حقائق وأرقام من سوق العمل البحريني</h4>
+              <ul class="clean-list">
+                <li><strong>التوجه نحو الاقتصاد الرقمي:</strong> يُتوقع أن تسهم القطاعات غير النفطية بنحو <strong>90%</strong> من الناتج المحلي بحلول 2030، مما يضاعف الطلب على المهارات التقنية والحديثة.</li>
+                <li><strong>فرص التوظيف والتدريب:</strong> تستهدف الخطط الوطنية توفير <strong>20,000</strong> وظيفة و<strong>10,000</strong> فرصة تدريبية سنويًا للكوادر البحرينية في القطاعات الواعدة.</li>
+                <li><strong>تنبيه حول التكدس الوظيفي:</strong> تشهد التخصصات التقليدية (مثل: <strong>المحاسبة التقليدية، الهندسة العامة والتصميم الداخلي، التخصصات التربوية، والآداب واللغات</strong>) قوائم انتظار طويلة لعدم ارتباطها بالمهارات الرقمية الحديثة.</li>
+              </ul>
+            </div>
+
+            <div class="card-title" style="margin-top:10px;">🎯 ثانيًا: القطاعات والتخصصات الأكثر طلبًا</div>
+            <div class="comp-table-wrap">
+              <table class="comp-table">
+                <thead>
+                  <tr>
+                    <th style="width:27%;">القطاع الواعد</th>
+                    <th style="width:45%;">أبرز التخصصات والمهن المطلوبة</th>
+                    <th style="width:28%;">متوسط الراتب الشهري</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>التقنية والذكاء الاصطناعي</strong></td>
+                    <td>هندسة البرمجيات، الأمن السيبراني، الحوسبة السحابية، علم وتحليل البيانات.</td>
+                    <td><strong>650 – 2,800</strong> د.ب</td>
+                  </tr>
+                  <tr>
+                    <td><strong>التكنولوجيا المالية (FinTech)</strong></td>
+                    <td>المدفوعات الرقمية، الامتثال ومكافحة غسل الأموال، إدارة المخاطر والاستثمار.</td>
+                    <td><strong>600 – 2,500</strong> د.ب</td>
+                  </tr>
+                  <tr>
+                    <td><strong>الرعاية الصحية</strong></td>
+                    <td>التمريض المتخصص (العناية الحرجة والطوارئ)، المختبرات الطبية، العلاج الطبيعي.</td>
+                    <td><strong>600 – 3,500+</strong> د.ب</td>
+                  </tr>
+                  <tr>
+                    <td><strong>الهندسة والطاقة واللوجستيات</strong></td>
+                    <td>الطاقة المتجددة، هندسة الصيانة والميكانيكا الصناعية، إدارة سلاسل الإمداد.</td>
+                    <td><strong>1,100 – 2,200</strong> د.ب</td>
+                  </tr>
+                  <tr>
+                    <td><strong>التجارة الإلكترونية والسياحة</strong></td>
+                    <td>التسويق الرقمي، تجربة المستخدم (UX)، إدارة الفعاليات والضيافة.</td>
+                    <td><strong>500 – 1,500</strong> د.ب</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="info-box teal" style="margin-top:10px;">
+              <h4>🌟 ثالثًا: 3 خطوات ذهبية لضمان التميز قبل التخرج</h4>
+              <ul class="clean-list">
+                <li><strong>1. ادمج تخصصك بالتقنية:</strong> اختيارك لتخصص كالإدارة أو المحاسبة أو الهندسة يصبح أكثر قوة وجاذبية لأصحاب العمل عند دمجه بمهارات <strong>تحليل البيانات أو الذكاء الاصطناعي</strong>.</li>
+                <li><strong>2. احصل على الشهادات الاحترافية:</strong> استثمر دعم صندوق العمل «تمكين» للحصول على شهادات معتمدة عالميًا أثناء الدراسة الجامعية (مثل: <strong>AWS</strong> في التقنية، <strong>CFA</strong> في المالية، <strong>PMP</strong> في إدارة المشاريع).</li>
+                <li><strong>3. طوّر مهاراتك الشخصية:</strong> إتقان <strong>اللغة الإنجليزية المهنية</strong>، والقدرة على حل المشكلات، والعمل بروح الفريق هي المعايير الحاسمة في المقابلات الوظيفية.</li>
+              </ul>
+            </div>
+
+            <div class="info-box accent">
+              <h4>👨‍👩‍👦 نصيحة لوليّ الأمر:</h4>
+              <p>ناقش ابنك في ميوله وقدراته، وادعمه في البحث عن التخصصات المتجددة بدلًا من الاقتصار على المسميات الوظيفية التقليدية؛ فوظائف المستقبل تُبنى على <strong>المهارة</strong> بقدر ما تُبنى على <strong>الشهادة</strong>.</p>
+            </div>
+
+            <div class="btn-grid">
+              <button class="action-btn solid" onclick="handleTopic('career_world')">🧭 استكشف عالم المهن والميول</button>
+              <button class="action-btn teams-btn" onclick="handleTopic('teams_contact')">💬 تواصل مع فريق الإرشاد عبر Teams</button>
+            </div>
+          `;
 
         case 'career_world':
           return `
@@ -3042,6 +3206,7 @@
         embassies: 'ما هي البعثات والمنح المقدمة من السفارات في البحرين؟',
         gov_unis: 'أريد روابط ومعلومات وتكاليف جامعة البحرين وبوليتكنيك البحرين',
         private_unis: 'أريد قائمة الجامعات الخاصة في البحرين مصنفة حسب التخصص وتكاليفها',
+        brochure: 'أريد قراءة نشرة بوصلة المستقبل للتخصصات وسوق العمل',
         career_world: 'أخبرني عن عالم المهن واختبارات الميول',
         quiz: 'أريد بدء مقياس الميول المهنية السريع',
         study_abroad: 'ما هي تعليمات وإرشادات الدراسة خارج البحرين؟',
@@ -3145,6 +3310,9 @@
       }
       if (q.includes('خارج') || q.includes('سفر') || q.includes('ابتعاث') || q.includes('معادل')) {
         return intro + getTopicResponse('study_abroad');
+      }
+      if (q.includes('نشرة') || q.includes('بوصلة') || q.includes('سوق العمل') || q.includes('تكدس') || q.includes('رواتب') || q.includes('أكثر طلب')) {
+        return intro + getTopicResponse('brochure');
       }
       if (q.includes('عالم المهن') || q.includes('مهن') || q.includes('وظيف')) {
         return intro + getTopicResponse('career_world');
