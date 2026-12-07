@@ -378,6 +378,473 @@
       font-weight: 700;
     }
 
+
+    /* Study Planner Calculator inside GPA / Achievement Plan Card */
+    .planner-calc-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 13px;
+      margin: 10px 0;
+    }
+
+    .planner-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 9px;
+      margin: 8px 0 10px;
+    }
+
+    .planner-field {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .planner-field label {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .planner-field input,
+    .planner-field select {
+      width: 100%;
+      padding: 6px 9px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.82rem;
+      background: #f8fafc;
+      color: var(--text);
+      outline: none;
+    }
+
+    .planner-field input:focus,
+    .planner-field select:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .planner-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .planner-kpi {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .planner-kpi-val {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .planner-kpi-lbl {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .planner-lessons-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin: 8px 0 10px;
+    }
+
+
+
+    .course-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 6px 0;
+    }
+
+    .track-f-btn {
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .track-f-btn.active {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+    }
+
+    .course-quick-pick {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.79rem;
+      background: #fff;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .planner-courses-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 10px;
+    }
+
+    .course-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--primary-dark);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .course-chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .course-chip .rem-c {
+      background: rgba(15, 23, 42, 0.12);
+      border-radius: 50%;
+      width: 16px;
+      height: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      line-height: 1;
+    }
+
+    .course-chip.active .rem-c {
+      background: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+
+    .custom-course-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .custom-course-row input {
+      flex: 1;
+      min-width: 150px;
+      padding: 6px 9px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.79rem;
+      background: #fff;
+    }
+
+    .lesson-count-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px 6px;
+    }
+
+    .cnt-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .cnt-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .cnt-val {
+      min-width: 20px;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .planner-lesson-row {
+      display: grid;
+      grid-template-columns: 1.15fr auto 1.05fr auto;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 8px;
+      padding: 6px;
+      background: #f8fafc;
+      border: 1px solid #eef2f6;
+      border-radius: 10px;
+    }
+
+    @media (max-width: 600px) {
+  
+
+    .course-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 6px 0;
+    }
+
+    .track-f-btn {
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .track-f-btn.active {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+    }
+
+    .course-quick-pick {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.79rem;
+      background: #fff;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .planner-courses-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 10px;
+    }
+
+    .course-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--primary-dark);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .course-chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .course-chip .rem-c {
+      background: rgba(15, 23, 42, 0.12);
+      border-radius: 50%;
+      width: 16px;
+      height: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      line-height: 1;
+    }
+
+    .course-chip.active .rem-c {
+      background: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+
+    .custom-course-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .custom-course-row input {
+      flex: 1;
+      min-width: 150px;
+      padding: 6px 9px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.79rem;
+      background: #fff;
+    }
+
+    .lesson-count-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px 6px;
+    }
+
+    .cnt-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .cnt-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .cnt-val {
+      min-width: 20px;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .planner-lesson-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      .planner-lesson-row .lesson-name-inp {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .planner-lesson-row input,
+    .planner-lesson-row select {
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.78rem;
+      background: #f8fafc;
+      color: var(--text);
+      width: 100%;
+    }
+
+    .remove-lesson-btn {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .remove-lesson-btn:hover {
+      background: #fecaca;
+    }
+
+    .schedule-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .slot-item {
+      border-radius: 11px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 0.81rem;
+    }
+
+    .slot-item.study-slot {
+      background: #eff6ff;
+      border-right: 4px solid var(--primary);
+    }
+
+    .slot-item.rest-slot {
+      background: #f0fdfa;
+      border-right: 4px solid var(--teal);
+    }
+
+    .slot-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      color: var(--primary-dark);
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .slot-item.rest-slot .slot-head {
+      color: #0f766e;
+    }
+
+    .slot-badge {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      background: rgba(15, 76, 129, 0.12);
+      color: var(--primary-dark);
+    }
+
+    .slot-item.rest-slot .slot-badge {
+      background: rgba(13, 148, 136, 0.14);
+      color: #0f766e;
+    }
+
+    .slot-detail {
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.48;
+    }
+
     /* Budget Calculator inside Study USA Card */
     .budget-calc-card {
       background: #f8fafc;
@@ -942,7 +1409,7 @@
     <!-- Quick Navigation Ribbon -->
     <nav class="nav-ribbon" aria-label="الأقسام الرئيسية">
       <button class="nav-pill" onclick="handleTopic('tracks')">📚 المسارات الثانوية</button>
-      <button class="nav-pill" onclick="handleTopic('gpa')">🧮 حاسبة المعدل</button>
+      <button class="nav-pill" onclick="handleTopic('gpa')">📈 خطة التحصيل والمعدل</button>
       <button class="nav-pill" onclick="handleTopic('scholarships')">🏅 البعثات والمنح</button>
       <button class="nav-pill" onclick="handleTopic('embassies')">🌐 منح السفارات</button>
       <button class="nav-pill" onclick="handleTopic('gov_unis')">🏛️ UOB وبوليتكنيك</button>
@@ -1336,7 +1803,7 @@
         <p>يسعدنا خدمتك في <strong>مكتب الإرشاد الأكاديمي والمهني وخدمة المجتمع</strong> بمدرسة التعاون الثانوية للبنين. اختر أحد المحاور التالية أو اكتب استفسارك مباشرة:</p>
         <div class="btn-grid">
           <button class="action-btn" onclick="handleTopic('tracks')">📚 المسارات الثانوية والتخصصات</button>
-          <button class="action-btn" onclick="handleTopic('gpa')">🧮 حاسبة المعدل وتحسينه</button>
+          <button class="action-btn" onclick="handleTopic('gpa')">📈 خطة رفع التحصيل ومؤقت المذاكرة</button>
           <button class="action-btn" onclick="handleTopic('scholarships')">🏅 البعثات والمنح الدراسية</button>
           <button class="action-btn" onclick="handleTopic('embassies')">🌐 منح وبعثات السفارات</button>
           <button class="action-btn" onclick="handleTopic('gov_unis')">🏛️ جامعة البحرين وبوليتكنيك</button>
@@ -1408,6 +1875,423 @@
           card.classList.add('hidden');
         }
       });
+    }
+
+
+    /* Interactive Daily Study & Rest Time Calculator (3 - 4 Hours) */
+    function formatMinutesToClock(totalMinsFromMidnight) {
+      const normalized = ((totalMinsFromMidnight % 1440) + 1440) % 1440;
+      const h24 = Math.floor(normalized / 60);
+      const mins = Math.floor(normalized % 60);
+      const period = h24 >= 12 ? 'م' : 'ص';
+      let h12 = h24 % 12;
+      if (h12 === 0) h12 = 12;
+      return `${String(h12).padStart(2, '0')}:${String(mins).padStart(2, '0')} ${period}`;
+    }
+
+    function parseClockToMinutes(timeStr) {
+      if (!timeStr || !timeStr.includes(':')) return 16 * 60;
+      const [h, m] = timeStr.split(':').map(Number);
+      if (Number.isNaN(h) || Number.isNaN(m)) return 16 * 60;
+      return (h * 60) + m;
+    }
+
+    const ALTAWON_CALCULATOR_COURSES = [{"name": "اللغة العربية (عرب 101 / 201)", "cat": "common", "catLabel": "مشتركة"}, {"name": "اللغة الإنجليزية (إنج 101 / 201)", "cat": "common", "catLabel": "مشتركة"}, {"name": "التربية الإسلامية (دين 101 / 201)", "cat": "common", "catLabel": "مشتركة"}, {"name": "التربية للمواطنة وحقوق الإنسان (وطن 101 / 202)", "cat": "common", "catLabel": "مشتركة"}, {"name": "الرياضيات (ريض 101 / 102)", "cat": "common", "catLabel": "مشتركة"}, {"name": "العلوم الحياتية / الأحياء (حيا 102)", "cat": "common", "catLabel": "مشتركة"}, {"name": "الكيمياء (كيم 102)", "cat": "common", "catLabel": "مشتركة"}, {"name": "الفيزياء (فيز 102)", "cat": "common", "catLabel": "مشتركة"}, {"name": "تقنية المعلومات / الحاسوب (حاس 101)", "cat": "common", "catLabel": "مشتركة"}, {"name": "المهارات الحياتية والأسرية (أسر 101)", "cat": "common", "catLabel": "مشتركة"}, {"name": "التربية البدنية والصحية (بدن 101 / 201)", "cat": "common", "catLabel": "مشتركة"}, {"name": "ريض 151 / ريض 251 (الجبر وحساب المثلثات / التفاضل)", "cat": "sci", "catLabel": "علمي"}, {"name": "ريض 261 / ريض 361 (الهندسة والتحليل / الاحتمالات)", "cat": "sci", "catLabel": "علمي"}, {"name": "فيز 211 / فيز 212 (الميكانيكا والكهرباء والمغناطيسية)", "cat": "sci", "catLabel": "علمي"}, {"name": "فيز 313 / فيز 314 (الموجات والبصريات والفيزياء الحديثة)", "cat": "sci", "catLabel": "علمي"}, {"name": "كيم 211 / كيم 212 (الكيمياء العامة والعضوية)", "cat": "sci", "catLabel": "علمي"}, {"name": "كيم 313 / كيم 314 (الكيمياء التحليلية والكهربائية)", "cat": "sci", "catLabel": "علمي"}, {"name": "حيا 211 / حيا 212 (علم الخلية والوراثة)", "cat": "sci", "catLabel": "علمي"}, {"name": "حيا 313 / حيا 314 (تشريح وفسيولوجيا الإنسان والبيئة)", "cat": "sci", "catLabel": "علمي"}, {"name": "حسب 111 / حسب 211 (مبادئ المحاسبة والمحاسبة المالية)", "cat": "biz", "catLabel": "تجاري"}, {"name": "قصد 111 / قصد 211 (مبادئ الاقتصاد الجزئي والكلي)", "cat": "biz", "catLabel": "تجاري"}, {"name": "إدر 111 / إدر 211 (مبادئ الإدارة والموارد البشرية)", "cat": "biz", "catLabel": "تجاري"}, {"name": "سوق 111 / سوق 211 (مبادئ التسويق والتجارة الإلكترونية)", "cat": "biz", "catLabel": "تجاري"}, {"name": "مال 211 / مال 311 (التمويل والأسواق المالية)", "cat": "biz", "catLabel": "تجاري"}, {"name": "ريض 161 / ريض 262 (الرياضيات المالية والإحصاء التجاري)", "cat": "biz", "catLabel": "تجاري"}, {"name": "أعمال 311 (ريادة الأعمال ومشروع التخرج التجاري)", "cat": "biz", "catLabel": "تجاري"}, {"name": "عرب 211 / عرب 311 (النحو والصرف والبلاغة)", "cat": "lit", "catLabel": "أدبي"}, {"name": "أدب 211 / أدب 311 (الأدب العربي والنصوص والمطالعة)", "cat": "lit", "catLabel": "أدبي"}, {"name": "إنج 202 / إنج 301 (اللغة الإنجليزية المتقدمة والكتابة)", "cat": "lit", "catLabel": "أدبي"}, {"name": "تار 211 / تار 311 (التاريخ الحديث والمعاصر وتاريخ البحرين)", "cat": "lit", "catLabel": "أدبي"}, {"name": "جغر 211 / جغر 311 (الجغرافيا الطبيعية والبشرية والاقتصادية)", "cat": "lit", "catLabel": "أدبي"}, {"name": "علم 211 / نفس 211 (علم الاجتماع وعلم النفس)", "cat": "lit", "catLabel": "أدبي"}, {"name": "هند 101 / هند 201 (الرسم الهندسي والتصميم بمساعدة الحاسوب)", "cat": "tech", "catLabel": "فني ومهني"}, {"name": "كهرب 111 / إلكتر 211 (الدوائر الكهربائية والإلكترونيات)", "cat": "tech", "catLabel": "فني ومهني"}, {"name": "ميك 111 / ميك 211 (الميكانيكا التطبيقية والورش الهندسية)", "cat": "tech", "catLabel": "فني ومهني"}, {"name": "حاس 211 / برمج 311 (البرمجة وقواعد البيانات والشبكات)", "cat": "tech", "catLabel": "فني ومهني"}, {"name": "سلام 101 (الصحة والسلامة المهنية وتطبيقات السوق)", "cat": "tech", "catLabel": "فني ومهني"}];
+
+    function getFilteredCourses(card) {
+      const box = card.querySelector('.planner-lessons-box');
+      const track = box?.dataset.activeTrack || 'all';
+      const customChips = Array.from(card.querySelectorAll('.planner-courses-bar .course-chip[data-custom="1"]')).map(c => ({
+        name: c.dataset.course,
+        cat: 'custom',
+        catLabel: 'مضاف'
+      }));
+      const all = [...ALTAWON_CALCULATOR_COURSES, ...customChips];
+      if (track === 'all') return all;
+      return all.filter(c => c.cat === track || c.cat === 'custom');
+    }
+
+    function getAvailableCourses(card) {
+      const names = ALTAWON_CALCULATOR_COURSES.map(c => c.name);
+      const customNames = Array.from(card.querySelectorAll('.planner-courses-bar .course-chip[data-custom="1"]'))
+        .map(c => c.dataset.course);
+      const merged = [...names, ...customNames];
+      return merged.length > 0 ? merged : ['الرياضيات (ريض 101 / 102)'];
+    }
+
+    function renderCourseChipsAndDropdown(card) {
+      const box = card.querySelector('.planner-lessons-box');
+      const bar = card.querySelector('.planner-courses-bar');
+      const pick = card.querySelector('.course-quick-pick');
+      const badge = card.querySelector('.pl-course-total-badge');
+      if (!box || !bar) return;
+
+      const activeSubjects = new Set(
+        Array.from(card.querySelectorAll('.planner-lesson-row .lesson-sub-sel')).map(s => s.value)
+      );
+      const filtered = getFilteredCourses(card);
+
+      if (badge) {
+        badge.textContent = `${filtered.length} مقرر معروض (من ${getAvailableCourses(card).length})`;
+      }
+
+      if (pick) {
+        pick.innerHTML =
+          '<option value="">-- اختر مقررًا محددًا من القائمة الكاملة لإضافته --</option>' +
+          filtered.map(c => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)} [${c.catLabel}]</option>`).join('');
+      }
+
+      bar.innerHTML = filtered.map(c => {
+        const isActive = activeSubjects.has(c.name) ? 'active' : '';
+        const isCustom = c.cat === 'custom' ? '1' : '0';
+        return `<button type="button" class="course-chip ${isActive}" data-course="${escapeHtml(c.name)}" data-custom="${isCustom}" onclick="toggleCourseChip(this)">${escapeHtml(c.name)}</button>`;
+      }).join('');
+    }
+
+    function handleCourseTrackFilter(event) {
+      const btn = event.target.closest('.track-f-btn');
+      if (!btn) return;
+      const card = btn.closest('.planner-calc-card');
+      const box = btn.closest('.planner-lessons-box');
+      if (!card || !box) return;
+
+      box.dataset.activeTrack = btn.dataset.track || 'all';
+      box.querySelectorAll('.track-f-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderCourseChipsAndDropdown(card);
+    }
+
+    function quickPickCourseToPlan(sel) {
+      const courseName = sel.value;
+      if (!courseName) return;
+      const card = sel.closest('.planner-calc-card');
+      if (!card) return;
+      const existingRow = Array.from(card.querySelectorAll('.planner-lesson-row .lesson-sub-sel'))
+        .find(s => s.value === courseName);
+      if (existingRow) {
+        const row = existingRow.closest('.planner-lesson-row');
+        const plusBtn = row?.querySelector('.cnt-btn:last-of-type');
+        if (plusBtn) stepLessonCount(plusBtn, 1);
+      } else {
+        addPlannerLesson(card.querySelector('.planner-lessons-box'), courseName, 1, 'high');
+      }
+      sel.value = '';
+    }
+
+    function syncCourseSelects(card, defaults = []) {
+      const courses = getAvailableCourses(card);
+      const rows = Array.from(card.querySelectorAll('.planner-lesson-row'));
+      rows.forEach((row, idx) => {
+        const sel = row.querySelector('.lesson-sub-sel');
+        if (!sel) return;
+        const prevVal = sel.value || defaults[idx] || courses[idx % courses.length];
+        sel.innerHTML = courses
+          .map(c => `<option value="${escapeHtml(c)}" ${c === prevVal ? 'selected' : ''}>${escapeHtml(c)}</option>`)
+          .join('');
+        if (!courses.includes(sel.value)) {
+          sel.value = courses[idx % courses.length];
+        }
+      });
+    }
+
+    function syncChipStatesWithRows(card) {
+      const activeSubjects = new Set(
+        Array.from(card.querySelectorAll('.planner-lesson-row .lesson-sub-sel')).map(s => s.value)
+      );
+      card.querySelectorAll('.planner-courses-bar .course-chip').forEach(chip => {
+        if (activeSubjects.has(chip.dataset.course)) {
+          chip.classList.add('active');
+        } else {
+          chip.classList.remove('active');
+        }
+      });
+    }
+
+    function addCustomCourse(btn) {
+      const card = btn.closest('.planner-calc-card');
+      if (!card) return;
+      const inp = card.querySelector('.pl-new-course-inp');
+      const bar = card.querySelector('.planner-courses-bar');
+      if (!inp || !bar) return;
+
+      const courseName = inp.value.trim();
+      if (!courseName) return;
+
+      const existsInPool = getAvailableCourses(card).includes(courseName);
+      if (!existsInPool) {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'course-chip active';
+        chip.dataset.course = courseName;
+        chip.dataset.custom = '1';
+        chip.setAttribute('onclick', 'toggleCourseChip(this)');
+        chip.textContent = courseName;
+        bar.appendChild(chip);
+      }
+
+      inp.value = '';
+      syncCourseSelects(card);
+      renderCourseChipsAndDropdown(card);
+
+      const hasRow = Array.from(card.querySelectorAll('.lesson-sub-sel')).some(s => s.value === courseName);
+      if (!hasRow) {
+        addPlannerLesson(card.querySelector('.planner-lessons-box'), courseName, 1, 'med');
+      } else {
+        updateStudyPlanner(card);
+      }
+    }
+
+    function toggleCourseChip(chip) {
+      const card = chip.closest('.planner-calc-card');
+      if (!card) return;
+      const courseName = chip.dataset.course;
+      const rows = Array.from(card.querySelectorAll('.planner-lesson-row'));
+      const matchingRow = rows.find(r => r.querySelector('.lesson-sub-sel')?.value === courseName);
+
+      if (matchingRow) {
+        if (rows.length <= 1) return;
+        matchingRow.remove();
+      } else {
+        addPlannerLesson(card.querySelector('.planner-lessons-box'), courseName, 1, 'med');
+        return;
+      }
+
+      syncCourseSelects(card);
+      renderCourseChipsAndDropdown(card);
+      updateStudyPlanner(card);
+    }
+
+    function stepLessonCount(btn, delta) {
+      const wrap = btn.closest('.lesson-count-wrap');
+      const card = btn.closest('.planner-calc-card');
+      if (!wrap || !card) return;
+      const inp = wrap.querySelector('.lesson-cnt-inp');
+      const lbl = wrap.querySelector('.cnt-val');
+      const cur = parseInt(inp?.value || '1', 10);
+      const next = Math.max(1, Math.min(12, cur + delta));
+      if (inp) inp.value = String(next);
+      if (lbl) lbl.textContent = String(next);
+      updateStudyPlanner(card);
+    }
+
+    function addPlannerLesson(triggerEl, presetCourse = null, presetCount = 1, presetPrio = 'med') {
+      const card = triggerEl.closest('.planner-calc-card');
+      if (!card) return;
+      const list = card.querySelector('.pl-lessons-list');
+      if (!list) return;
+
+      const courses = getAvailableCourses(card);
+      const chosenCourse = presetCourse || courses[list.children.length % courses.length];
+
+      const row = document.createElement('div');
+      row.className = 'planner-lesson-row';
+      row.innerHTML = `
+        <select class="lesson-sub-sel">
+          ${courses.map(c => `<option value="${escapeHtml(c)}" ${c === chosenCourse ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}
+        </select>
+        <div class="lesson-count-wrap" title="عدد الدروس المراد مذاكرتها في هذا المقرر">
+          <button type="button" class="cnt-btn" onclick="stepLessonCount(this, -1)">-</button>
+          <span class="cnt-val">${presetCount}</span>
+          <input type="hidden" class="lesson-cnt-inp" value="${presetCount}" />
+          <button type="button" class="cnt-btn" onclick="stepLessonCount(this, 1)">+</button>
+          <span style="font-size:0.72rem; color:var(--muted);">درس</span>
+        </div>
+        <select class="lesson-prio-sel">
+          <option value="high" ${presetPrio === 'high' ? 'selected' : ''}>أولوية عالية</option>
+          <option value="med" ${presetPrio === 'med' ? 'selected' : ''}>أولوية متوسطة</option>
+          <option value="low" ${presetPrio === 'low' ? 'selected' : ''}>مراجعة / خفيف</option>
+        </select>
+        <button type="button" class="remove-lesson-btn" onclick="removePlannerLesson(this)" title="حذف السطر">✕</button>
+      `;
+      list.appendChild(row);
+      renderCourseChipsAndDropdown(card);
+      updateStudyPlanner(card);
+    }
+
+    function removePlannerLesson(btn) {
+      const card = btn.closest('.planner-calc-card');
+      const list = btn.closest('.pl-lessons-list');
+      if (!list) return;
+      if (list.children.length <= 1) {
+        const cntInp = list.querySelector('.lesson-cnt-inp');
+        const cntLbl = list.querySelector('.cnt-val');
+        if (cntInp) cntInp.value = '1';
+        if (cntLbl) cntLbl.textContent = '1';
+      } else {
+        btn.closest('.planner-lesson-row')?.remove();
+      }
+      if (card) {
+        renderCourseChipsAndDropdown(card);
+        updateStudyPlanner(card);
+      }
+    }
+
+    function updateStudyPlanner(card) {
+      if (!card) return;
+      if (!card.dataset.initializedCourses) {
+        syncCourseSelects(card, [
+          'ريض 151 / ريض 251 (الجبر وحساب المثلثات / التفاضل)',
+          'فيز 211 / فيز 212 (الميكانيكا والكهرباء والمغناطيسية)',
+          'حسب 111 / حسب 211 (مبادئ المحاسبة والمحاسبة المالية)',
+          'اللغة العربية (عرب 101 / 201)'
+        ]);
+        renderCourseChipsAndDropdown(card);
+        card.dataset.initializedCourses = '1';
+      }
+
+      const totalHours = parseFloat(card.querySelector('.pl-total-hours')?.value || '3.5');
+      const totalStudyMins = Math.round(totalHours * 60);
+      const startMins = parseClockToMinutes(card.querySelector('.pl-start-time')?.value || '16:00');
+      const blockLen = parseInt(card.querySelector('.pl-study-block')?.value || '50', 10);
+      const restLen = parseInt(card.querySelector('.pl-rest-block')?.value || '10', 10);
+
+      const segments = [];
+      let remainingStudy = totalStudyMins;
+      while (remainingStudy > 0) {
+        const curStudy = Math.min(blockLen, remainingStudy);
+        segments.push({ type: 'study', mins: curStudy });
+        remainingStudy -= curStudy;
+        if (remainingStudy > 0) {
+          segments.push({ type: 'rest', mins: restLen });
+        }
+      }
+
+      const totalRestMins = segments
+        .filter(s => s.type === 'rest')
+        .reduce((acc, s) => acc + s.mins, 0);
+      const totalSpanMins = totalStudyMins + totalRestMins;
+      const endClock = formatMinutesToClock(startMins + totalSpanMins);
+
+      const prioWeight = { high: 3, med: 2, low: 1 };
+      const prioLabel = { high: 'أولوية عالية', med: 'أولوية متوسطة', low: 'مراجعة' };
+      const rawItems = Array.from(card.querySelectorAll('.planner-lesson-row')).map((row, idx) => {
+        const subject = row.querySelector('.lesson-sub-sel')?.value || 'مقرر دراسي';
+        const lessonCount = Math.max(1, parseInt(row.querySelector('.lesson-cnt-inp')?.value || '1', 10));
+        const prio = row.querySelector('.lesson-prio-sel')?.value || 'med';
+        const weightPerLesson = prioWeight[prio] || 2;
+        return {
+          subject,
+          lessonCount,
+          prio,
+          weightPerLesson,
+          totalWeight: lessonCount * weightPerLesson,
+          idx
+        };
+      });
+
+      const activeItems = rawItems.length > 0
+        ? rawItems
+        : [{ subject: 'الرياضيات', lessonCount: 2, prio: 'med', weightPerLesson: 2, totalWeight: 4, idx: 0 }];
+
+      const sortedItems = [...activeItems].sort((a, b) => (b.weightPerLesson - a.weightPerLesson) || (a.idx - b.idx));
+      const expandedLessons = [];
+      sortedItems.forEach(item => {
+        for (let d = 1; d <= item.lessonCount; d += 1) {
+          expandedLessons.push({
+            subject: item.subject,
+            lessonNum: d,
+            totalLessonsInCourse: item.lessonCount,
+            label: `${item.subject} — الدرس (${d} من ${item.lessonCount})`,
+            prio: item.prio,
+            weight: item.weightPerLesson
+          });
+        }
+      });
+
+      const totalLessonWeight = expandedLessons.reduce((sum, l) => sum + l.weight, 0) || 1;
+      let allocatedMins = 0;
+      const lessonPlans = expandedLessons.map((les, i) => {
+        let mins = i === expandedLessons.length - 1
+          ? Math.max(5, totalStudyMins - allocatedMins)
+          : Math.max(5, Math.round((totalStudyMins * les.weight) / totalLessonWeight));
+        if (i < expandedLessons.length - 1 && allocatedMins + mins > totalStudyMins - 5 * (expandedLessons.length - 1 - i)) {
+          mins = Math.max(5, totalStudyMins - allocatedMins - 5 * (expandedLessons.length - 1 - i));
+        }
+        allocatedMins += mins;
+        return { ...les, mins };
+      });
+
+      const totalLessonsCount = expandedLessons.length;
+
+      let lessonCursor = 0;
+      let lessonRemaining = lessonPlans[0]?.mins || 0;
+      let clockCursor = startMins;
+      let studyIdx = 0;
+      let restIdx = 0;
+
+      const timelineHtml = segments.map(seg => {
+        const slotStart = clockCursor;
+        const slotEnd = clockCursor + seg.mins;
+        clockCursor = slotEnd;
+
+        if (seg.type === 'study') {
+          studyIdx += 1;
+          const assignedParts = [];
+          let needed = seg.mins;
+
+          while (needed > 0 && lessonCursor < lessonPlans.length) {
+            const curLes = lessonPlans[lessonCursor];
+            const take = Math.min(needed, lessonRemaining);
+            assignedParts.push(`${curLes.label} (${take} د)`);
+            needed -= take;
+            lessonRemaining -= take;
+
+            if (lessonRemaining <= 0) {
+              lessonCursor += 1;
+              lessonRemaining = lessonPlans[lessonCursor]?.mins || 0;
+            }
+          }
+
+          if (assignedParts.length === 0) {
+            assignedParts.push('مراجعة وحل أسئلة إضافية');
+          }
+
+          return `
+            <div class="slot-item study-slot">
+              <div class="slot-head">
+                <span>📘 جلسة مذاكرة #${studyIdx}: ${formatMinutesToClock(slotStart)} – ${formatMinutesToClock(slotEnd)}</span>
+                <span class="slot-badge">${seg.mins} دقيقة مذاكرة</span>
+              </div>
+              <div class="slot-detail">${assignedParts.join(' • ')}</div>
+            </div>
+          `;
+        } else {
+          restIdx += 1;
+          return `
+            <div class="slot-item rest-slot">
+              <div class="slot-head">
+                <span>🌿 فترة راحة #${restIdx}: ${formatMinutesToClock(slotStart)} – ${formatMinutesToClock(slotEnd)}</span>
+                <span class="slot-badge">${seg.mins} دقيقة راحة</span>
+              </div>
+              <div class="slot-detail">ابتعد عن الشاشات، تحرك قليلًا، واشرب ماءً لتجديد التركيز قبل الجلسة التالية.</div>
+            </div>
+          `;
+        }
+      }).join('');
+
+      const courseSummaryHtml = `
+        <div class="info-box" style="margin-top:8px; margin-bottom:0;">
+          <h4>🎯 توزيع المقررات والدروس (${totalLessonsCount} درس في ${totalStudyMins} دقيقة مذاكرة):</h4>
+          <p>${activeItems.map(it => {
+            const sumMins = lessonPlans
+              .filter(lp => lp.subject === it.subject && lp.prio === it.prio)
+              .reduce((a, b) => a + b.mins, 0);
+            return `<strong>${escapeHtml(it.subject)}</strong>: ${it.lessonCount} درس (${sumMins} د) [${prioLabel[it.prio]}]`;
+          }).join(' | ')}</p>
+        </div>
+      `;
+
+      const kpiStudy = card.querySelector('.pl-kpi-study');
+      const kpiRest = card.querySelector('.pl-kpi-rest');
+      const kpiSpan = card.querySelector('.pl-kpi-span');
+      const kpiEnd = card.querySelector('.pl-kpi-end');
+      const timelineEl = card.querySelector('.pl-timeline');
+
+      if (kpiStudy) kpiStudy.textContent = `${totalStudyMins} د (${totalLessonsCount} درس)`;
+      if (kpiRest) kpiRest.textContent = `${totalRestMins} د`;
+      if (kpiSpan) kpiSpan.textContent = `${(totalSpanMins / 60).toFixed(1).replace('.0', '')} ساعة`;
+      if (kpiEnd) kpiEnd.textContent = endClock;
+      if (timelineEl) timelineEl.innerHTML = timelineHtml + courseSummaryHtml;
     }
 
     /* Interactive USA Annual Budget Calculator */
@@ -1495,19 +2379,189 @@
 
         case 'gpa':
           return `
-            <div class="card-title">🧮 حاسبة المعدل الفصلي والتراكمي</div>
-            <p style="font-size:0.85rem;">يمكنك حساب معدلك الفصلي والتراكمي بدقة ومعرفة تأثير المقررات الاختيارية ومقررات تحسين المعدل عبر <strong>حاسبة التعاون الإلكترونية</strong>:</p>
+            <div class="card-title">📈 خطة رفع التحصيل الدراسي وحاسبة المعدل</div>
+            <p style="font-size:0.84rem;">ابدأ بتطبيق <strong>إرشادات رفع التحصيل</strong> أولًا، ثم اضبط <strong>آلة تنظيم الوقت اليومية (3 – 4 ساعات متفاوتة)</strong> لتحديد أوقات المذاكرة والراحة وتوزيع دروسك تلقائيًا:</p>
+
             <div class="info-box teal">
-              <h4>💡 إرشادات تحسين المعدل:</h4>
+              <h4>📌 أولًا: إرشادات عملية لرفع التحصيل الدراسي</h4>
               <ul class="clean-list">
-                <li>التركيز على المقررات ذات الساعات المعتمدة الأعلى (4 ساعات) لرفع المعدل التراكمي بسرعة.</li>
-                <li>متابعة إعلانات المدرسة حول مواعيد تسجيل مقررات التحسين في بداية كل فصل دراسي.</li>
-                <li>الاستفادة من حصص التقوية وبرامج الدعم الأكاديمي في المكتب.</li>
+                <li><strong>مبدأ الأولوية والأثر:</strong> ابدأ بالمقررات ذات الساعات المعتمدة الأعلى (4 ساعات) أو المواد التي تحتاج تعزيزًا، ثم انتقل للمواد الأخف.</li>
+                <li><strong>التعلم النشط بدل القراءة الصامتة:</strong> لخّص الفكرة بعد كل فقرة، وحل أسئلة وتدريبات دون النظر إلى الكتاب لاختبار الفهم الحقيقي.</li>
+                <li><strong>راحة ذهنية حقيقية:</strong> افصل تمامًا عن الجوال والمشتتات أثناء فترات الراحة، واجعلها لتمديد الجسم أو شرب الماء أو أخذ نفس عميق.</li>
+                <li><strong>متابعة المعدل والتحسين:</strong> راجع معدلك الفصلي والتراكمي بانتظام واستفد من حصص التقوية ومقررات التحسين في بداية الفصل.</li>
               </ul>
             </div>
+
+            <div class="planner-calc-card" oninput="updateStudyPlanner(this)" onchange="updateStudyPlanner(this)">
+              <div class="card-title" style="margin-bottom:6px;">⏱️ آلة تنظيم الوقت اليومية للمذاكرة والراحة (3 – 4 ساعات)</div>
+              <p style="font-size:0.78rem; color:var(--muted); margin-bottom:8px;">
+                اختر المدة الإجمالية للمذاكرة اليومية (من <strong>3 ساعات إلى 4 ساعات</strong> حسب رغبتك)، وحدد وقت البداية ومدة المذاكرة والراحة، ثم أضف دروسك ليحسب لك النظام الجدول الزمني الكامل تلقائيًا:
+              </p>
+
+              <div class="planner-grid-2">
+                <div class="planner-field">
+                  <label>إجمالي ساعات المذاكرة اليومية:</label>
+                  <select class="pl-total-hours">
+                    <option value="3">3 ساعات (180 دقيقة)</option>
+                    <option value="3.5" selected>3.5 ساعات (210 دقائق)</option>
+                    <option value="4">4 ساعات (240 دقيقة)</option>
+                  </select>
+                </div>
+                <div class="planner-field">
+                  <label>وقت بدء المذاكرة اليومية:</label>
+                  <input type="time" class="pl-start-time" value="16:00" />
+                </div>
+                <div class="planner-field">
+                  <label>مدة جلسة المذاكرة الواحدة:</label>
+                  <select class="pl-study-block">
+                    <option value="45">45 دقيقة مذاكرة</option>
+                    <option value="50" selected>50 دقيقة مذاكرة</option>
+                    <option value="60">60 دقيقة مذاكرة</option>
+                  </select>
+                </div>
+                <div class="planner-field">
+                  <label>مدة فترة الراحة بين الجلسات:</label>
+                  <select class="pl-rest-block">
+                    <option value="10" selected>10 دقائق راحة</option>
+                    <option value="15">15 دقيقة راحة</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="planner-lessons-box" data-active-track="all">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px; flex-wrap:wrap; gap:6px;">
+                  <strong style="font-size:0.82rem; color:var(--primary-dark);">1️⃣ اختر المقررات من حاسبة التعاون أو أضف مقررًا:</strong>
+                  <span class="pl-course-total-badge" style="font-size:0.72rem; color:var(--primary); font-weight:700;">37 مقررًا متاحًا</span>
+                </div>
+
+                <div class="course-filter-bar" onclick="handleCourseTrackFilter(event)">
+                  <button type="button" class="track-f-btn active" data-track="all">جميع المقررات</button>
+                  <button type="button" class="track-f-btn" data-track="common">مشتركة</button>
+                  <button type="button" class="track-f-btn" data-track="sci">العلمي</button>
+                  <button type="button" class="track-f-btn" data-track="biz">التجاري</button>
+                  <button type="button" class="track-f-btn" data-track="lit">الأدبي</button>
+                  <button type="button" class="track-f-btn" data-track="tech">الفني والمهني</button>
+                </div>
+
+                <select class="course-quick-pick" onchange="quickPickCourseToPlan(this)" title="اختر مقررًا من القائمة الكاملة لإضافته مباشرة إلى خطة المذاكرة">
+                  <option value="">-- اختر مقررًا محددًا من القائمة الكاملة لإضافته --</option>
+                </select>
+
+                <div class="planner-courses-bar">
+                  <button type="button" class="course-chip active" data-course="الرياضيات" onclick="toggleCourseChip(this)">الرياضيات <span class="rem-c" onclick="event.stopPropagation(); deleteCourseFromPool(this)">×</span></button>
+                  <button type="button" class="course-chip active" data-course="الفيزياء" onclick="toggleCourseChip(this)">الفيزياء <span class="rem-c" onclick="event.stopPropagation(); deleteCourseFromPool(this)">×</span></button>
+                  <button type="button" class="course-chip active" data-course="الكيمياء" onclick="toggleCourseChip(this)">الكيمياء <span class="rem-c" onclick="event.stopPropagation(); deleteCourseFromPool(this)">×</span></button>
+                  <button type="button" class="course-chip" data-course="الأحياء" onclick="toggleCourseChip(this)">الأحياء <span class="rem-c" onclick="event.stopPropagation(); deleteCourseFromPool(this)">×</span></button>
+                  <button type="button" class="course-chip active" data-course="اللغة العربية" onclick="toggleCourseChip(this)">اللغة العربية <span class="rem-c" onclick="event.stopPropagation(); deleteCourseFromPool(this)">×</span></button>
+                  <button type="button" class="course-chip" data-course="اللغة الإنجليزية" onclick="toggleCourseChip(this)">اللغة الإنجليزية <span class="rem-c" onclick="event.stopPropagation(); deleteCourseFromPool(this)">×</span></button>
+                  <button type="button" class="course-chip" data-course="المحاسبة والإدارة" onclick="toggleCourseChip(this)">المحاسبة والإدارة <span class="rem-c" onclick="event.stopPropagation(); deleteCourseFromPool(this)">×</span></button>
+                  <button type="button" class="course-chip" data-course="الدراسات الاجتماعية" onclick="toggleCourseChip(this)">الدراسات الاجتماعية <span class="rem-c" onclick="event.stopPropagation(); deleteCourseFromPool(this)">×</span></button>
+                  <button type="button" class="course-chip" data-course="تقنية المعلومات" onclick="toggleCourseChip(this)">تقنية المعلومات <span class="rem-c" onclick="event.stopPropagation(); deleteCourseFromPool(this)">×</span></button>
+                </div>
+
+                <div class="custom-course-row">
+                  <input type="text" class="pl-new-course-inp" placeholder="أضف اسم مقرر جديد (مثال: تفاضل وتكامل أو اقتصاد)..." />
+                  <button type="button" class="action-btn" style="padding:5px 10px; font-size:0.75rem;" onclick="addCustomCourse(this)">+ إضافة مقرر</button>
+                </div>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px; flex-wrap:wrap; gap:6px;">
+                  <strong style="font-size:0.82rem; color:var(--primary-dark);">2️⃣ حدد عدد الدروس لكل مقرر وأولوية المذاكرة:</strong>
+                  <button type="button" class="action-btn" style="padding:5px 10px; font-size:0.75rem;" onclick="addPlannerLesson(this)">+ إضافة مقرر/بند</button>
+                </div>
+
+                <div class="pl-lessons-list">
+                  <div class="planner-lesson-row">
+                    <select class="lesson-sub-sel"></select>
+                    <div class="lesson-count-wrap" title="عدد الدروس المراد مذاكرتها في هذا المقرر">
+                      <button type="button" class="cnt-btn" onclick="stepLessonCount(this, -1)">-</button>
+                      <span class="cnt-val">2</span>
+                      <input type="hidden" class="lesson-cnt-inp" value="2" />
+                      <button type="button" class="cnt-btn" onclick="stepLessonCount(this, 1)">+</button>
+                      <span style="font-size:0.72rem; color:var(--muted);">درس</span>
+                    </div>
+                    <select class="lesson-prio-sel">
+                      <option value="high" selected>أولوية عالية</option>
+                      <option value="med">أولوية متوسطة</option>
+                      <option value="low">مراجعة / خفيف</option>
+                    </select>
+                    <button type="button" class="remove-lesson-btn" onclick="removePlannerLesson(this)" title="حذف السطر">✕</button>
+                  </div>
+                  <div class="planner-lesson-row">
+                    <select class="lesson-sub-sel"></select>
+                    <div class="lesson-count-wrap" title="عدد الدروس المراد مذاكرتها في هذا المقرر">
+                      <button type="button" class="cnt-btn" onclick="stepLessonCount(this, -1)">-</button>
+                      <span class="cnt-val">2</span>
+                      <input type="hidden" class="lesson-cnt-inp" value="2" />
+                      <button type="button" class="cnt-btn" onclick="stepLessonCount(this, 1)">+</button>
+                      <span style="font-size:0.72rem; color:var(--muted);">درس</span>
+                    </div>
+                    <select class="lesson-prio-sel">
+                      <option value="high" selected>أولوية عالية</option>
+                      <option value="med">أولوية متوسطة</option>
+                      <option value="low">مراجعة / خفيف</option>
+                    </select>
+                    <button type="button" class="remove-lesson-btn" onclick="removePlannerLesson(this)" title="حذف السطر">✕</button>
+                  </div>
+                  <div class="planner-lesson-row">
+                    <select class="lesson-sub-sel"></select>
+                    <div class="lesson-count-wrap" title="عدد الدروس المراد مذاكرتها في هذا المقرر">
+                      <button type="button" class="cnt-btn" onclick="stepLessonCount(this, -1)">-</button>
+                      <span class="cnt-val">1</span>
+                      <input type="hidden" class="lesson-cnt-inp" value="1" />
+                      <button type="button" class="cnt-btn" onclick="stepLessonCount(this, 1)">+</button>
+                      <span style="font-size:0.72rem; color:var(--muted);">درس</span>
+                    </div>
+                    <select class="lesson-prio-sel">
+                      <option value="high">أولوية عالية</option>
+                      <option value="med" selected>أولوية متوسطة</option>
+                      <option value="low">مراجعة / خفيف</option>
+                    </select>
+                    <button type="button" class="remove-lesson-btn" onclick="removePlannerLesson(this)" title="حذف السطر">✕</button>
+                  </div>
+                  <div class="planner-lesson-row">
+                    <select class="lesson-sub-sel"></select>
+                    <div class="lesson-count-wrap" title="عدد الدروس المراد مذاكرتها في هذا المقرر">
+                      <button type="button" class="cnt-btn" onclick="stepLessonCount(this, -1)">-</button>
+                      <span class="cnt-val">1</span>
+                      <input type="hidden" class="lesson-cnt-inp" value="1" />
+                      <button type="button" class="cnt-btn" onclick="stepLessonCount(this, 1)">+</button>
+                      <span style="font-size:0.72rem; color:var(--muted);">درس</span>
+                    </div>
+                    <select class="lesson-prio-sel">
+                      <option value="high">أولوية عالية</option>
+                      <option value="med">أولوية متوسطة</option>
+                      <option value="low" selected>مراجعة / خفيف</option>
+                    </select>
+                    <button type="button" class="remove-lesson-btn" onclick="removePlannerLesson(this)" title="حذف السطر">✕</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="planner-summary-grid">
+                <div class="planner-kpi">
+                  <div class="planner-kpi-val pl-kpi-study">210 د</div>
+                  <div class="planner-kpi-lbl">إجمالي وقت المذاكرة</div>
+                </div>
+                <div class="planner-kpi">
+                  <div class="planner-kpi-val pl-kpi-rest">30 د</div>
+                  <div class="planner-kpi-lbl">إجمالي وقت الراحة</div>
+                </div>
+                <div class="planner-kpi">
+                  <div class="planner-kpi-val pl-kpi-span">4 ساعات</div>
+                  <div class="planner-kpi-lbl">المدة الكلية للجدول</div>
+                </div>
+                <div class="planner-kpi">
+                  <div class="planner-kpi-val pl-kpi-end">08:00 م</div>
+                  <div class="planner-kpi-lbl">وقت الانتهاء المتوقع</div>
+                </div>
+              </div>
+
+              <div class="schedule-timeline pl-timeline"></div>
+            </div>
+
             <div class="btn-grid">
               <a class="action-btn solid" href="${cfg.gpaUrl}" target="_blank" rel="noopener">🧮 فتح حاسبة المعدل الآن ↗</a>
-              <button class="action-btn teams-btn" onclick="handleTopic('teams_contact')">💬 خطة رفع المعدل مع المرشد</button>
+              <button class="action-btn teams-btn" onclick="handleTopic('teams_contact')">💬 مراجعة خطتك مع المرشد عبر Teams</button>
             </div>
           `;
 
@@ -1998,6 +3052,9 @@
           if (topic === 'study_usa') {
             const lastCard = chatContainer.querySelector('.msg-row.bot:last-child .budget-calc-card');
             updateUsaBudget(lastCard);
+          } else if (topic === 'gpa') {
+            const lastPlanner = chatContainer.querySelector('.msg-row.bot:last-child .planner-calc-card');
+            updateStudyPlanner(lastPlanner);
           }
         }, 220);
       }
