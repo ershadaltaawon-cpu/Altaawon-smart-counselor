@@ -491,20 +491,34 @@
 
     .course-quick-pick {
       width: 100%;
-      padding: 7px 10px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      font-size: 0.79rem;
+      padding: 9px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: #f8fafc;
+      color: var(--primary-dark);
+      margin: 6px 0 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .course-quick-pick:hover, .course-quick-pick:focus {
+      border-color: var(--primary);
       background: #fff;
-      color: var(--text);
-      margin-bottom: 8px;
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.08);
+      outline: none;
     }
 
     .planner-courses-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin: 6px 0 10px;
+      margin: 4px 0 10px;
+    }
+
+    .planner-courses-bar:empty {
+      display: none;
     }
 
     .course-chip {
@@ -641,20 +655,34 @@
 
     .course-quick-pick {
       width: 100%;
-      padding: 7px 10px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      font-size: 0.79rem;
+      padding: 9px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: #f8fafc;
+      color: var(--primary-dark);
+      margin: 6px 0 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .course-quick-pick:hover, .course-quick-pick:focus {
+      border-color: var(--primary);
       background: #fff;
-      color: var(--text);
-      margin-bottom: 8px;
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.08);
+      outline: none;
     }
 
     .planner-courses-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin: 6px 0 10px;
+      margin: 4px 0 10px;
+    }
+
+    .planner-courses-bar:empty {
+      display: none;
     }
 
     .course-chip {
@@ -1956,25 +1984,44 @@
       const badge = card.querySelector('.pl-course-total-badge');
       if (!box || !bar) return;
 
-      const activeSubjects = new Set(
-        Array.from(card.querySelectorAll('.planner-lesson-row .lesson-sub-sel')).map(s => s.value)
+      const activeSubjects = Array.from(
+        new Set(Array.from(card.querySelectorAll('.planner-lesson-row .lesson-sub-sel')).map(s => s.value))
       );
+      const activeSet = new Set(activeSubjects);
       const filtered = getFilteredCourses(card);
 
       if (badge) {
-        badge.textContent = `${filtered.length} مقرر معروض (من ${getAvailableCourses(card).length})`;
+        badge.textContent = `${activeSubjects.length} مقرر مختار • ${filtered.length} متاح بالقائمة`;
       }
 
       if (pick) {
+        const groups = {};
+        filtered.forEach(c => {
+          const lbl = c.catLabel || 'أخرى';
+          if (!groups[lbl]) groups[lbl] = [];
+          groups[lbl].push(c);
+        });
+
+        const optGroupsHtml = Object.entries(groups).map(([grpLabel, items]) => {
+          const opts = items.map(c => {
+            const addedMark = activeSet.has(c.name) ? '✓ ' : '';
+            return `<option value="${escapeHtml(c.name)}">${addedMark}${escapeHtml(c.name)}</option>`;
+          }).join('');
+          return `<optgroup label="📚 ${escapeHtml(grpLabel)}">${opts}</optgroup>`;
+        }).join('');
+
         pick.innerHTML =
-          '<option value="">-- اختر مقررًا محددًا من القائمة الكاملة لإضافته --</option>' +
-          filtered.map(c => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)} [${c.catLabel}]</option>`).join('');
+          '<option value="">🔽 افتح القائمة المنسدلة لاختيار مقرر وإضافته للجدول...</option>' +
+          optGroupsHtml;
       }
 
-      bar.innerHTML = filtered.map(c => {
-        const isActive = activeSubjects.has(c.name) ? 'active' : '';
-        const isCustom = c.cat === 'custom' ? '1' : '0';
-        return `<button type="button" class="course-chip ${isActive}" data-course="${escapeHtml(c.name)}" data-custom="${isCustom}" onclick="toggleCourseChip(this)">${escapeHtml(c.name)}</button>`;
+      // Show only selected courses as neat removable tags (not all 37 courses!)
+      const customSet = new Set(
+        Array.from(card.querySelectorAll('.planner-courses-bar .course-chip[data-custom="1"]')).map(c => c.dataset.course)
+      );
+      bar.innerHTML = activeSubjects.map(name => {
+        const isCustom = customSet.has(name) ? '1' : '0';
+        return `<button type="button" class="course-chip active" data-course="${escapeHtml(name)}" data-custom="${isCustom}" onclick="toggleCourseChip(this)" title="اضغط لإزالة المقرر من الجدول">✓ ${escapeHtml(name)} <span class="rem-c">×</span></button>`;
       }).join('');
     }
 
@@ -2008,6 +2055,22 @@
       sel.value = '';
     }
 
+    function buildGroupedOptionsHtml(card, selectedValue) {
+      const customNames = Array.from(card.querySelectorAll('.planner-courses-bar .course-chip[data-custom="1"]'))
+        .map(c => ({ name: c.dataset.course, catLabel: 'مقررات مضافة' }));
+      const all = [...ALTAWON_CALCULATOR_COURSES, ...customNames];
+      const groups = {};
+      all.forEach(c => {
+        const lbl = c.catLabel || 'مقررات';
+        if (!groups[lbl]) groups[lbl] = [];
+        groups[lbl].push(c.name);
+      });
+      return Object.entries(groups).map(([lbl, names]) => {
+        const opts = names.map(n => `<option value="${escapeHtml(n)}" ${n === selectedValue ? 'selected' : ''}>${escapeHtml(n)}</option>`).join('');
+        return `<optgroup label="📚 ${escapeHtml(lbl)}">${opts}</optgroup>`;
+      }).join('');
+    }
+
     function syncCourseSelects(card, defaults = []) {
       const courses = getAvailableCourses(card);
       const rows = Array.from(card.querySelectorAll('.planner-lesson-row'));
@@ -2015,9 +2078,7 @@
         const sel = row.querySelector('.lesson-sub-sel');
         if (!sel) return;
         const prevVal = sel.value || defaults[idx] || courses[idx % courses.length];
-        sel.innerHTML = courses
-          .map(c => `<option value="${escapeHtml(c)}" ${c === prevVal ? 'selected' : ''}>${escapeHtml(c)}</option>`)
-          .join('');
+        sel.innerHTML = buildGroupedOptionsHtml(card, prevVal);
         if (!courses.includes(sel.value)) {
           sel.value = courses[idx % courses.length];
         }
@@ -2117,7 +2178,7 @@
       row.className = 'planner-lesson-row';
       row.innerHTML = `
         <select class="lesson-sub-sel">
-          ${courses.map(c => `<option value="${escapeHtml(c)}" ${c === chosenCourse ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}
+          ${buildGroupedOptionsHtml(card, chosenCourse)}
         </select>
         <div class="lesson-count-wrap" title="عدد الدروس المراد مذاكرتها في هذا المقرر">
           <button type="button" class="cnt-btn" onclick="stepLessonCount(this, -1)">-</button>
@@ -2158,6 +2219,9 @@
 
     function updateStudyPlanner(card) {
       if (!card) return;
+      if (card.dataset.initializedCourses) {
+        renderCourseChipsAndDropdown(card);
+      }
       if (!card.dataset.initializedCourses) {
         syncCourseSelects(card, [
           'ريض 151 / ريض 251 (الجبر وحساب المثلثات / التفاضل)',
@@ -2542,17 +2606,7 @@
                   <option value="">-- اختر مقررًا محددًا من القائمة الكاملة لإضافته --</option>
                 </select>
 
-                <div class="planner-courses-bar">
-                  <button type="button" class="course-chip active" data-course="الرياضيات" onclick="toggleCourseChip(this)">الرياضيات <span class="rem-c" onclick="event.stopPropagation(); deleteCourseFromPool(this)">×</span></button>
-                  <button type="button" class="course-chip active" data-course="الفيزياء" onclick="toggleCourseChip(this)">الفيزياء <span class="rem-c" onclick="event.stopPropagation(); deleteCourseFromPool(this)">×</span></button>
-                  <button type="button" class="course-chip active" data-course="الكيمياء" onclick="toggleCourseChip(this)">الكيمياء <span class="rem-c" onclick="event.stopPropagation(); deleteCourseFromPool(this)">×</span></button>
-                  <button type="button" class="course-chip" data-course="الأحياء" onclick="toggleCourseChip(this)">الأحياء <span class="rem-c" onclick="event.stopPropagation(); deleteCourseFromPool(this)">×</span></button>
-                  <button type="button" class="course-chip active" data-course="اللغة العربية" onclick="toggleCourseChip(this)">اللغة العربية <span class="rem-c" onclick="event.stopPropagation(); deleteCourseFromPool(this)">×</span></button>
-                  <button type="button" class="course-chip" data-course="اللغة الإنجليزية" onclick="toggleCourseChip(this)">اللغة الإنجليزية <span class="rem-c" onclick="event.stopPropagation(); deleteCourseFromPool(this)">×</span></button>
-                  <button type="button" class="course-chip" data-course="المحاسبة والإدارة" onclick="toggleCourseChip(this)">المحاسبة والإدارة <span class="rem-c" onclick="event.stopPropagation(); deleteCourseFromPool(this)">×</span></button>
-                  <button type="button" class="course-chip" data-course="الدراسات الاجتماعية" onclick="toggleCourseChip(this)">الدراسات الاجتماعية <span class="rem-c" onclick="event.stopPropagation(); deleteCourseFromPool(this)">×</span></button>
-                  <button type="button" class="course-chip" data-course="تقنية المعلومات" onclick="toggleCourseChip(this)">تقنية المعلومات <span class="rem-c" onclick="event.stopPropagation(); deleteCourseFromPool(this)">×</span></button>
-                </div>
+                <div class="planner-courses-bar"></div>
 
                 <div class="custom-course-row">
                   <input type="text" class="pl-new-course-inp" placeholder="أضف اسم مقرر جديد (مثال: تفاضل وتكامل أو اقتصاد)..." />
