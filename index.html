@@ -378,6 +378,78 @@
       font-weight: 700;
     }
 
+    /* GPA Semester & Cumulative Calculator */
+    .gpa-calc-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 13px;
+      margin: 10px 0;
+    }
+
+    .gpa-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .gpa-kpi {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      border-top: 3px solid var(--primary);
+    }
+
+    .gpa-kpi.cum {
+      border-top-color: var(--teal);
+    }
+
+    .gpa-kpi-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .gpa-kpi-lbl {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .gpa-row {
+      display: grid;
+      grid-template-columns: 1.5fr 0.7fr 0.8fr auto;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 7px;
+      padding: 7px;
+      background: #fff;
+      border: 1px solid #eef2f6;
+      border-radius: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .gpa-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      .gpa-row .gpa-sub-sel {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .gpa-row select,
+    .gpa-row input {
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.78rem;
+      background: #f8fafc;
+      color: var(--text);
+      width: 100%;
+    }
 
     /* Study Planner Calculator inside GPA / Achievement Plan Card */
     .planner-calc-card {
@@ -462,8 +534,6 @@
       padding: 10px;
       margin: 8px 0 10px;
     }
-
-
 
     .course-filter-bar {
       display: flex;
@@ -627,158 +697,7 @@
     }
 
     @media (max-width: 600px) {
-  
-
-    .course-filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin: 6px 0;
-    }
-
-    .track-f-btn {
-      padding: 4px 9px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #f1f5f9;
-      color: var(--muted);
-      font-size: 0.72rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .track-f-btn.active {
-      background: var(--teal);
-      color: #fff;
-      border-color: var(--teal);
-    }
-
-    .course-quick-pick {
-      width: 100%;
-      padding: 9px 12px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      background: #f8fafc;
-      color: var(--primary-dark);
-      margin: 6px 0 8px;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .course-quick-pick:hover, .course-quick-pick:focus {
-      border-color: var(--primary);
-      background: #fff;
-      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.08);
-      outline: none;
-    }
-
-    .planner-courses-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 4px 0 10px;
-    }
-
-    .planner-courses-bar:empty {
-      display: none;
-    }
-
-    .course-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: var(--primary-dark);
-      font-size: 0.75rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .course-chip.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .course-chip .rem-c {
-      background: rgba(15, 23, 42, 0.12);
-      border-radius: 50%;
-      width: 16px;
-      height: 16px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.68rem;
-      line-height: 1;
-    }
-
-    .course-chip.active .rem-c {
-      background: rgba(255, 255, 255, 0.25);
-      color: #fff;
-    }
-
-    .custom-course-row {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
-    .custom-course-row input {
-      flex: 1;
-      min-width: 150px;
-      padding: 6px 9px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.79rem;
-      background: #fff;
-    }
-
-    .lesson-count-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 3px 6px;
-    }
-
-    .cnt-btn {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      color: var(--primary-dark);
-      font-weight: 800;
-      font-size: 0.85rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      line-height: 1;
-    }
-
-    .cnt-btn:hover {
-      background: var(--primary-light);
-    }
-
-    .cnt-val {
-      min-width: 20px;
-      text-align: center;
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--primary-dark);
-    }
-
-    .planner-lesson-row {
+      .planner-lesson-row {
         grid-template-columns: 1fr 1fr;
       }
       .planner-lesson-row .lesson-name-inp {
@@ -1935,6 +1854,92 @@
       });
     }
 
+    function getGradeLabelAr(pct) {
+      if (pct >= 90) return 'ممتاز';
+      if (pct >= 80) return 'جيد جدًا';
+      if (pct >= 70) return 'جيد';
+      if (pct >= 60) return 'مقبول';
+      return 'يحتاج متابعة';
+    }
+
+    function addGpaRow(btn, presetCourse = null, presetMark = 90, presetHrs = 4) {
+      const card = btn.closest('.gpa-calc-card');
+      if (!card) return;
+      const list = card.querySelector('.gpa-rows-list');
+      if (!list) return;
+      const idx = list.children.length;
+      const chosen = presetCourse || ALTAWON_CALCULATOR_COURSES[idx % ALTAWON_CALCULATOR_COURSES.length].name;
+      const row = document.createElement('div');
+      row.className = 'gpa-row';
+      row.innerHTML = `
+        <select class="gpa-sub-sel">${buildGroupedOptionsHtml(card, chosen)}</select>
+        <input type="number" class="gpa-mark-inp" min="0" max="100" step="0.5" value="${presetMark}" placeholder="الدرجة /100" title="الدرجة من 100" />
+        <select class="gpa-hrs-sel" title="الساعات المعتمدة">
+          <option value="2" ${presetHrs === 2 ? 'selected' : ''}>2 ساعة</option>
+          <option value="3" ${presetHrs === 3 ? 'selected' : ''}>3 ساعات</option>
+          <option value="4" ${presetHrs === 4 ? 'selected' : ''}>4 ساعات</option>
+          <option value="6" ${presetHrs === 6 ? 'selected' : ''}>6 ساعات</option>
+        </select>
+        <button type="button" class="remove-lesson-btn" onclick="removeGpaRow(this)" title="حذف المقرر">✕</button>
+      `;
+      list.appendChild(row);
+      updateGpaCalc(card);
+    }
+
+    function removeGpaRow(btn) {
+      const card = btn.closest('.gpa-calc-card');
+      const list = btn.closest('.gpa-rows-list');
+      if (!list || list.children.length <= 1) return;
+      btn.closest('.gpa-row')?.remove();
+      if (card) updateGpaCalc(card);
+    }
+
+    function updateGpaCalc(card) {
+      if (!card) return;
+      const defaults = [
+        'ريض 151 / ريض 251 (الجبر وحساب المثلثات / التفاضل)',
+        'عرب 101 / عرب 201 (اللغة العربية)',
+        'إنج 101 / إنج 201 (اللغة الإنجليزية)'
+      ];
+      card.querySelectorAll('.gpa-row .gpa-sub-sel').forEach((sel, idx) => {
+        if (!sel.options.length) {
+          sel.innerHTML = buildGroupedOptionsHtml(card, defaults[idx] || ALTAWON_CALCULATOR_COURSES[idx % ALTAWON_CALCULATOR_COURSES.length].name);
+        }
+      });
+
+      const prevAvg = Math.max(0, Math.min(100, parseFloat(card.querySelector('.gpa-prev-avg')?.value || '0') || 0));
+      const prevHrs = Math.max(0, parseFloat(card.querySelector('.gpa-prev-hrs')?.value || '0') || 0);
+
+      let semWeighted = 0;
+      let semHrs = 0;
+      card.querySelectorAll('.gpa-row').forEach(row => {
+        const rawMark = parseFloat(row.querySelector('.gpa-mark-inp')?.value || '0') || 0;
+        const mark = Math.max(0, Math.min(100, rawMark));
+        const hrs = Math.max(1, parseFloat(row.querySelector('.gpa-hrs-sel')?.value || '4') || 4);
+        semWeighted += mark * hrs;
+        semHrs += hrs;
+      });
+
+      const semAvg = semHrs > 0 ? semWeighted / semHrs : 0;
+      const totalHrs = prevHrs + semHrs;
+      const cumAvg = totalHrs > 0 ? ((prevAvg * prevHrs) + semWeighted) / totalHrs : semAvg;
+      const delta = cumAvg - prevAvg;
+
+      const semValEl = card.querySelector('.gpa-sem-val');
+      const semHrsEl = card.querySelector('.gpa-sem-hrs');
+      const cumValEl = card.querySelector('.gpa-cum-val');
+      const gradeEl = card.querySelector('.gpa-grade-val');
+      const noteEl = card.querySelector('.gpa-note');
+
+      if (semValEl) semValEl.textContent = `${semAvg.toFixed(2)}%`;
+      if (semHrsEl) semHrsEl.textContent = `${semHrs} ساعة`;
+      if (cumValEl) cumValEl.textContent = `${cumAvg.toFixed(2)}%`;
+      if (gradeEl) gradeEl.textContent = getGradeLabelAr(cumAvg);
+      if (noteEl) {
+        const deltaStr = delta >= 0 ? `+${delta.toFixed(2)}%` : `${delta.toFixed(2)}%`;
+        noteEl.textContent = `إجمالي الساعات التراكمية: ${totalHrs} ساعة معتمدة • التغير عن المعدل السابق: ${deltaStr}`;
+      }
+    }
 
     /* Interactive Daily Study & Rest Time Calculator (3 - 4 Hours) */
     function formatMinutesToClock(totalMinsFromMidnight) {
@@ -1954,7 +1959,40 @@
       return (h * 60) + m;
     }
 
-    const ALTAWON_CALCULATOR_COURSES = [{"name": "اللغة العربية (عرب 101 / 201)", "cat": "common", "catLabel": "المقررات المشتركة (توحيد المسارات)"}, {"name": "اللغة الإنجليزية (إنج 101 / 201)", "cat": "common", "catLabel": "المقررات المشتركة (توحيد المسارات)"}, {"name": "التربية الإسلامية (دين 101 / 201)", "cat": "common", "catLabel": "المقررات المشتركة (توحيد المسارات)"}, {"name": "التربية للمواطنة وحقوق الإنسان (وطن 101 / 202)", "cat": "common", "catLabel": "المقررات المشتركة (توحيد المسارات)"}, {"name": "الرياضيات (ريض 101 / 102)", "cat": "common", "catLabel": "المقررات المشتركة (توحيد المسارات)"}, {"name": "العلوم الحياتية / الأحياء (حيا 102)", "cat": "common", "catLabel": "المقررات المشتركة (توحيد المسارات)"}, {"name": "الكيمياء (كيم 102)", "cat": "common", "catLabel": "المقررات المشتركة (توحيد المسارات)"}, {"name": "الفيزياء (فيز 102)", "cat": "common", "catLabel": "المقررات المشتركة (توحيد المسارات)"}, {"name": "تقنية المعلومات / الحاسوب (حاس 101)", "cat": "common", "catLabel": "المقررات المشتركة (توحيد المسارات)"}, {"name": "المهارات الحياتية والأسرية (أسر 101)", "cat": "common", "catLabel": "المقررات المشتركة (توحيد المسارات)"}, {"name": "التربية البدنية والصحية (بدن 101 / 201)", "cat": "common", "catLabel": "المقررات المشتركة (توحيد المسارات)"}, {"name": "ريض 151 / ريض 251 (الجبر وحساب المثلثات / التفاضل)", "cat": "sci", "catLabel": "المسار العلمي"}, {"name": "ريض 261 / ريض 361 (الهندسة والتحليل / الاحتمالات)", "cat": "sci", "catLabel": "المسار العلمي"}, {"name": "فيز 211 / فيز 212 (الميكانيكا والكهرباء والمغناطيسية)", "cat": "sci", "catLabel": "المسار العلمي"}, {"name": "فيز 313 / فيز 314 (الموجات والبصريات والفيزياء الحديثة)", "cat": "sci", "catLabel": "المسار العلمي"}, {"name": "كيم 211 / كيم 212 (الكيمياء العامة والعضوية)", "cat": "sci", "catLabel": "المسار العلمي"}, {"name": "كيم 313 / كيم 314 (الكيمياء التحليلية والكهربائية)", "cat": "sci", "catLabel": "المسار العلمي"}, {"name": "حيا 211 / حيا 212 (علم الخلية والوراثة)", "cat": "sci", "catLabel": "المسار العلمي"}, {"name": "حيا 313 / حيا 314 (تشريح وفسيولوجيا الإنسان والبيئة)", "cat": "sci", "catLabel": "المسار العلمي"}, {"name": "حسب 111 / حسب 211 (مبادئ المحاسبة والمحاسبة المالية)", "cat": "biz", "catLabel": "المسار التجاري"}, {"name": "قصد 111 / قصد 211 (مبادئ الاقتصاد الجزئي والكلي)", "cat": "biz", "catLabel": "المسار التجاري"}, {"name": "إدر 111 / إدر 211 (مبادئ الإدارة والموارد البشرية)", "cat": "biz", "catLabel": "المسار التجاري"}, {"name": "سوق 111 / سوق 211 (مبادئ التسويق والتجارة الإلكترونية)", "cat": "biz", "catLabel": "المسار التجاري"}, {"name": "مال 211 / مال 311 (التمويل والأسواق المالية)", "cat": "biz", "catLabel": "المسار التجاري"}, {"name": "ريض 161 / ريض 262 (الرياضيات المالية والإحصاء التجاري)", "cat": "biz", "catLabel": "المسار التجاري"}, {"name": "أعمال 311 (ريادة الأعمال ومشروع التخرج التجاري)", "cat": "biz", "catLabel": "المسار التجاري"}, {"name": "عرب 211 / عرب 311 (النحو والصرف والبلاغة)", "cat": "lit", "catLabel": "المسار الأدبي"}, {"name": "أدب 211 / أدب 311 (الأدب العربي والنصوص والمطالعة)", "cat": "lit", "catLabel": "المسار الأدبي"}, {"name": "إنج 202 / إنج 301 (اللغة الإنجليزية المتقدمة والكتابة)", "cat": "lit", "catLabel": "المسار الأدبي"}, {"name": "تار 211 / تار 311 (التاريخ الحديث والمعاصر وتاريخ البحرين)", "cat": "lit", "catLabel": "المسار الأدبي"}, {"name": "جغر 211 / جغر 311 (الجغرافيا الطبيعية والبشرية والاقتصادية)", "cat": "lit", "catLabel": "المسار الأدبي"}, {"name": "علم 211 / نفس 211 (علم الاجتماع وعلم النفس)", "cat": "lit", "catLabel": "المسار الأدبي"}];
+    const ALTAWON_CALCULATOR_COURSES = [
+      {"name": "عرب 101 / عرب 201 (اللغة العربية)", "cat": "common", "catLabel": "المقررات المشتركة"},
+      {"name": "إنج 101 / إنج 201 (اللغة الإنجليزية)", "cat": "common", "catLabel": "المقررات المشتركة"},
+      {"name": "دين 101 / دين 201 (التربية الإسلامية)", "cat": "common", "catLabel": "المقررات المشتركة"},
+      {"name": "وطن 101 / وطن 202 (التربية للمواطنة وحقوق الإنسان)", "cat": "common", "catLabel": "المقررات المشتركة"},
+      {"name": "ريض 101 / ريض 102 (الرياضيات)", "cat": "common", "catLabel": "المقررات المشتركة"},
+      {"name": "حيا 102 (العلوم الحياتية / الأحياء)", "cat": "common", "catLabel": "المقررات المشتركة"},
+      {"name": "كيم 102 (الكيمياء)", "cat": "common", "catLabel": "المقررات المشتركة"},
+      {"name": "فيز 102 (الفيزياء)", "cat": "common", "catLabel": "المقررات المشتركة"},
+      {"name": "حاس 101 (تقنية المعلومات)", "cat": "common", "catLabel": "المقررات المشتركة"},
+      {"name": "أسر 101 (المهارات الحياتية والأسرية)", "cat": "common", "catLabel": "المقررات المشتركة"},
+      {"name": "بدن 101 / بدن 201 (التربية البدنية والصحية)", "cat": "common", "catLabel": "المقررات المشتركة"},
+      {"name": "ريض 151 / ريض 251 (الجبر وحساب المثلثات / التفاضل)", "cat": "sci", "catLabel": "المسار العلمي"},
+      {"name": "ريض 261 / ريض 361 (الهندسة والتحليل / الاحتمالات)", "cat": "sci", "catLabel": "المسار العلمي"},
+      {"name": "فيز 211 / فيز 212 (الميكانيكا والكهرباء والمغناطيسية)", "cat": "sci", "catLabel": "المسار العلمي"},
+      {"name": "فيز 313 / فيز 314 (الموجات والبصريات والفيزياء الحديثة)", "cat": "sci", "catLabel": "المسار العلمي"},
+      {"name": "كيم 211 / كيم 212 (الكيمياء العامة والعضوية)", "cat": "sci", "catLabel": "المسار العلمي"},
+      {"name": "كيم 313 / كيم 314 (الكيمياء التحليلية والكهربائية)", "cat": "sci", "catLabel": "المسار العلمي"},
+      {"name": "حيا 211 / حيا 212 (علم الخلية والوراثة)", "cat": "sci", "catLabel": "المسار العلمي"},
+      {"name": "حيا 313 / حيا 314 (تشريح وفسيولوجيا الإنسان والبيئة)", "cat": "sci", "catLabel": "المسار العلمي"},
+      {"name": "حسب 111 / حسب 211 (مبادئ المحاسبة والمحاسبة المالية)", "cat": "biz", "catLabel": "المسار التجاري"},
+      {"name": "قصد 111 / قصد 211 (مبادئ الاقتصاد الجزئي والكلي)", "cat": "biz", "catLabel": "المسار التجاري"},
+      {"name": "إدر 111 / إدر 211 (مبادئ الإدارة والموارد البشرية)", "cat": "biz", "catLabel": "المسار التجاري"},
+      {"name": "سوق 111 / سوق 211 (مبادئ التسويق والتجارة الإلكترونية)", "cat": "biz", "catLabel": "المسار التجاري"},
+      {"name": "مال 211 / مال 311 (التمويل والأسواق المالية)", "cat": "biz", "catLabel": "المسار التجاري"},
+      {"name": "ريض 161 / ريض 262 (الرياضيات المالية والإحصاء التجاري)", "cat": "biz", "catLabel": "المسار التجاري"},
+      {"name": "أعمال 311 (ريادة الأعمال ومشروع التخرج التجاري)", "cat": "biz", "catLabel": "المسار التجاري"},
+      {"name": "عرب 211 / عرب 311 (النحو والصرف والبلاغة)", "cat": "lit", "catLabel": "المسار الأدبي"},
+      {"name": "أدب 211 / أدب 311 (الأدب العربي والنصوص والمطالعة)", "cat": "lit", "catLabel": "المسار الأدبي"},
+      {"name": "إنج 202 / إنج 301 (اللغة الإنجليزية المتقدمة والكتابة)", "cat": "lit", "catLabel": "المسار الأدبي"},
+      {"name": "تار 211 / تار 311 (التاريخ الحديث والمعاصر وتاريخ البحرين)", "cat": "lit", "catLabel": "المسار الأدبي"},
+      {"name": "جغر 211 / جغر 311 (الجغرافيا الطبيعية والبشرية والاقتصادية)", "cat": "lit", "catLabel": "المسار الأدبي"},
+      {"name": "علم 211 / نفس 211 (علم الاجتماع وعلم النفس)", "cat": "lit", "catLabel": "المسار الأدبي"}
+    ];
 
     function getFilteredCourses(card) {
       const box = card.querySelector('.planner-lessons-box');
@@ -2019,7 +2057,6 @@
         }
       }
 
-      // Show only selected courses as neat removable tags (not all 37 courses!)
       const customSet = new Set(
         Array.from(card.querySelectorAll('.planner-courses-bar .course-chip[data-custom="1"]')).map(c => c.dataset.course)
       );
@@ -2080,1359 +2117,3 @@
           statusEl.style.color = '#0f766e';
           statusEl.textContent = `✅ تمت إضافة «${courseName}» إلى المقررات المختارة وجدول المذاكرة.`;
         }
-      }
-
-      const freshSel = card.querySelector('.course-quick-pick');
-      if (freshSel) freshSel.value = '';
-    }
-
-    function buildGroupedOptionsHtml(card, selectedValue) {
-      const customNames = Array.from(card.querySelectorAll('.planner-courses-bar .course-chip[data-custom="1"]'))
-        .map(c => ({ name: c.dataset.course, catLabel: 'مقررات مضافة' }));
-      const all = [...ALTAWON_CALCULATOR_COURSES, ...customNames];
-      const groups = {};
-      all.forEach(c => {
-        const lbl = c.catLabel || 'مقررات';
-        if (!groups[lbl]) groups[lbl] = [];
-        groups[lbl].push(c.name);
-      });
-      return Object.entries(groups).map(([lbl, names]) => {
-        const opts = names.map(n => `<option value="${escapeHtml(n)}" ${n === selectedValue ? 'selected' : ''}>${escapeHtml(n)}</option>`).join('');
-        return `<optgroup label="📚 ${escapeHtml(lbl)}">${opts}</optgroup>`;
-      }).join('');
-    }
-
-    function syncCourseSelects(card, defaults = []) {
-      const courses = getAvailableCourses(card);
-      const rows = Array.from(card.querySelectorAll('.planner-lesson-row'));
-      rows.forEach((row, idx) => {
-        const sel = row.querySelector('.lesson-sub-sel');
-        if (!sel) return;
-        const prevVal = sel.value || defaults[idx] || courses[idx % courses.length];
-        sel.innerHTML = buildGroupedOptionsHtml(card, prevVal);
-        if (!courses.includes(sel.value)) {
-          sel.value = courses[idx % courses.length];
-        }
-      });
-    }
-
-    function syncChipStatesWithRows(card) {
-      const activeSubjects = new Set(
-        Array.from(card.querySelectorAll('.planner-lesson-row .lesson-sub-sel')).map(s => s.value)
-      );
-      card.querySelectorAll('.planner-courses-bar .course-chip').forEach(chip => {
-        if (activeSubjects.has(chip.dataset.course)) {
-          chip.classList.add('active');
-        } else {
-          chip.classList.remove('active');
-        }
-      });
-    }
-
-    function addCustomCourse(btn) {
-      const card = btn.closest('.planner-calc-card');
-      if (!card) return;
-      const inp = card.querySelector('.pl-new-course-inp');
-      const bar = card.querySelector('.planner-courses-bar');
-      if (!inp || !bar) return;
-
-      const courseName = inp.value.trim();
-      if (!courseName) return;
-
-      const existsInPool = getAvailableCourses(card).includes(courseName);
-      if (!existsInPool) {
-        const chip = document.createElement('button');
-        chip.type = 'button';
-        chip.className = 'course-chip active';
-        chip.dataset.course = courseName;
-        chip.dataset.custom = '1';
-        chip.setAttribute('onclick', 'toggleCourseChip(this)');
-        chip.textContent = courseName;
-        bar.appendChild(chip);
-      }
-
-      inp.value = '';
-      syncCourseSelects(card);
-      renderCourseChipsAndDropdown(card);
-
-      const hasRow = Array.from(card.querySelectorAll('.lesson-sub-sel')).some(s => s.value === courseName);
-      if (!hasRow) {
-        addPlannerLesson(card.querySelector('.planner-lessons-box'), courseName, 1, 'med');
-      } else {
-        updateStudyPlanner(card);
-      }
-    }
-
-    function toggleCourseChip(chip) {
-      const card = chip.closest('.planner-calc-card');
-      if (!card) return;
-      const courseName = chip.dataset.course;
-      const rows = Array.from(card.querySelectorAll('.planner-lesson-row'));
-      const matchingRow = rows.find(r => r.querySelector('.lesson-sub-sel')?.value === courseName);
-
-      if (matchingRow) {
-        if (rows.length <= 1) return;
-        matchingRow.remove();
-      } else {
-        addPlannerLesson(card.querySelector('.planner-lessons-box'), courseName, 1, 'med');
-        return;
-      }
-
-      syncCourseSelects(card);
-      renderCourseChipsAndDropdown(card);
-      updateStudyPlanner(card);
-    }
-
-    function stepLessonCount(btn, delta) {
-      const wrap = btn.closest('.lesson-count-wrap');
-      const card = btn.closest('.planner-calc-card');
-      if (!wrap || !card) return;
-      const inp = wrap.querySelector('.lesson-cnt-inp');
-      const lbl = wrap.querySelector('.cnt-val');
-      const cur = parseInt(inp?.value || '1', 10);
-      const next = Math.max(1, Math.min(12, cur + delta));
-      if (inp) inp.value = String(next);
-      if (lbl) lbl.textContent = String(next);
-      updateStudyPlanner(card);
-    }
-
-    function addPlannerLesson(triggerEl, presetCourse = null, presetCount = 1, presetPrio = 'med') {
-      const card = triggerEl.closest('.planner-calc-card');
-      if (!card) return;
-      const list = card.querySelector('.pl-lessons-list');
-      if (!list) return;
-
-      const courses = getAvailableCourses(card);
-      const chosenCourse = presetCourse || courses[list.children.length % courses.length];
-
-      const row = document.createElement('div');
-      row.className = 'planner-lesson-row';
-      row.innerHTML = `
-        <select class="lesson-sub-sel">
-          ${buildGroupedOptionsHtml(card, chosenCourse)}
-        </select>
-        <div class="lesson-count-wrap" title="عدد الدروس المراد مذاكرتها في هذا المقرر">
-          <button type="button" class="cnt-btn" onclick="stepLessonCount(this, -1)">-</button>
-          <span class="cnt-val">${presetCount}</span>
-          <input type="hidden" class="lesson-cnt-inp" value="${presetCount}" />
-          <button type="button" class="cnt-btn" onclick="stepLessonCount(this, 1)">+</button>
-          <span style="font-size:0.72rem; color:var(--muted);">درس</span>
-        </div>
-        <select class="lesson-prio-sel">
-          <option value="high" ${presetPrio === 'high' ? 'selected' : ''}>أولوية عالية</option>
-          <option value="med" ${presetPrio === 'med' ? 'selected' : ''}>أولوية متوسطة</option>
-          <option value="low" ${presetPrio === 'low' ? 'selected' : ''}>مراجعة / خفيف</option>
-        </select>
-        <button type="button" class="remove-lesson-btn" onclick="removePlannerLesson(this)" title="حذف السطر">✕</button>
-      `;
-      list.appendChild(row);
-      renderCourseChipsAndDropdown(card);
-      updateStudyPlanner(card);
-    }
-
-    function removePlannerLesson(btn) {
-      const card = btn.closest('.planner-calc-card');
-      const list = btn.closest('.pl-lessons-list');
-      if (!list) return;
-      if (list.children.length <= 1) {
-        const cntInp = list.querySelector('.lesson-cnt-inp');
-        const cntLbl = list.querySelector('.cnt-val');
-        if (cntInp) cntInp.value = '1';
-        if (cntLbl) cntLbl.textContent = '1';
-      } else {
-        btn.closest('.planner-lesson-row')?.remove();
-      }
-      if (card) {
-        renderCourseChipsAndDropdown(card);
-        updateStudyPlanner(card);
-      }
-    }
-
-    function updateStudyPlanner(card) {
-      if (!card) return;
-      if (card.dataset.initializedCourses) {
-        renderCourseChipsAndDropdown(card);
-      }
-      if (!card.dataset.initializedCourses) {
-        syncCourseSelects(card, [
-          'ريض 151 / ريض 251 (الجبر وحساب المثلثات / التفاضل)',
-          'فيز 211 / فيز 212 (الميكانيكا والكهرباء والمغناطيسية)',
-          'حسب 111 / حسب 211 (مبادئ المحاسبة والمحاسبة المالية)',
-          'اللغة العربية (عرب 101 / 201)'
-        ]);
-        renderCourseChipsAndDropdown(card);
-        card.dataset.initializedCourses = '1';
-      }
-
-      const totalHours = parseFloat(card.querySelector('.pl-total-hours')?.value || '3.5');
-      const totalStudyMins = Math.round(totalHours * 60);
-      const startMins = parseClockToMinutes(card.querySelector('.pl-start-time')?.value || '16:00');
-      const blockLen = parseInt(card.querySelector('.pl-study-block')?.value || '50', 10);
-      const restLen = parseInt(card.querySelector('.pl-rest-block')?.value || '10', 10);
-
-      const segments = [];
-      let remainingStudy = totalStudyMins;
-      while (remainingStudy > 0) {
-        const curStudy = Math.min(blockLen, remainingStudy);
-        segments.push({ type: 'study', mins: curStudy });
-        remainingStudy -= curStudy;
-        if (remainingStudy > 0) {
-          segments.push({ type: 'rest', mins: restLen });
-        }
-      }
-
-      const totalRestMins = segments
-        .filter(s => s.type === 'rest')
-        .reduce((acc, s) => acc + s.mins, 0);
-      const totalSpanMins = totalStudyMins + totalRestMins;
-      const endClock = formatMinutesToClock(startMins + totalSpanMins);
-
-      const prioWeight = { high: 3, med: 2, low: 1 };
-      const prioLabel = { high: 'أولوية عالية', med: 'أولوية متوسطة', low: 'مراجعة' };
-      const rawItems = Array.from(card.querySelectorAll('.planner-lesson-row')).map((row, idx) => {
-        const subject = row.querySelector('.lesson-sub-sel')?.value || 'مقرر دراسي';
-        const lessonCount = Math.max(1, parseInt(row.querySelector('.lesson-cnt-inp')?.value || '1', 10));
-        const prio = row.querySelector('.lesson-prio-sel')?.value || 'med';
-        const weightPerLesson = prioWeight[prio] || 2;
-        return {
-          subject,
-          lessonCount,
-          prio,
-          weightPerLesson,
-          totalWeight: lessonCount * weightPerLesson,
-          idx
-        };
-      });
-
-      const activeItems = rawItems.length > 0
-        ? rawItems
-        : [{ subject: 'الرياضيات', lessonCount: 2, prio: 'med', weightPerLesson: 2, totalWeight: 4, idx: 0 }];
-
-      const sortedItems = [...activeItems].sort((a, b) => (b.weightPerLesson - a.weightPerLesson) || (a.idx - b.idx));
-      const expandedLessons = [];
-      sortedItems.forEach(item => {
-        for (let d = 1; d <= item.lessonCount; d += 1) {
-          expandedLessons.push({
-            subject: item.subject,
-            lessonNum: d,
-            totalLessonsInCourse: item.lessonCount,
-            label: `${item.subject} — الدرس (${d} من ${item.lessonCount})`,
-            prio: item.prio,
-            weight: item.weightPerLesson
-          });
-        }
-      });
-
-      const totalLessonWeight = expandedLessons.reduce((sum, l) => sum + l.weight, 0) || 1;
-      let allocatedMins = 0;
-      const lessonPlans = expandedLessons.map((les, i) => {
-        let mins = i === expandedLessons.length - 1
-          ? Math.max(5, totalStudyMins - allocatedMins)
-          : Math.max(5, Math.round((totalStudyMins * les.weight) / totalLessonWeight));
-        if (i < expandedLessons.length - 1 && allocatedMins + mins > totalStudyMins - 5 * (expandedLessons.length - 1 - i)) {
-          mins = Math.max(5, totalStudyMins - allocatedMins - 5 * (expandedLessons.length - 1 - i));
-        }
-        allocatedMins += mins;
-        return { ...les, mins };
-      });
-
-      const totalLessonsCount = expandedLessons.length;
-
-      let lessonCursor = 0;
-      let lessonRemaining = lessonPlans[0]?.mins || 0;
-      let clockCursor = startMins;
-      let studyIdx = 0;
-      let restIdx = 0;
-
-      const timelineHtml = segments.map(seg => {
-        const slotStart = clockCursor;
-        const slotEnd = clockCursor + seg.mins;
-        clockCursor = slotEnd;
-
-        if (seg.type === 'study') {
-          studyIdx += 1;
-          const assignedParts = [];
-          let needed = seg.mins;
-
-          while (needed > 0 && lessonCursor < lessonPlans.length) {
-            const curLes = lessonPlans[lessonCursor];
-            const take = Math.min(needed, lessonRemaining);
-            assignedParts.push(`${curLes.label} (${take} د)`);
-            needed -= take;
-            lessonRemaining -= take;
-
-            if (lessonRemaining <= 0) {
-              lessonCursor += 1;
-              lessonRemaining = lessonPlans[lessonCursor]?.mins || 0;
-            }
-          }
-
-          if (assignedParts.length === 0) {
-            assignedParts.push('مراجعة وحل أسئلة إضافية');
-          }
-
-          return `
-            <div class="slot-item study-slot">
-              <div class="slot-head">
-                <span>📘 جلسة مذاكرة #${studyIdx}: ${formatMinutesToClock(slotStart)} – ${formatMinutesToClock(slotEnd)}</span>
-                <span class="slot-badge">${seg.mins} دقيقة مذاكرة</span>
-              </div>
-              <div class="slot-detail">${assignedParts.join(' • ')}</div>
-            </div>
-          `;
-        } else {
-          restIdx += 1;
-          return `
-            <div class="slot-item rest-slot">
-              <div class="slot-head">
-                <span>🌿 فترة راحة #${restIdx}: ${formatMinutesToClock(slotStart)} – ${formatMinutesToClock(slotEnd)}</span>
-                <span class="slot-badge">${seg.mins} دقيقة راحة</span>
-              </div>
-              <div class="slot-detail">ابتعد عن الشاشات، تحرك قليلًا، واشرب ماءً لتجديد التركيز قبل الجلسة التالية.</div>
-            </div>
-          `;
-        }
-      }).join('');
-
-      const courseSummaryHtml = `
-        <div class="info-box" style="margin-top:8px; margin-bottom:0;">
-          <h4>🎯 توزيع المقررات والدروس (${totalLessonsCount} درس في ${totalStudyMins} دقيقة مذاكرة):</h4>
-          <p>${activeItems.map(it => {
-            const sumMins = lessonPlans
-              .filter(lp => lp.subject === it.subject && lp.prio === it.prio)
-              .reduce((a, b) => a + b.mins, 0);
-            return `<strong>${escapeHtml(it.subject)}</strong>: ${it.lessonCount} درس (${sumMins} د) [${prioLabel[it.prio]}]`;
-          }).join(' | ')}</p>
-        </div>
-      `;
-
-      const kpiStudy = card.querySelector('.pl-kpi-study');
-      const kpiRest = card.querySelector('.pl-kpi-rest');
-      const kpiSpan = card.querySelector('.pl-kpi-span');
-      const kpiEnd = card.querySelector('.pl-kpi-end');
-      const timelineEl = card.querySelector('.pl-timeline');
-
-      if (kpiStudy) kpiStudy.textContent = `${totalStudyMins} د (${totalLessonsCount} درس)`;
-      if (kpiRest) kpiRest.textContent = `${totalRestMins} د`;
-      if (kpiSpan) kpiSpan.textContent = `${(totalSpanMins / 60).toFixed(1).replace('.0', '')} ساعة`;
-      if (kpiEnd) kpiEnd.textContent = endClock;
-      if (timelineEl) timelineEl.innerHTML = timelineHtml + courseSummaryHtml;
-    }
-
-
-    function printStudySchedule(btn) {
-      const card = btn.closest('.planner-calc-card');
-      const printArea = document.getElementById('printScheduleArea');
-      if (!card || !printArea) return;
-
-      updateStudyPlanner(card);
-
-      const studyVal = card.querySelector('.pl-kpi-study')?.textContent || '';
-      const restVal = card.querySelector('.pl-kpi-rest')?.textContent || '';
-      const spanVal = card.querySelector('.pl-kpi-span')?.textContent || '';
-      const endVal = card.querySelector('.pl-kpi-end')?.textContent || '';
-      const timelineContent = card.querySelector('.pl-timeline')?.innerHTML || '';
-      const todayDate = new Date().toLocaleDateString('ar-BH', {
-        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
-      });
-
-      printArea.innerHTML = `
-        <div style="border-bottom:3px solid #0f4c81; padding-bottom:12px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center;">
-          <div>
-            <h1 style="font-size:1.35rem; color:#093256; margin:0 0 4px;">📅 جدول تنظيم الوقت اليومي للمذاكرة والراحة</h1>
-            <p style="font-size:0.85rem; color:#475569; margin:0;">مكتب الإرشاد الأكاديمي والتوجيه المهني وخدمة المجتمع • مدرسة التعاون الثانوية للبنين</p>
-          </div>
-          <div style="text-align:left; font-size:0.8rem; color:#334155;">
-            <div><strong>التاريخ:</strong> ${todayDate}</div>
-          </div>
-        </div>
-
-        <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin-bottom:14px;">
-          <div style="border:1px solid #cbd5e1; border-radius:10px; padding:8px; text-align:center; background:#f8fafc;">
-            <div style="font-size:0.95rem; font-weight:800; color:#093256;">${studyVal}</div>
-            <div style="font-size:0.74rem; color:#475569;">إجمالي وقت المذاكرة</div>
-          </div>
-          <div style="border:1px solid #cbd5e1; border-radius:10px; padding:8px; text-align:center; background:#f8fafc;">
-            <div style="font-size:0.95rem; font-weight:800; color:#0f766e;">${restVal}</div>
-            <div style="font-size:0.74rem; color:#475569;">إجمالي وقت الراحة</div>
-          </div>
-          <div style="border:1px solid #cbd5e1; border-radius:10px; padding:8px; text-align:center; background:#f8fafc;">
-            <div style="font-size:0.95rem; font-weight:800; color:#093256;">${spanVal}</div>
-            <div style="font-size:0.74rem; color:#475569;">المدة الكلية للجدول</div>
-          </div>
-          <div style="border:1px solid #cbd5e1; border-radius:10px; padding:8px; text-align:center; background:#f8fafc;">
-            <div style="font-size:0.95rem; font-weight:800; color:#093256;">${endVal}</div>
-            <div style="font-size:0.74rem; color:#475569;">وقت الانتهاء المتوقع</div>
-          </div>
-        </div>
-
-        <div class="schedule-timeline">${timelineContent}</div>
-
-        <div style="margin-top:18px; padding-top:10px; border-top:1px dashed #cbd5e1; font-size:0.78rem; color:#475569; text-align:center;">
-          مرشد التعاون الذكي • إعداد المرشد الأكاديمي والمهني: أ. عبدالنبي منصور محمد آل سعيد
-        </div>
-      `;
-
-      document.body.classList.add('print-schedule-mode');
-      const cleanup = () => {
-        document.body.classList.remove('print-schedule-mode');
-        window.removeEventListener('afterprint', cleanup);
-      };
-      window.addEventListener('afterprint', cleanup);
-      setTimeout(() => {
-        window.print();
-      }, 100);
-    }
-
-    /* Interactive USA Annual Budget Calculator */
-    function updateUsaBudget(card) {
-      if (!card) return;
-      const budgetInput = card.querySelector('.usa-budget-input');
-      const budget = Math.max(0, Number(budgetInput ? budgetInput.value : 50000) || 0);
-
-      const tuition = Number(card.querySelector('[data-bkey="tuition"]')?.value || 0);
-      const fees = Number(card.querySelector('[data-bkey="fees"]')?.value || 0);
-      const housing = Number(card.querySelector('[data-bkey="housing"]')?.value || 0);
-      const health = Number(card.querySelector('[data-bkey="health"]')?.value || 0);
-      const books = Number(card.querySelector('[data-bkey="books"]')?.value || 0);
-      const travel = Number(card.querySelector('[data-bkey="travel"]')?.value || 0);
-
-      card.querySelectorAll('.usa-val-lbl').forEach(lbl => {
-        const key = lbl.dataset.for;
-        const inp = card.querySelector(`[data-bkey="${key}"]`);
-        if (inp) lbl.textContent = `$${Number(inp.value).toLocaleString('en-US')}`;
-      });
-
-      const catTuition = tuition + fees;
-      const catLiving = housing + health;
-      const catTravel = books + travel;
-      const total = catTuition + catLiving + catTravel;
-      const diff = budget - total;
-      const ratioPct = budget > 0 ? Math.round((diff / budget) * 100) : 0;
-
-      const totalEl = card.querySelector('.usa-total-val');
-      const diffEl = card.querySelector('.usa-diff-val');
-      const ratioEl = card.querySelector('.usa-ratio-val');
-      const barTuition = card.querySelector('.bar-tuition');
-      const barLiving = card.querySelector('.bar-living');
-      const barTravel = card.querySelector('.bar-travel');
-
-      if (totalEl) totalEl.textContent = `$${total.toLocaleString('en-US')}`;
-      if (diffEl) {
-        diffEl.textContent = diff >= 0
-          ? `+$${diff.toLocaleString('en-US')} فائض`
-          : `-$${Math.abs(diff).toLocaleString('en-US')} عجز`;
-        diffEl.style.color = diff >= 0 ? '#065f46' : '#b91c1c';
-      }
-      if (ratioEl) ratioEl.textContent = `${ratioPct}%`;
-
-      const denom = Math.max(total, 1);
-      if (barTuition) barTuition.style.width = `${Math.min(100, (catTuition / denom) * 100)}%`;
-      if (barLiving) barLiving.style.width = `${Math.min(100, (catLiving / denom) * 100)}%`;
-      if (barTravel) barTravel.style.width = `${Math.min(100, (catTravel / denom) * 100)}%`;
-    }
-
-    function getTopicResponse(topic) {
-      const cfg = getConfig();
-
-      switch (topic) {
-        case 'tracks':
-          return `
-            <div class="card-title">📚 المسارات الثانوية والتخصصات المتاحة</div>
-            <p style="font-size:0.84rem; margin-bottom:6px;">تتنوع المسارات في المرحلة الثانوية لتناسب قدرات الطلبة وطموحاتهم الجامعية والمهنية:</p>
-            <div class="info-box">
-              <h4>🔬 المسار العلمي (العلوم والرياضيات)</h4>
-              <p>يركز على الفيزياء، الكيمياء، الأحياء، والرياضيات المتقدمة. يؤهل لتخصصات الطب، الهندسة، تقنية المعلومات، والعلوم التطبيقية.</p>
-            </div>
-            <div class="info-box">
-              <h4>💼 المسار التجاري والتجاري المطور</h4>
-              <p><strong>المسار التجاري:</strong> يركز على المحاسبة، الاقتصاد، الإدارة، والتسويق.<br>
-              <strong>التجاري المطور:</strong> مسار حديث يدمج مهارات ريادة الأعمال، التجارة الإلكترونية، التحليل المالي، والتطبيقات الرقمية الحديثة لتأهيل الطالب لسوق العمل المعاصر وكليات إدارة الأعمال.</p>
-            </div>
-            <div class="info-box">
-              <h4>📖 المسار الأدبي</h4>
-              <p>يركز على اللغات، التاريخ، الجغرافيا، والعلوم الاجتماعية. يؤهل لتخصصات القانون، الإعلام، التربية، اللغات والترجمة، والعلوم الإنسانية.</p>
-            </div>
-            <div class="info-box teal">
-              <h4>⚙️ التعليم الفني والمهني</h4>
-              <p>يجمع بين الدراسة النظرية والتدريب العملي التطبيقي في الورش والمختبرات (كهرباء، ميكانيكا، إلكترونيات، تبريد وتكييف، تقنية معلومات)، ويؤهل الطالب للالتحاق المباشر بسوق العمل أو استكمال الدراسة في الكليات التطبيقية مثل بوليتكنيك البحرين.</p>
-            </div>
-            <div class="info-box accent">
-              <h4>🚀 التعليم المطور</h4>
-              <p>نظام تعليمي مرن يركز على التعلم القائم على المشاريع، مهارات القرن الحادي والعشرين، التفكير الناقد، والتوظيف الفعّال للتقنية والبحث العلمي في التقييم بدلًا من الاعتماد الكلي على الحفظ.</p>
-            </div>
-            <div class="btn-grid">
-              <button class="action-btn teams-btn" onclick="handleTopic('teams_contact')">💬 استشر المرشد لاختيار مسارك</button>
-              <button class="action-btn" onclick="handleTopic('quiz')">🧭 جرب اختبار الميول السريع</button>
-            </div>
-          `;
-
-        case 'gpa':
-          return `
-            <div class="card-title">📈 خطة رفع التحصيل الدراسي وحاسبة المعدل</div>
-            <p style="font-size:0.84rem;">ابدأ بتطبيق <strong>إرشادات رفع التحصيل</strong> أولًا، ثم اضبط <strong>آلة تنظيم الوقت اليومية (3 – 4 ساعات متفاوتة)</strong> لتحديد أوقات المذاكرة والراحة وتوزيع دروسك تلقائيًا:</p>
-
-            <div class="info-box teal">
-              <h4>📌 أولًا: إرشادات عملية لرفع التحصيل الدراسي</h4>
-              <ul class="clean-list">
-                <li><strong>مبدأ الأولوية والأثر:</strong> ابدأ بالمقررات ذات الساعات المعتمدة الأعلى (4 ساعات) أو المواد التي تحتاج تعزيزًا، ثم انتقل للمواد الأخف.</li>
-                <li><strong>التعلم النشط بدل القراءة الصامتة:</strong> لخّص الفكرة بعد كل فقرة، وحل أسئلة وتدريبات دون النظر إلى الكتاب لاختبار الفهم الحقيقي.</li>
-                <li><strong>راحة ذهنية حقيقية:</strong> افصل تمامًا عن الجوال والمشتتات أثناء فترات الراحة، واجعلها لتمديد الجسم أو شرب الماء أو أخذ نفس عميق.</li>
-                <li><strong>متابعة المعدل والتحسين:</strong> راجع معدلك الفصلي والتراكمي بانتظام واستفد من حصص التقوية ومقررات التحسين في بداية الفصل.</li>
-              </ul>
-            </div>
-
-            <div class="planner-calc-card" oninput="updateStudyPlanner(this)" onchange="updateStudyPlanner(this)">
-              <div class="card-title" style="margin-bottom:6px;">⏱️ آلة تنظيم الوقت اليومية للمذاكرة والراحة (3 – 4 ساعات)</div>
-              <p style="font-size:0.78rem; color:var(--muted); margin-bottom:8px;">
-                اختر المدة الإجمالية للمذاكرة اليومية (من <strong>3 ساعات إلى 4 ساعات</strong> حسب رغبتك)، وحدد وقت البداية ومدة المذاكرة والراحة، ثم أضف دروسك ليحسب لك النظام الجدول الزمني الكامل تلقائيًا:
-              </p>
-
-              <div class="planner-grid-2">
-                <div class="planner-field">
-                  <label>إجمالي ساعات المذاكرة اليومية:</label>
-                  <select class="pl-total-hours">
-                    <option value="3">3 ساعات (180 دقيقة)</option>
-                    <option value="3.5" selected>3.5 ساعات (210 دقائق)</option>
-                    <option value="4">4 ساعات (240 دقيقة)</option>
-                  </select>
-                </div>
-                <div class="planner-field">
-                  <label>وقت بدء المذاكرة اليومية:</label>
-                  <input type="time" class="pl-start-time" value="16:00" />
-                </div>
-                <div class="planner-field">
-                  <label>مدة جلسة المذاكرة الواحدة:</label>
-                  <select class="pl-study-block">
-                    <option value="45">45 دقيقة مذاكرة</option>
-                    <option value="50" selected>50 دقيقة مذاكرة</option>
-                    <option value="60">60 دقيقة مذاكرة</option>
-                  </select>
-                </div>
-                <div class="planner-field">
-                  <label>مدة فترة الراحة بين الجلسات:</label>
-                  <select class="pl-rest-block">
-                    <option value="10" selected>10 دقائق راحة</option>
-                    <option value="15">15 دقيقة راحة</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="planner-lessons-box" data-active-track="all">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px; flex-wrap:wrap; gap:6px;">
-                  <strong style="font-size:0.82rem; color:var(--primary-dark);">1️⃣ اختر المقررات من حاسبة التعاون أو أضف مقررًا:</strong>
-                  <span class="pl-course-total-badge" style="font-size:0.72rem; color:var(--primary); font-weight:700;">32 مقررًا متاحًا</span>
-                </div>
-
-                <div class="course-filter-bar" onclick="handleCourseTrackFilter(event)">
-                  <button type="button" class="track-f-btn active" data-track="all">جميع مقررات توحيد المسارات</button>
-                  <button type="button" class="track-f-btn" data-track="common">المشتركة</button>
-                  <button type="button" class="track-f-btn" data-track="sci">العلمي</button>
-                  <button type="button" class="track-f-btn" data-track="biz">التجاري</button>
-                  <button type="button" class="track-f-btn" data-track="lit">الأدبي</button>
-                </div>
-
-                <div style="display:flex; gap:6px; align-items:center; margin:6px 0 4px; flex-wrap:wrap;">
-                  <select class="course-quick-pick" style="flex:1; min-width:200px; margin:0;" onchange="event.stopPropagation(); quickPickCourseToPlan(this)" title="اختر مقررًا من القائمة الكاملة لإضافته مباشرة إلى خطة المذاكرة">
-                    <option value="">🔽 افتح القائمة المنسدلة لاختيار مقرر وإضافته للجدول...</option>
-                  </select>
-                  <button type="button" class="action-btn solid" style="padding:8px 12px; font-size:0.78rem; white-space:nowrap;" onclick="addSelectedDropdownCourse(this)">➕ إضافة المقرر</button>
-                </div>
-                <div class="pl-pick-status" style="font-size:0.74rem; color:#0f766e; font-weight:700; min-height:18px; margin-bottom:6px;"></div>
-
-                <div style="font-size:0.74rem; color:var(--muted); font-weight:700; margin-bottom:4px;">المقررات المختارة في الجدول (اضغط × لإزالة أي مقرر):</div>
-                <div class="planner-courses-bar"></div>
-
-                <div class="custom-course-row">
-                  <input type="text" class="pl-new-course-inp" placeholder="أضف اسم مقرر جديد (مثال: تفاضل وتكامل أو اقتصاد)..." />
-                  <button type="button" class="action-btn" style="padding:5px 10px; font-size:0.75rem;" onclick="addCustomCourse(this)">+ إضافة مقرر</button>
-                </div>
-
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px; flex-wrap:wrap; gap:6px;">
-                  <strong style="font-size:0.82rem; color:var(--primary-dark);">2️⃣ حدد عدد الدروس لكل مقرر وأولوية المذاكرة:</strong>
-                  <button type="button" class="action-btn" style="padding:5px 10px; font-size:0.75rem;" onclick="addPlannerLesson(this)">+ إضافة مقرر/بند</button>
-                </div>
-
-                <div class="pl-lessons-list">
-                  <div class="planner-lesson-row">
-                    <select class="lesson-sub-sel"></select>
-                    <div class="lesson-count-wrap" title="عدد الدروس المراد مذاكرتها في هذا المقرر">
-                      <button type="button" class="cnt-btn" onclick="stepLessonCount(this, -1)">-</button>
-                      <span class="cnt-val">2</span>
-                      <input type="hidden" class="lesson-cnt-inp" value="2" />
-                      <button type="button" class="cnt-btn" onclick="stepLessonCount(this, 1)">+</button>
-                      <span style="font-size:0.72rem; color:var(--muted);">درس</span>
-                    </div>
-                    <select class="lesson-prio-sel">
-                      <option value="high" selected>أولوية عالية</option>
-                      <option value="med">أولوية متوسطة</option>
-                      <option value="low">مراجعة / خفيف</option>
-                    </select>
-                    <button type="button" class="remove-lesson-btn" onclick="removePlannerLesson(this)" title="حذف السطر">✕</button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="planner-summary-grid">
-                <div class="planner-kpi">
-                  <div class="planner-kpi-val pl-kpi-study">210 د</div>
-                  <div class="planner-kpi-lbl">إجمالي وقت المذاكرة</div>
-                </div>
-                <div class="planner-kpi">
-                  <div class="planner-kpi-val pl-kpi-rest">30 د</div>
-                  <div class="planner-kpi-lbl">إجمالي وقت الراحة</div>
-                </div>
-                <div class="planner-kpi">
-                  <div class="planner-kpi-val pl-kpi-span">4 ساعات</div>
-                  <div class="planner-kpi-lbl">المدة الكلية للجدول</div>
-                </div>
-                <div class="planner-kpi">
-                  <div class="planner-kpi-val pl-kpi-end">08:00 م</div>
-                  <div class="planner-kpi-lbl">وقت الانتهاء المتوقع</div>
-                </div>
-              </div>
-
-              <div class="schedule-timeline pl-timeline"></div>
-              <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
-                <button type="button" class="action-btn solid" style="flex:1;" onclick="printStudySchedule(this)">🖨️ طباعة جدول تنظيم الوقت</button>
-              </div>
-            </div>
-
-            <div class="btn-grid">
-              <a class="action-btn solid" href="${cfg.gpaUrl}" target="_blank" rel="noopener">🧮 فتح حاسبة المعدل الآن ↗</a>
-              <button class="action-btn teams-btn" onclick="handleTopic('teams_contact')">💬 مراجعة خطتك مع المرشد عبر Teams</button>
-            </div>
-          `;
-
-        case 'scholarships':
-          return `
-            <div class="card-title">🏅 البعثات والمنح الدراسية في مملكة البحرين</div>
-            <p style="font-size:0.84rem; margin-bottom:8px;">تتوفر في مملكة البحرين عدة جهات وطنية تقدم بعثات ومنحًا دراسية لخريجي المرحلة الثانوية وفق المعدل التراكمي ومعايير التنافس:</p>
-            
-            <div class="info-box">
-              <h4>1️⃣ بعثات ومنح وزارة التربية والتعليم</h4>
-              <p>تشمل <strong>البعثات الخارجية</strong> (في جامعات مرموقة بالخارج)، <strong>البعثات الداخلية</strong> (في جامعة البحرين وبوليتكنيك البحرين والجامعات الخاصة المعتمدة)، بالإضافة إلى <strong>المنح الدراسية المالية</strong> للطلبة المتفوقين (معدل 90% فأعلى).</p>
-            </div>
-            <div class="info-box accent">
-              <h4>2️⃣ برنامج ولي العهد للمنح الدراسية العالمية (CPISP)</h4>
-              <p>برنامج تنافسي رفيع المستوى يستهدف الطلبة البحرينيين المتفوقين في الصف الثاني الثانوي، ويوفر بعثات كاملة للدراسة في أرقى الجامعات العالمية مع برامج تدريبية وقيادية مكثفة.</p>
-            </div>
-            <div class="info-box teal">
-              <h4>3️⃣ وقف عيسى بن سلمان التعليمي الخيري</h4>
-              <p>يقدم بعثات دراسية للطلبة البحرينيين في التخصصات التي تلبي احتياجات سوق العمل في الجامعات المعتمدة داخل المملكة وخارجها وفق معايير الجدارة والاستحقاق.</p>
-            </div>
-            <div class="info-box">
-              <h4>4️⃣ برنامج «رايات» للمنح الدراسية (مؤسسة المبرة الخليفية)</h4>
-              <p>يوفر منحًا دراسية شاملة في الجامعات المحلية (مثل جامعة البحرين وبوليتكنيك البحرين)، مصحوبة بمخصص شهري، ورش عمل تطويرية، وفرص للتطوع وخدمة المجتمع.</p>
-            </div>
-            <div class="info-box">
-              <h4>5️⃣ بعثات ومنح الشركات والمؤسسات الوطنية</h4>
-              <p>تطرحها مؤسسات رائدة مثل (بابكو إنرجيز، ألبا، بتلكو/بيون، بنوك البحرين، وصندوق العمل «تمكين») لدعم تخصصات الهندسة، المالية، وتقنية المعلومات.</p>
-            </div>
-
-            <div class="card-title" style="margin-top:12px;">⚖️ مقارنة شاملة بين البعثة الدراسية والمنحة الدراسية</div>
-            <div class="comp-table-wrap">
-              <table class="comp-table">
-                <thead>
-                  <tr>
-                    <th style="width:24%;">وجه المقارنة</th>
-                    <th style="width:38%;">البعثة الدراسية (Scholarship)</th>
-                    <th style="width:38%;">المنحة الدراسية (Grant / Aid)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>التغطية المالية</strong></td>
-                    <td>شاملة بالكامل: الرسوم الدراسية + مخصص مالي شهري + تذاكر سفر وبدل سكن وتأمين صحي (للبعثات الخارجية).</td>
-                    <td>تغطي الرسوم الدراسية كليًا أو جزئيًا، أو تُصرف كمبلغ مالي مقطوع لدعم الطالب دون تغطية السكن أو السفر.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>نطاق الدراسة</strong></td>
-                    <td>تُمنح للدراسة <strong>داخل مملكة البحرين أو خارجها</strong> في جامعات وتخصصات تحددها الجهة المبتعثة.</td>
-                    <td>غالبًا ما تكون للدراسة <strong>داخل مملكة البحرين</strong> (مثل منحة وزارة التربية المالية أو منح الجامعات المحلية).</td>
-                  </tr>
-                  <tr>
-                    <td><strong>معايير القبول</strong></td>
-                    <td>تنافسية عالية تعتمد على المعدل التراكمي (عادة 90% فأعلى)، المقابلة الشخصية، واختبارات القبول/اللغة.</td>
-                    <td>تعتمد على استيفاء الحد الأدنى للمعدل المطلوب (مثل 90% لمنح الوزارة) أو معايير الاستحقاق الاجتماعي.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>الالتزامات</strong></td>
-                    <td>الالتزام بالخطة الدراسية والتخصص المحدد وعدم تغييره إلا بموافقة رسمية، والحفاظ على المعدل الجامعي المطلوب.</td>
-                    <td>الاستمرار في الدراسة الجامعية بنجاح وتقديم ما يثبت الانتظام الأكاديمي لاستمرار صرف الدعم.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="btn-grid">
-              <a class="action-btn solid" href="https://www.moe.gov.bh" target="_blank" rel="noopener">🌐 موقع وزارة التربية والتعليم ↗</a>
-              <a class="action-btn" href="https://www.cpisp.bh" target="_blank" rel="noopener">🌐 برنامج ولي العهد للمنح ↗</a>
-              <a class="action-btn" href="https://www.mkf.org.bh" target="_blank" rel="noopener">🌐 مؤسسة المبرة الخليفية (رايات) ↗</a>
-              <button class="action-btn" onclick="handleTopic('embassies')">🌐 استكشف منح السفارات بالبحرين</button>
-            </div>
-          `;
-
-        case 'embassies':
-          return `
-            <div class="card-title">🌐 البعثات والمنح المقدمة من السفارات في مملكة البحرين</div>
-            <p style="font-size:0.84rem; margin-bottom:8px;">تعلن عدة سفارات معتمدة في مملكة البحرين سنويًا عن برامج منح وبعثات دراسية للطلبة البحرينيين، سواء بشكل مباشر أو بالتنسيق مع <strong>وزارة التربية والتعليم</strong>:</p>
-            
-            <div class="info-box">
-              <h4>🇯🇵 منحة الحكومة اليابانية (MEXT) – سفارة اليابان</h4>
-              <p>منحة ممولة بالكامل لمرحلة البكالوريوس والدراسات العليا تشمل الرسوم الدراسية، تذاكر السفر، المخصص الشهري، وسنة تحضيرية لتعلم اللغة اليابانية. يُفتح التقديم عادة في شهري <strong>أبريل ومايو</strong>.</p>
-            </div>
-            <div class="info-box">
-              <h4>🇬🇧 المنح البريطانية وبرامج المجلس الثقافي البريطاني</h4>
-              <p>تشمل برامج التبادل والمنح الجامعية المشتركة، بالإضافة إلى منحة <strong>Chevening</strong> الممولة بالكامل لمرحلة الماجستير في الجامعات البريطانية.</p>
-            </div>
-            <div class="info-box">
-              <h4>🇺🇸 برامج التبادل ومنح سفارة الولايات المتحدة الأمريكية</h4>
-              <p>توفر السفارة الأمريكية ومكتب <strong>EducationUSA</strong> إرشادات القبول والمنح الجزئية والكاملة في الجامعات الأمريكية، وبرامج التبادل الشبابي والقيادي، ومنح <strong>Fulbright</strong> للدراسات العليا.</p>
-            </div>
-            <div class="info-box">
-              <h4>🇰🇷 منحة الحكومة الكورية (GKS) – سفارة جمهورية كوريا</h4>
-              <p>تغطي الرسوم الدراسية، تذاكر الطيران، التأمين الصحي، والمخصص الشهري مع سنة لتعلم اللغة الكورية في جامعات كوريا الجنوبية.</p>
-            </div>
-            <div class="info-box">
-              <h4>🇨🇳 🇫🇷 منح السفارة الصينية والسفارة الفرنسية</h4>
-              <p><strong>السفارة الصينية:</strong> تقدم منح الحكومة الصينية (CSC) في التخصصات الهندسية والتقنية والإدارية.<br>
-              <strong>السفارة الفرنسية:</strong> توفر منحًا وبرامج دعم للدراسة في الجامعات الحكومية الفرنسية عبر وكالة <strong>Campus France</strong>.</p>
-            </div>
-            <div class="info-box teal">
-              <h4>🤝 منح التبادل الثقافي عبر وزارة التربية والتعليم</h4>
-              <p>تُطرح مقاعد دراسية مخصصة للطلبة البحرينيين من سفارات دول مجلس التعاون والدول العربية والصديقة (مثل الكويت، الإمارات، مصر، الأردن، والمغرب) عبر إعلانات إدارة البعثات والملحقيات الثقافية.</p>
-            </div>
-
-            <div class="info-box accent">
-              <h4>📌 نصائح ذهبية للتقديم على منح السفارات:</h4>
-              <ul class="clean-list">
-                <li><strong>التقديم المبكر:</strong> تُغلق معظم منح السفارات قبل بدء العام الجامعي بـ <strong>6 إلى 10 أشهر</strong>.</li>
-                <li><strong>تجهيز الملف مسبقًا:</strong> احرص على توفر شهادة الآيلتس (IELTS) أو التوفل، السيرة الذاتية، رسائل التوصية من المعلمين، ورسالة الدافع (Statement of Purpose).</li>
-                <li><strong>الاعتماد الأكاديمي:</strong> تأكد من إدراج الجامعة والتخصص ضمن قوائم الجامعات الموصى بها لدى <strong>مجلس التعليم العالي في البحرين</strong> قبل السفر.</li>
-              </ul>
-            </div>
-            <div class="btn-grid">
-              <button class="action-btn solid" onclick="handleTopic('study_usa')">🇺🇸 خطوات وميزانية الدراسة في أمريكا</button>
-              <button class="action-btn teams-btn" onclick="handleTopic('teams_contact')">💬 استشر المرشد لتجهيز ملف المنحة</button>
-              <button class="action-btn" onclick="handleTopic('study_abroad')">✈️ ضوابط الدراسة خارج البحرين</button>
-            </div>
-          `;
-
-        case 'gov_unis':
-          return `
-            <div class="card-title">🏛️ مؤسسات التعليم العالي الحكومية في البحرين</div>
-            <div class="info-box">
-              <h4>🎓 جامعة البحرين (University of Bahrain - UOB)</h4>
-              <p><strong>الموقع:</strong> الصخير.<br>
-              الجامعة الوطنية الأم في مملكة البحرين، تضم كليات متعددة تشمل: الهندسة، تقنية المعلومات، إدارة الأعمال، العلوم، الحقوق، الآداب، العلوم الصحية والرياضية، وكلية البحرين للمعلمين، وتمنح درجات الدبلوم المشارك والبكالوريوس والدراسات العليا.</p>
-              <div class="cost-pill">💰 التكاليف للطلبة البحرينيين: رسوم رمزية مدعومة (حوالي 8 د.ب للساعة المعتمدة للبكالوريوس، مع إعفاء للمتفوقين والمستحقين وفق الضوابط).</div>
-              <div style="margin-top:8px;">
-                <a class="action-btn solid" href="https://www.uob.edu.bh" target="_blank" rel="noopener">🌐 الموقع الرسمي لجامعة البحرين ↗</a>
-              </div>
-            </div>
-            <div class="info-box teal">
-              <h4>⚙️ بوليتكنيك البحرين (Bahrain Polytechnic) — بعد دمج معهد البحرين للتدريب (BTI)</h4>
-              <p><strong>الموقع:</strong> مدينة عيسى.<br>
-              مؤسسة تعليم عالٍ حكومية تركز على <strong>التعليم التطبيقي والتدريب العملي</strong> القائم على حل المشكلات لتخريج كفاءات جاهزة لسوق العمل، وقد تم <strong>دمج معهد البحرين للتدريب (BTI)</strong> معها لتتكامل البرامج التطبيقية والفنية والمهنية والتدريبية تحت مظلة واحدة في الهندسة، تكنولوجيا المعلومات والاتصالات، إدارة الأعمال، اللوجستيات، الإعلام الرقمي، والتصميم المرئي، والتدريب المهني.</p>
-              <div class="cost-pill">💰 التكاليف للطلبة البحرينيين: رسوم حكومية مدعومة (حوالي 120 د.ب للفصل الدراسي للبكالوريوس وفق الشروط المعتمدة، مع خيارات الدعم والمنح).</div>
-              <div style="margin-top:8px;">
-                <a class="action-btn teal-btn" href="https://www.polytechnic.bh" target="_blank" rel="noopener">🌐 الموقع الرسمي لبوليتكنيك البحرين ↗</a>
-              </div>
-            </div>
-          `;
-
-        case 'private_unis':
-          return renderPrivateUnisHtml('all');
-
-        case 'brochure':
-          return `
-            <div class="card-title">📄 نشرة إرشادية: بوصلة المستقبل (للطلبة وأولياء الأمور)</div>
-            <p style="font-size:0.84rem; margin-bottom:8px;">
-              <strong>مكتب الإرشاد الأكاديمي والتوجيه المهني وخدمة المجتمع</strong> — خلاصة مؤشرات سوق العمل المحلي والإقليمي لمساعدتك في اختيار تخصص جامعي واعد:
-            </p>
-
-            <div class="info-box">
-              <h4>📊 أولًا: حقائق وأرقام من سوق العمل البحريني</h4>
-              <ul class="clean-list">
-                <li><strong>التوجه نحو الاقتصاد الرقمي:</strong> يُتوقع أن تسهم القطاعات غير النفطية بنحو <strong>90%</strong> من الناتج المحلي بحلول 2030، مما يضاعف الطلب على المهارات التقنية والحديثة.</li>
-                <li><strong>فرص التوظيف والتدريب:</strong> تستهدف الخطط الوطنية توفير <strong>20,000</strong> وظيفة و<strong>10,000</strong> فرصة تدريبية سنويًا للكوادر البحرينية في القطاعات الواعدة.</li>
-                <li><strong>تنبيه حول التكدس الوظيفي:</strong> تشهد التخصصات التقليدية (مثل: <strong>المحاسبة التقليدية، الهندسة العامة والتصميم الداخلي، التخصصات التربوية، والآداب واللغات</strong>) قوائم انتظار طويلة لعدم ارتباطها بالمهارات الرقمية الحديثة.</li>
-              </ul>
-            </div>
-
-            <div class="card-title" style="margin-top:10px;">🎯 ثانيًا: القطاعات والتخصصات الأكثر طلبًا</div>
-            <div class="comp-table-wrap">
-              <table class="comp-table">
-                <thead>
-                  <tr>
-                    <th style="width:27%;">القطاع الواعد</th>
-                    <th style="width:45%;">أبرز التخصصات والمهن المطلوبة</th>
-                    <th style="width:28%;">متوسط الراتب الشهري</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>التقنية والذكاء الاصطناعي</strong></td>
-                    <td>هندسة البرمجيات، الأمن السيبراني، الحوسبة السحابية، علم وتحليل البيانات.</td>
-                    <td><strong>650 – 2,800</strong> د.ب</td>
-                  </tr>
-                  <tr>
-                    <td><strong>التكنولوجيا المالية (FinTech)</strong></td>
-                    <td>المدفوعات الرقمية، الامتثال ومكافحة غسل الأموال، إدارة المخاطر والاستثمار.</td>
-                    <td><strong>600 – 2,500</strong> د.ب</td>
-                  </tr>
-                  <tr>
-                    <td><strong>الرعاية الصحية</strong></td>
-                    <td>التمريض المتخصص (العناية الحرجة والطوارئ)، المختبرات الطبية، العلاج الطبيعي.</td>
-                    <td><strong>600 – 3,500+</strong> د.ب</td>
-                  </tr>
-                  <tr>
-                    <td><strong>الهندسة والطاقة واللوجستيات</strong></td>
-                    <td>الطاقة المتجددة، هندسة الصيانة والميكانيكا الصناعية، إدارة سلاسل الإمداد.</td>
-                    <td><strong>1,100 – 2,200</strong> د.ب</td>
-                  </tr>
-                  <tr>
-                    <td><strong>التجارة الإلكترونية والسياحة</strong></td>
-                    <td>التسويق الرقمي، تجربة المستخدم (UX)، إدارة الفعاليات والضيافة.</td>
-                    <td><strong>500 – 1,500</strong> د.ب</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="info-box teal" style="margin-top:10px;">
-              <h4>🌟 ثالثًا: 3 خطوات ذهبية لضمان التميز قبل التخرج</h4>
-              <ul class="clean-list">
-                <li><strong>1. ادمج تخصصك بالتقنية:</strong> اختيارك لتخصص كالإدارة أو المحاسبة أو الهندسة يصبح أكثر قوة وجاذبية لأصحاب العمل عند دمجه بمهارات <strong>تحليل البيانات أو الذكاء الاصطناعي</strong>.</li>
-                <li><strong>2. احصل على الشهادات الاحترافية:</strong> استثمر دعم صندوق العمل «تمكين» للحصول على شهادات معتمدة عالميًا أثناء الدراسة الجامعية (مثل: <strong>AWS</strong> في التقنية، <strong>CFA</strong> في المالية، <strong>PMP</strong> في إدارة المشاريع).</li>
-                <li><strong>3. طوّر مهاراتك الشخصية:</strong> إتقان <strong>اللغة الإنجليزية المهنية</strong>، والقدرة على حل المشكلات، والعمل بروح الفريق هي المعايير الحاسمة في المقابلات الوظيفية.</li>
-              </ul>
-            </div>
-
-            <div class="info-box accent">
-              <h4>👨‍👩‍👦 نصيحة لوليّ الأمر:</h4>
-              <p>ناقش ابنك في ميوله وقدراته، وادعمه في البحث عن التخصصات المتجددة بدلًا من الاقتصار على المسميات الوظيفية التقليدية؛ فوظائف المستقبل تُبنى على <strong>المهارة</strong> بقدر ما تُبنى على <strong>الشهادة</strong>.</p>
-            </div>
-
-            <div class="btn-grid">
-              <button class="action-btn solid" onclick="handleTopic('career_world')">🧭 استكشف عالم المهن والميول</button>
-              <button class="action-btn teams-btn" onclick="handleTopic('teams_contact')">💬 تواصل مع فريق الإرشاد عبر Teams</button>
-            </div>
-          `;
-
-        case 'career_world':
-          return `
-            <div class="card-title">🧭 عالم المهن واكتشاف الميول المهنية</div>
-            <div class="info-box">
-              <h4>🌍 ما هي منصة «عالم المهن»؟</h4>
-              <p><strong>عالم المهن</strong> هو دليل تفاعلي شامل يساعد الطلبة على استكشاف المهن المستقبلية، التعرف على المهام اليومية لكل وظيفة، المهارات المطلوبة، المسارات الأكاديمية المؤهلة لها، وارتباطها باحتياجات سوق العمل في مملكة البحرين.</p>
-            </div>
-            <div class="btn-grid">
-              <a class="action-btn solid" href="https://careerworld.bh/" target="_blank" rel="noopener">🌐 استكشاف عالم المهن وسوق العمل ↗</a>
-              <button class="action-btn teal-btn" onclick="handleTopic('quiz')">📝 ابدأ مقياس الميول السريع (3 أسئلة)</button>
-            </div>
-          `;
-
-        case 'quiz':
-          return renderQuizStep(1, {});
-
-        case 'study_abroad':
-          return `
-            <div class="card-title">✈️ تعليمات وإرشادات الدراسة خارج مملكة البحرين</div>
-            <p style="font-size:0.84rem; margin-bottom:6px;">قبل اتخاذ قرار الدراسة الجامعية خارج المملكة، التزم بالخطوات الرسمية التالية لضمان معادلة شهادتك مستقبلاً:</p>
-            <div class="info-box accent">
-              <h4>1️⃣ التحقق من اعتماد الجامعة والتخصص</h4>
-              <p>راجع قائمة الجامعات الموصى بها لدى <strong>الأمانة العامة لمجلس التعليم العالي (HEC)</strong> وتأكد أن التخصص والدرجة العلمية معتمدان وليسا بنظام الانتساب أو الدراسة عن بُعد غير المعتمدة.</p>
-            </div>
-            <div class="info-box">
-              <h4>2️⃣ نظام الانتظام الكلي والإقامة</h4>
-              <p>يشترط لمعادلة الشهادة الجامعية الالتزام بنظام <strong>الانتظام الكلي (Full-Time)</strong> والإقامة الفعلية في بلد الدراسة طوال المدة المقررة للبرنامج.</p>
-            </div>
-            <div class="info-box teal">
-              <h4>3️⃣ تصديق الوثائق وفتح ملف بالملحقية الثقافية</h4>
-              <ul class="clean-list">
-                <li>تصديق كشف الدرجات وشهادة الثانوية العامة من وزارة التربية والتعليم ووزارة الخارجية البحرينية.</li>
-                <li>فتح ملف طالب لدى <strong>الملحقية الثقافية البحرينية</strong> في بلد الدراسة فور الوصول.</li>
-                <li>تجهيز اختبارات اللغة المطلوبة (IELTS / TOEFL) والتأمين الصحي وتأشيرة الطالب قبل السفر بوقت كافٍ.</li>
-              </ul>
-            </div>
-            <div class="btn-grid">
-              <button class="action-btn solid" onclick="handleTopic('study_usa')">🇺🇸 خطوات وميزانية الدراسة في أمريكا</button>
-              <a class="action-btn" href="https://www.moe.gov.bh" target="_blank" rel="noopener">🏛️ موقع مجلس التعليم العالي ↗</a>
-              <button class="action-btn teams-btn" onclick="handleTopic('teams_contact')">💬 استشارة المرشد قبل السفر</button>
-            </div>
-          `;
-
-        case 'study_usa':
-          return `
-            <div class="card-title">🇺🇸 خطوات وتكاليف الدراسة في الولايات المتحدة الأمريكية</div>
-            <p style="font-size:0.84rem; margin-bottom:6px;">تتطلب الدراسة في أمريكا تخطيطًا مبكرًا (قبل <strong>9 إلى 15 شهرًا</strong>) مع مراعاة الفروق الكبيرة في الرسوم والمعيشة بين الجامعات والولايات:</p>
-
-            <div class="info-box accent">
-              <h4>1️⃣ تحديد المسار والاعتماد الأكاديمي</h4>
-              <p>اختر البرنامج المناسب (بكالوريوس 4 سنوات أو مسار الكليات المجتمعية <strong>2+2</strong>)، وتأكد من الاعتماد الإقليمي للجامعة وقبول التخصص لدى مجلس التعليم العالي بالبحرين بنظام <strong>الانتظام الكلي (Full-Time)</strong>.</p>
-            </div>
-            <div class="info-box">
-              <h4>2️⃣ اختبارات اللغة والقبول وتجهيز الملف</h4>
-              <p>استوفِ شروط اللغة الإنجليزية (TOEFL / IELTS / اختبار الجامعة) ومتطلبات القبول (مثل SAT أو ACT لبعض البرامج)، وجهّز كشف الدرجات المترجم والمصدق، السيرة الذاتية، خطابات التوصية، والبيان الشخصي (<strong>Personal Statement</strong>).</p>
-            </div>
-            <div class="info-box teal">
-              <h4>3️⃣ التقديم والحصول على القبول ونموذج I-20</h4>
-              <p>قدّم طلب الالتحاق وإثبات التمويل أو البعثة، وبعد القبول تُصدر المؤسسة نموذج <strong>I-20</strong> (لتأشيرة الطالب <strong>F-1</strong>) أو نموذج <strong>DS-2019</strong> (لبرامج التبادل <strong>J-1</strong>).</p>
-            </div>
-            <div class="info-box">
-              <h4>4️⃣ رسوم SEVIS والتأشيرة والمقابلة</h4>
-              <p>ادفع رسوم <strong>SEVIS I-901</strong> (~350$) ورسوم طلب التأشيرة MRV (~185$)، عبّئ استمارة <strong>DS-160</strong>، واحجز موعد المقابلة في السفارة الأمريكية بالبحرين.</p>
-            </div>
-            <div class="info-box accent">
-              <h4>5️⃣ تصديق الوثائق والملحقية وتجهيزات السفر</h4>
-              <p>صدّق وثائقك رسميًا، وتابع الملحقية الثقافية والجهة المبتعثة، ورتّب السكن والتأمين الصحي (1,500 – 3,500$ سنويًا) وتذاكر السفر (800 – 2,000$) قبل بدء الدراسة.</p>
-            </div>
-
-            <div class="card-title" style="margin-top:10px;">📊 التكاليف السنوية التقديرية في أمريكا (USD)</div>
-            <div class="comp-table-wrap">
-              <table class="comp-table">
-                <thead>
-                  <tr>
-                    <th style="width:28%;">البند</th>
-                    <th style="width:36%;">النطاق السنوي التقديري</th>
-                    <th style="width:36%;">ملاحظات</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>الرسوم الدراسية</strong></td>
-                    <td>6,000 – 20,000$ (مجتمع)<br>20,000 – 45,000$ (حكومي)<br>35,000 – 65,000+$ (خاص)</td>
-                    <td>تختلف حسب التخصص والولاية والمنح أو الإعفاءات.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>السكن والوجبات</strong></td>
-                    <td>8,000 – 18,000$ (أو أعلى في المدن الكبرى)</td>
-                    <td>المدن المتوسطة والسكن المشترك أقل تكلفة من المدن الكبرى.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>التأمين الصحي والكتب والتنقل</strong></td>
-                    <td>1,500 – 3,500$ (تأمين)<br>2,000 – 5,000$ (كتب وتنقل ومصاريف)</td>
-                    <td>التأمين الصحي إلزامي غالبًا في الجامعات الأمريكية.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="budget-calc-card" oninput="updateUsaBudget(this)">
-              <div class="card-title" style="margin-bottom:6px;">🧮 حاسبة ميزانية الدراسة السنوية في أمريكا (تفاعلية)</div>
-              <div class="form-group" style="margin-bottom:8px;">
-                <label style="color:var(--primary-dark);">الميزانية أو التمويل السنوي المتاح ($):</label>
-                <input type="number" class="usa-budget-input" value="50000" min="0" step="500" style="direction:ltr;" />
-              </div>
-
-              <div class="budget-summary-grid">
-                <div class="budget-kpi">
-                  <div class="budget-kpi-val usa-total-val">$51,100</div>
-                  <div class="budget-kpi-lbl">إجمالي التكاليف السنوية</div>
-                </div>
-                <div class="budget-kpi">
-                  <div class="budget-kpi-val usa-diff-val" style="color:#b91c1c;">-$1,100 عجز</div>
-                  <div class="budget-kpi-lbl">الفائض أو العجز</div>
-                </div>
-                <div class="budget-kpi">
-                  <div class="budget-kpi-val usa-ratio-val">-2%</div>
-                  <div class="budget-kpi-lbl">نسبة المتبقي من الميزانية</div>
-                </div>
-              </div>
-
-              <div class="budget-bar" title="توزيع التكاليف حسب الفئة">
-                <div class="bar-tuition" style="width:56%; background:#0f4c81;"></div>
-                <div class="bar-living" style="width:32%; background:#0d9488;"></div>
-                <div class="bar-travel" style="width:12%; background:#d97706;"></div>
-              </div>
-
-              <div class="budget-field-row">
-                <div class="budget-field-top"><span>الرسوم الدراسية السنوية</span><span class="usa-val-lbl" data-for="tuition">$28,000</span></div>
-                <input type="range" data-bkey="tuition" min="5000" max="70000" step="500" value="28000" />
-              </div>
-              <div class="budget-field-row">
-                <div class="budget-field-top"><span>رسوم خدمات طلابية ومختبرات</span><span class="usa-val-lbl" data-for="fees">$800</span></div>
-                <input type="range" data-bkey="fees" min="0" max="3000" step="100" value="800" />
-              </div>
-              <div class="budget-field-row">
-                <div class="budget-field-top"><span>السكن والوجبات السنوية</span><span class="usa-val-lbl" data-for="housing">$14,000</span></div>
-                <input type="range" data-bkey="housing" min="5000" max="30000" step="500" value="14000" />
-              </div>
-              <div class="budget-field-row">
-                <div class="budget-field-top"><span>التأمين الصحي السنوي</span><span class="usa-val-lbl" data-for="health">$2,200</span></div>
-                <input type="range" data-bkey="health" min="0" max="5000" step="100" value="2200" />
-              </div>
-              <div class="budget-field-row">
-                <div class="budget-field-top"><span>الكتب والمواصلات والمصاريف الشخصية</span><span class="usa-val-lbl" data-for="books">$3,500</span></div>
-                <input type="range" data-bkey="books" min="500" max="10000" step="250" value="3500" />
-              </div>
-              <div class="budget-field-row" style="margin-bottom:0;">
-                <div class="budget-field-top"><span>رسوم التأشيرة/SEVIS وتذاكر السفر</span><span class="usa-val-lbl" data-for="travel">$1,800</span></div>
-                <input type="range" data-bkey="travel" min="500" max="4000" step="100" value="1800" />
-              </div>
-              <p style="font-size:0.71rem; color:var(--muted); margin-top:7px;">
-                * أرقام تقديرية للطلبة الدوليين بالدولار الأمريكي؛ راجع موقع الجامعة المحددة للحصول على الرسوم الدقيقة.
-              </p>
-            </div>
-
-            <div class="btn-grid">
-              <a class="action-btn solid" href="https://educationusa.state.gov" target="_blank" rel="noopener">🌐 منصة EducationUSA الأمريكية ↗</a>
-              <button class="action-btn teams-btn" onclick="handleTopic('teams_contact')">💬 استشر المرشد حول التقديم لأمريكا</button>
-            </div>
-          `;
-
-        case 'community':
-          const formBtn = cfg.communityForm
-            ? `<a class="action-btn solid" href="${cfg.communityForm}" target="_blank" rel="noopener">📝 تسجيل ساعات خدمة المجتمع ↗</a>`
-            : '';
-          return `
-            <div class="card-title">🤝 خدمة المجتمع والفرص التطوعية</div>
-            <div class="info-box teal">
-              <h4>📋 متطلبات خدمة المجتمع:</h4>
-              <ul class="clean-list">
-                <li>إتمام <strong>30 ساعة تطوعية معتمدة</strong> كمتطلب للتخرج في المرحلة الثانوية.</li>
-                <li>المشاركة في المبادرات المدرسية (التنظيم، الإرشاد الطلابي، اللجان الثقافية والبيئية) أو الجهات المجتمعية المعتمدة.</li>
-                <li>توثيق المشاركة عبر استمارة خدمة المجتمع واعتمادها من اختصاصي خدمة المجتمع بالمدرسة.</li>
-              </ul>
-            </div>
-            <div class="btn-grid">
-              ${formBtn}
-              <a class="action-btn teams-btn" href="${buildTeamsUrl(cfg.communityTeams)}" target="_blank" rel="noopener">💬 مراسلة اختصاصي خدمة المجتمع (Teams)</a>
-            </div>
-          `;
-
-        case 'teams_contact':
-          return `
-            <div class="card-title">💬 التواصل المباشر عبر Microsoft Teams</div>
-            <p style="font-size:0.84rem; margin-bottom:8px;">يمكنك بدء محادثة فورية أو طلب استشارة فردية عبر <strong>مايكروسوفت تيمز</strong> مع الفريق المختص في مدرسة التعاون:</p>
-            <div class="info-box teams">
-              <h4>👨‍🏫 المرشد الأكاديمي والمهني</h4>
-              <p>للاستشارات الأكاديمية، اختيار المسار، تحسين المعدل، التخطيط الجامعي، والبعثات والمنح الدراسية.</p>
-              <div style="margin-top:8px;">
-                <a class="action-btn teams-btn" href="${buildTeamsUrl(cfg.counselorTeams)}" target="_blank" rel="noopener">💬 بدء محادثة Teams مع المرشد الأكاديمي ↗</a>
-              </div>
-            </div>
-            <div class="info-box teal">
-              <h4>🤝 اختصاصي خدمة المجتمع</h4>
-              <p>للاستفسار عن الفرص التطوعية المعتمدة، توثيق واعتماد ساعات خدمة المجتمع، والمبادرات الطلابية.</p>
-              <div style="margin-top:8px;">
-                <a class="action-btn teal-btn" href="${buildTeamsUrl(cfg.communityTeams)}" target="_blank" rel="noopener">💬 بدء محادثة Teams مع اختصاصي خدمة المجتمع ↗</a>
-              </div>
-            </div>
-            <p style="font-size:0.76rem; color:var(--muted); margin-top:6px;">
-              * ملاحظة: يمكن لإدارة المكتب ضبط البريد الإلكتروني المباشر لكل حساب من زر <strong>«⚙️ الإعدادات»</strong> في الأعلى.
-            </p>
-          `;
-
-        case 'credits':
-          return `
-            <div class="card-title">🏅 الإشراف والإعداد والشكر</div>
-            <div class="info-box">
-              <h4>🏛️ الإشراف العام</h4>
-              <p><strong>أ. محمود عبدالحسين الإسكافي</strong> — مدير المدرسة</p>
-            </div>
-            <div class="info-box teal">
-              <h4>📋 المتابعة والإدارة المدرسية</h4>
-              <ul class="clean-list">
-                <li><strong>المتابعة:</strong> أ. عادل أحمد جاسم</li>
-                <li><strong>المديرون المساعدون:</strong> أ. عادل أحمد جاسم، أ. وليد جاسم القلاف، أ. هاشم عبدالحميد الكوهجي</li>
-              </ul>
-            </div>
-            <div class="info-box accent">
-              <h4>🙏 شكر خاص لأعضاء مكتب الإرشاد الأكاديمي والمهني وخدمة المجتمع</h4>
-              <ul class="clean-list">
-                <li><strong>أ. محمد خليل ابراهيم</strong></li>
-                <li><strong>أ. السيد مجيد باقر عبدالله</strong></li>
-              </ul>
-            </div>
-            <div class="info-box teams">
-              <h4>💻 إعداد</h4>
-              <p>إعداد المرشد الأكاديمي والمهني: <strong>أ. عبدالنبي منصور محمد آل سعيد</strong></p>
-            </div>
-          `;
-
-        default:
-          return null;
-      }
-    }
-
-    /* Interactive Mini Career Quiz */
-    function renderQuizStep(step, scores) {
-      const s = JSON.stringify(scores).replace(/"/g, '&quot;');
-      if (step === 1) {
-        return `
-          <div class="card-title">🧭 مقياس الميول السريع (السؤال 1 من 3)</div>
-          <p style="font-size:0.86rem; font-weight:700; margin-bottom:6px;">ما النشاط الذي تستمتع به أكثر في وقت فراغك أو أثناء الدراسة؟</p>
-          <button class="quiz-option" onclick='answerQuiz(1, "sci", ${s})'>🔬 حل المسائل الرياضية، التجارب العلمية، أو البرمجة والتقنية</button>
-          <button class="quiz-option" onclick='answerQuiz(1, "biz", ${s})'>💼 التخطيط للمشاريع، إدارة الميزانيات، والعمل التجاري</button>
-          <button class="quiz-option" onclick='answerQuiz(1, "tech", ${s})'>⚙️ فك وتركيب الأجهزة، الصيانة، والعمل التطبيقي الميداني</button>
-          <button class="quiz-option" onclick='answerQuiz(1, "lit", ${s})'>📖 الكتابة، القراءة، اللغات، أو الحوار والإقناع</button>
-        `;
-      }
-      if (step === 2) {
-        return `
-          <div class="card-title">🧭 مقياس الميول السريع (السؤال 2 من 3)</div>
-          <p style="font-size:0.86rem; font-weight:700; margin-bottom:6px;">في المشاريع الجماعية بالمدرسة، ما الدور الذي تفضله غالبًا؟</p>
-          <button class="quiz-option" onclick='answerQuiz(2, "sci", ${s})'>💻 البحث والتحليل التقني وإيجاد الحلول الدقيقة</button>
-          <button class="quiz-option" onclick='answerQuiz(2, "biz", ${s})'>📊 قيادة الفريق، توزيع المهام، وتنظيم الموارد</button>
-          <button class="quiz-option" onclick='answerQuiz(2, "tech", ${s})'>🛠️ التنفيذ العملي وبناء النموذج أو التجربة بيدي</button>
-          <button class="quiz-option" onclick='answerQuiz(2, "lit", ${s})'>🎤 إعداد العرض التقديمي وصياغة المحتوى والتحدث أمام الجمهور</button>
-        `;
-      }
-      if (step === 3) {
-        return `
-          <div class="card-title">🧭 مقياس الميول السريع (السؤال 3 من 3)</div>
-          <p style="font-size:0.86rem; font-weight:700; margin-bottom:6px;">ما بيئة العمل المستقبلية التي تطمح إليها؟</p>
-          <button class="quiz-option" onclick='answerQuiz(3, "sci", ${s})'>🏥 المختبرات الطبية، الشركات التقنية، أو المواقع الهندسية</button>
-          <button class="quiz-option" onclick='answerQuiz(3, "biz", ${s})'>🏦 البنوك، الشركات الاستثمارية، أو تأسيس مشروعي الخاص</button>
-          <button class="quiz-option" onclick='answerQuiz(3, "tech", ${s})'>🏭 المصانع، الورش الهندسية المتقدمة، أو القطاع اللوجستي</button>
-          <button class="quiz-option" onclick='answerQuiz(3, "lit", ${s})'>⚖️ المحاكم، المؤسسات الإعلامية، أو السلك الدبلوماسي والتعليمي</button>
-        `;
-      }
-    }
-
-    function answerQuiz(step, choice, scores) {
-      scores[choice] = (scores[choice] || 0) + 1;
-      if (step < 3) {
-        appendMessage(renderQuizStep(step + 1, scores), 'bot');
-        return;
-      }
-
-      const best = Object.keys(scores).reduce((a, b) => (scores[a] >= scores[b] ? a : b));
-      const results = {
-        sci: {
-          title: '🔬 المسار العلمي والتقني',
-          desc: 'تمتلك ميولًا تحليلية وعلمية واضحة. يناسبك <strong>المسار العلمي</strong> في المرحلة الثانوية.',
-          majors: 'الطب والعلوم الصحية، الهندسة بأنواعها، علوم الحاسوب والذكاء الاصطناعي، والأمن السيبراني.'
-        },
-        biz: {
-          title: '💼 المسار التجاري والتجاري المطور',
-          desc: 'تمتلك عقلية تنظيمية وقيادية. يناسبك <strong>المسار التجاري أو التجاري المطور</strong>.',
-          majors: 'إدارة الأعمال، المحاسبة والمالية، العلوم المصرفية، التسويق الرقمي، وسلاسل الإمداد.'
-        },
-        tech: {
-          title: '⚙️ التعليم الفني والمهني والتطبيقي',
-          desc: 'تميل إلى التطبيق العملي وحل المشكلات الواقعية. يناسبك <strong>التعليم الفني والمهني</strong> أو برامج <strong>بوليتكنيك البحرين</strong>.',
-          majors: 'الهندسة التطبيقية، الإلكترونيات، تقنية المعلومات التطبيقية، وإدارة العمليات اللوجستية.'
-        },
-        lit: {
-          title: '📖 المسار الأدبي والعلوم الإنسانية',
-          desc: 'تتميز بمهارات التواصل واللغة والتعبير. يناسبك <strong>المسار الأدبي</strong>.',
-          majors: 'القانون، الإعلام والعلاقات العامة، اللغات والترجمة، التربية، والعلوم السياسية.'
-        }
-      };
-
-      const res = results[best];
-      appendMessage(`
-        <div class="card-title">🎯 نتيجة مقياس الميول السريع</div>
-        <div class="info-box teal">
-          <h4>${res.title}</h4>
-          <p>${res.desc}</p>
-          <p style="margin-top:6px;"><strong>أبرز التخصصات الجامعية المقترحة:</strong> ${res.majors}</p>
-        </div>
-        <div class="btn-grid">
-          <button class="action-btn" onclick="handleTopic('private_unis')">🎓 استعرض الجامعات حسب التخصص والتكاليف</button>
-          <button class="action-btn teams-btn" onclick="handleTopic('teams_contact')">💬 ناقش نتيجتك مع المرشد</button>
-        </div>
-      `, 'bot');
-    }
-
-    function handleTopic(topic) {
-      const labels = {
-        tracks: 'ما هي المسارات الثانوية والتخصصات المتاحة؟',
-        gpa: 'أريد استخدام حاسبة المعدل الفصلي والتراكمي',
-        scholarships: 'أعطني معلومات عن البعثات والمنح الدراسية ومقارنة بينهما',
-        embassies: 'ما هي البعثات والمنح المقدمة من السفارات في البحرين؟',
-        gov_unis: 'أريد روابط ومعلومات وتكاليف جامعة البحرين وبوليتكنيك البحرين',
-        private_unis: 'أريد قائمة الجامعات الخاصة في البحرين مصنفة حسب التخصص وتكاليفها',
-        brochure: 'أريد قراءة نشرة بوصلة المستقبل للتخصصات وسوق العمل',
-        career_world: 'أخبرني عن عالم المهن واختبارات الميول',
-        quiz: 'أريد بدء مقياس الميول المهنية السريع',
-        study_abroad: 'ما هي تعليمات وإرشادات الدراسة خارج البحرين؟',
-        study_usa: 'ما هي خطوات وتكاليف وميزانية الدراسة في الولايات المتحدة الأمريكية؟',
-        community: 'كيف أشارك وأوثق ساعات خدمة المجتمع؟',
-        teams_contact: 'أريد التواصل عبر Microsoft Teams مع المرشد أو اختصاصي خدمة المجتمع',
-        credits: 'الإشراف العام والإدارة والإعداد والشكر'
-      };
-
-      if (labels[topic]) {
-        appendMessage(labels[topic], 'user');
-      }
-
-      const reply = getTopicResponse(topic);
-      if (reply) {
-        setTimeout(() => {
-          appendMessage(reply, 'bot');
-          if (topic === 'study_usa') {
-            const lastCard = chatContainer.querySelector('.msg-row.bot:last-child .budget-calc-card');
-            updateUsaBudget(lastCard);
-          } else if (topic === 'gpa') {
-            const lastPlanner = chatContainer.querySelector('.msg-row.bot:last-child .planner-calc-card');
-            updateStudyPlanner(lastPlanner);
-          }
-        }, 220);
-      }
-    }
-
-    function handleUserSubmit(e) {
-      e.preventDefault();
-      const input = document.getElementById('userInput');
-      const text = input.value.trim();
-      if (!text) return;
-
-      appendMessage(escapeHtml(text), 'user');
-      input.value = '';
-
-      setTimeout(() => {
-        const reply = routeFreeText(text);
-        appendMessage(reply, 'bot');
-        const lastPlanner = chatContainer.querySelector('.msg-row.bot:last-child .planner-calc-card');
-        if (lastPlanner) updateStudyPlanner(lastPlanner);
-        const lastBudget = chatContainer.querySelector('.msg-row.bot:last-child .budget-calc-card');
-        if (lastBudget) updateUsaBudget(lastBudget);
-      }, 280);
-    }
-
-    function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-
-    function buildHumanIntro(raw) {
-      const q = raw.trim();
-      if (/^(سلام|السلام|مرحبا|هلا|اهلا|أهلا|صباح|مساء)/i.test(q)) {
-        return `<div class="info-box teal" style="margin-top:0;"><h4>🤝 وعليكم السلام ورحمة الله وبركاته، أهلاً بك!</h4><p>يسعدني جداً وجودك هنا. قل لي بماذا تفكر أو ما الذي يشغلك في دراستك أو مستقبلك وسنجيب عنه ببساطة ووضوح.</p></div>`;
-      }
-      if (q.includes('خايف') || q.includes('قلق') || q.includes('متوتر') || q.includes('ضايع') || q.includes('محتار') || q.includes('صعب')) {
-        return `<div class="info-box accent" style="margin-top:0;"><h4>💙 طبيعي جداً تشعر بالتردد أو الحيرة، ولا تشيل هم</h4><p>كثير من الطلبة يمرون بنفس هذه المرحلة، ووجودنا هنا لمساعدتك خطوة بخطوة حتى تتضح الصورة أمامك بكل هدوء.</p></div>`;
-      }
-      return `<p style="font-size:0.84rem; color:var(--muted); margin-bottom:8px;">بناءً على سؤالك، إليك ما يهمك معرفته بشكل واضح ومباشر:</p>`;
-    }
-
-    function routeFreeText(raw) {
-      const q = raw.toLowerCase();
-      const intro = buildHumanIntro(raw);
-
-      if (q.includes('إشراف') || q.includes('اشراف') || q.includes('إعداد') || q.includes('اعداد') || q.includes('شكر') || q.includes('الإسكافي') || q.includes('الاسكافي') || q.includes('عادل') || q.includes('وليد') || q.includes('هاشم') || q.includes('عبدالنبي') || q.includes('محمد خليل') || q.includes('السيد مجيد')) {
-        return intro + getTopicResponse('credits');
-      }
-      if (q.includes('أمريكا') || q.includes('امريكا') || q.includes('الولايات المتحدة') || q.includes('usa') || q.includes('i-20') || q.includes('sevis') || q.includes('f-1') || q.includes('educationusa') || q.includes('ميزاني')) {
-        return intro + getTopicResponse('study_usa');
-      }
-      if (q.includes('سفار') || q.includes('اليابان') || q.includes('mext') || q.includes('تشيفنينج') || q.includes('كوريا') || q.includes('الصين') || q.includes('فرنسا') || q.includes('تبادل ثقافي')) {
-        return intro + getTopicResponse('embassies');
-      }
-      if (q.includes('بعث') || q.includes('منح') || q.includes('مقارن') || q.includes('رايات') || q.includes('ولي العهد') || q.includes('وقف')) {
-        return intro + getTopicResponse('scholarships');
-      }
-      if (q.includes('تيمز') || q.includes('teams') || q.includes('مرشد') || q.includes('تواصل') || q.includes('موعد') || q.includes('استشار')) {
-        return intro + getTopicResponse('teams_contact');
-      }
-      if (q.includes('معدل') || q.includes('حاسب') || q.includes('تحسين') || q.includes('درجات') || q.includes('وقت') || q.includes('مذاكر') || q.includes('جدول') || q.includes('مقرر')) {
-        return intro + getTopicResponse('gpa');
-      }
-      if (q.includes('مسار') || q.includes('فني') || q.includes('مطور') || q.includes('تجاري') || q.includes('علمي') || q.includes('أدبي') || q.includes('ادبي')) {
-        return intro + getTopicResponse('tracks');
-      }
-      if (q.includes('بوليتكنيك') || q.includes('معهد البحرين للتدريب') || q.includes('bti') || q.includes('جامعة البحرين') || q.includes('uob') || q.includes('حكومي')) {
-        return intro + getTopicResponse('gov_unis');
-      }
-      if (q.includes('طب') || q.includes('صحي') || q.includes('جراح')) {
-        return intro + renderPrivateUnisHtml('med');
-      }
-      if (q.includes('هندس') || q.includes('تقنية') || q.includes('حاسوب')) {
-        return intro + renderPrivateUnisHtml('eng');
-      }
-      if (q.includes('خاص') || q.includes('تكاليف') || q.includes('رسوم') || q.includes('الخليج العربي') || q.includes('ستراثكلايد') || q.includes('ستارثكلايد') || q.includes('الأوروبية') || q.includes('الاوروبية') || q.includes('كلية البحرين') || q.includes('الأهلية') || q.includes('العلوم التطبيقية') || q.includes('جامع')) {
-        return intro + getTopicResponse('private_unis');
-      }
-      if (q.includes('خارج') || q.includes('سفر') || q.includes('ابتعاث') || q.includes('معادل')) {
-        return intro + getTopicResponse('study_abroad');
-      }
-      if (q.includes('نشرة') || q.includes('بوصلة') || q.includes('سوق العمل') || q.includes('تكدس') || q.includes('رواتب') || q.includes('أكثر طلب')) {
-        return intro + getTopicResponse('brochure');
-      }
-      if (q.includes('عالم المهن') || q.includes('مهن') || q.includes('وظيف')) {
-        return intro + getTopicResponse('career_world');
-      }
-      if (q.includes('ميول') || q.includes('اختبار') || q.includes('مقياس')) {
-        return intro + getTopicResponse('quiz');
-      }
-      if (q.includes('مجتمع') || q.includes('تطوع') || q.includes('ساعات')) {
-        return intro + getTopicResponse('community');
-      }
-
-      return `
-        <p>أهلاً بك! فهمت سؤالك عن: <strong>«${escapeHtml(raw)}»</strong>.</p>
-        <p style="margin-top:5px;">حتى أعطيك إجابة دقيقة ومناسبة لحالتك، تحب نرتبها من خلال أي نقطة من هذه المحاور، أو تحب تكلمني مباشرة عبر Teams؟</p>
-        <div class="btn-grid">
-          <button class="action-btn" onclick="handleTopic('tracks')">📚 المسارات الثانوية</button>
-          <button class="action-btn" onclick="handleTopic('gpa')">📈 خطة المذاكرة والمعدل</button>
-          <button class="action-btn" onclick="handleTopic('scholarships')">🏅 البعثات والمنح الدراسية</button>
-          <button class="action-btn" onclick="handleTopic('embassies')">🌐 منح السفارات</button>
-          <button class="action-btn" onclick="handleTopic('private_unis')">🎓 الجامعات الخاصة وتكاليفها</button>
-          <button class="action-btn" onclick="handleTopic('study_usa')">🇺🇸 الدراسة في أمريكا</button>
-          <button class="action-btn teams-btn" onclick="handleTopic('teams_contact')">💬 محادثة مباشرة مع المرشد</button>
-        </div>
-      `;
-    }
-
-    /* Modals & Settings */
-    function openModal(id) {
-      if (id === 'qrModal') {
-        const currentUrl = window.location.href;
-        const qrApi = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(currentUrl)}`;
-        document.getElementById('qrImage').src = qrApi;
-        document.getElementById('printQrImg').src = qrApi;
-        document.getElementById('qrUrlText').textContent = currentUrl;
-      } else if (id === 'settingsModal') {
-        const cfg = getConfig();
-        document.getElementById('cfgCounselorTeams').value = cfg.counselorTeams;
-        document.getElementById('cfgCommunityTeams').value = cfg.communityTeams;
-        document.getElementById('cfgGpaUrl').value = cfg.gpaUrl;
-        document.getElementById('cfgCommunityForm').value = cfg.communityForm;
-      } else if (id === 'statsModal') {
-        refreshGlobalCounter(true);
-      }
-      document.getElementById(id).classList.add('open');
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
-
-    function saveSettings() {
-      const updated = {
-        counselorTeams: document.getElementById('cfgCounselorTeams').value.trim() || DEFAULT_CONFIG.counselorTeams,
-        communityTeams: document.getElementById('cfgCommunityTeams').value.trim() || DEFAULT_CONFIG.communityTeams,
-        gpaUrl: document.getElementById('cfgGpaUrl').value.trim() || DEFAULT_CONFIG.gpaUrl,
-        communityForm: document.getElementById('cfgCommunityForm').value.trim()
-      };
-      localStorage.setItem('altaawon_bot_cfg', JSON.stringify(updated));
-      closeModal('settingsModal');
-      appendMessage('✅ تم حفظ إعدادات وروابط المكتب بنجاح في هذا المتصفح.', 'bot');
-    }
-
-    function resetSettings() {
-      localStorage.removeItem('altaawon_bot_cfg');
-      closeModal('settingsModal');
-      appendMessage('↺ تمت استعادة الروابط الافتراضية بنجاح.', 'bot');
-    }
-
-    function copyCurrentUrl() {
-      navigator.clipboard.writeText(window.location.href).then(() => {
-        alert('تم نسخ رابط الشات بوت بنجاح!');
-      });
-    }
-
-    // Initialize
-    window.addEventListener('DOMContentLoaded', () => {
-      showWelcome();
-      refreshGlobalCounter(false);
-    });
-  </script>
-</body>
-</html>
