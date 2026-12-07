@@ -4,15 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>مرشد التعاون الذكي | مكتب الإرشاد الأكاديمي والتوجيه المهني وخدمة المجتمع</title>
-  <!-- Google Fonts: Tajawal & Cairo -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-  <!-- Tailwind CSS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <!-- QRCode.js Library -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
   <script>
@@ -22,25 +18,10 @@
           fontFamily: {
             sans: ['Tajawal', 'sans-serif'],
             display: ['Cairo', 'sans-serif'],
-          },
-          colors: {
-            navy: {
-              800: '#1e3a8a',
-              900: '#0f172a',
-            },
-            teal: {
-              600: '#0d9488',
-              700: '#0f766e',
-            },
-            teams: {
-              500: '#6264A7',
-              600: '#464775',
-              700: '#33344A',
-            }
           }
         }
       }
-    }
+    };
   </script>
 
   <style>
@@ -59,8 +40,6 @@
     .font-display {
       font-family: 'Cairo', sans-serif;
     }
-
-    /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 5px;
       height: 5px;
@@ -72,11 +51,6 @@
       background: #cbd5e1;
       border-radius: 9999px;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
-    }
-
-    /* Hide scrollbar for horizontal quick chips */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -84,19 +58,15 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-
-    /* Subtle Mesh Pattern in Chat Background */
     .chat-bg-pattern {
       background-color: #f8fafc;
       background-image: radial-gradient(#cbd5e1 0.65px, transparent 0.65px);
       background-size: 18px 18px;
     }
-
-    /* Message Slide-in Animation */
     @keyframes msgSlideIn {
       from {
         opacity: 0;
-        transform: translateY(12px) scale(0.98);
+        transform: translateY(10px) scale(0.985);
       }
       to {
         opacity: 1;
@@ -104,10 +74,8 @@
       }
     }
     .msg-animate {
-      animation: msgSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: msgSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-
-    /* Typing Indicator Dots */
     @keyframes bounceDot {
       0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
       40% { transform: scale(1); opacity: 1; }
@@ -118,18 +86,13 @@
     .typing-dot:nth-child(1) { animation-delay: -0.32s; }
     .typing-dot:nth-child(2) { animation-delay: -0.16s; }
 
-    /* Print Poster Styles (A4 Ready) */
     @media print {
-      body * {
-        visibility: hidden;
-      }
-      #qrPrintableArea, #qrPrintableArea * {
-        visibility: visible;
-      }
+      body * { visibility: hidden; }
+      #qrPrintableArea, #qrPrintableArea * { visibility: visible; }
       #qrPrintableArea {
         position: fixed;
         inset: 0;
-        background: white !important;
+        background: #ffffff !important;
         display: flex !important;
         flex-direction: column;
         align-items: center;
@@ -145,32 +108,31 @@
   <!-- Main Glassmorphism App Shell -->
   <div class="w-full max-w-4xl h-full sm:h-[94dvh] bg-white/95 backdrop-blur-md sm:rounded-3xl sm:shadow-[0_20px_50px_rgba(15,23,42,0.12)] sm:border sm:border-white flex flex-col overflow-hidden relative">
 
-    <!-- Modern Gradient Header -->
+    <!-- Header -->
     <header class="bg-gradient-to-l from-[#0f172a] via-[#1e3a8a] to-[#0f766e] text-white px-3.5 sm:px-6 py-3 sm:py-3.5 shadow-lg z-20 shrink-0 relative overflow-hidden">
-      <!-- Decorative Light Glow -->
       <div class="absolute -top-10 -left-10 w-36 h-36 bg-teal-400/20 rounded-full blur-2xl pointer-events-none"></div>
       <div class="absolute -bottom-10 right-20 w-40 h-40 bg-blue-400/15 rounded-full blur-2xl pointer-events-none"></div>
 
       <div class="flex items-center justify-between gap-2 relative z-10">
-        <!-- School & Bot Identity -->
-        <div class="flex items-center gap-3 min-w-0">
+        <!-- Identity -->
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
           <div class="relative shrink-0">
             <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-white/20 to-white/5 backdrop-blur-md border border-white/30 flex items-center justify-center shadow-inner">
-              <i class="fa-solid fa-graduation-cap text-xl sm:text-2xl text-amber-300 drop-shadow-xs"></i>
+              <i class="fa-solid fa-graduation-cap text-xl sm:text-2xl text-amber-300"></i>
             </div>
             <span class="absolute -bottom-0.5 -left-0.5 w-3.5 h-3.5 bg-emerald-400 border-2 border-[#1e3a8a] rounded-full animate-pulse" title="متصل الآن"></span>
           </div>
           <div class="min-w-0">
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
               <h1 class="font-display font-black text-base sm:text-xl tracking-tight leading-tight truncate">مرشد التعاون الذكي</h1>
-              <span class="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
-                متاح ٢٤/٧
-              </span>
               <!-- Global Cross-Device Visitor Counter Badge -->
-              <button onclick="openStatsModal()" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 border border-amber-300/35 transition cursor-pointer" title="إحصائيات الزوار من جميع الأجهزة">
-                <i class="fa-solid fa-users text-[10px] text-amber-300"></i>
-                <span class="hidden xs:inline">الزوار:</span>
+              <button
+                onclick="openStatsModal()"
+                class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 border border-amber-300/40 transition cursor-pointer shadow-2xs"
+                title="إحصائيات الزيارات من جميع الأجهزة"
+              >
+                <span id="headerSyncDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>👥</span>
                 <span id="globalVisitorCount" class="font-display font-extrabold tracking-wide">...</span>
               </button>
             </div>
@@ -180,69 +142,78 @@
           </div>
         </div>
 
-        <!-- Header Action Buttons (Touch-Friendly) -->
+        <!-- Header Action Buttons -->
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <button onclick="openStatsModal()" class="p-2.5 sm:px-3 sm:py-2 rounded-xl bg-white/12 hover:bg-white/22 active:scale-95 transition text-white flex items-center gap-1.5 text-xs font-bold border border-white/20 shadow-xs" title="إحصائيات الزوار">
-            <i class="fa-solid fa-chart-simple text-sm text-emerald-300"></i>
-            <span class="hidden lg:inline">الإحصائيات</span>
-          </button>
-
-          <button onclick="openQrModal()" class="p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-white/12 hover:bg-white/22 active:scale-95 transition text-white flex items-center gap-1.5 text-xs font-bold border border-white/20 shadow-xs" title="مشاركة ورمز QR">
+          <button
+            onclick="openQrModal()"
+            class="p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-white/12 hover:bg-white/22 active:scale-95 transition text-white flex items-center gap-1.5 text-xs font-bold border border-white/20"
+            title="مشاركة ورمز QR"
+          >
             <i class="fa-solid fa-qrcode text-sm text-amber-300"></i>
-            <span class="hidden md:inline">مشاركة / QR</span>
+            <span class="hidden md:inline">QR</span>
           </button>
 
-          <button onclick="openSettingsModal()" class="p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-white/12 hover:bg-white/22 active:scale-95 transition text-white flex items-center gap-1.5 text-xs font-bold border border-white/20 shadow-xs" title="إعدادات روابط المكتب والتيمز">
-            <i class="fa-solid fa-sliders text-sm text-teal-200"></i>
-            <span class="hidden md:inline">إعدادات المكتب</span>
+          <button
+            onclick="openSettingsModal()"
+            class="p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-white/12 hover:bg-white/22 active:scale-95 transition text-white flex items-center gap-1.5 text-xs font-bold border border-white/20"
+            title="إعدادات روابط المكتب"
+          >
+            <i class="fa-solid fa-gear text-sm text-teal-200"></i>
+            <span class="hidden md:inline">الإعدادات</span>
           </button>
 
-          <button onclick="resetChat()" class="p-2.5 sm:px-3 sm:py-2 rounded-xl bg-white/12 hover:bg-rose-500/85 active:scale-95 transition text-white text-xs font-bold border border-white/20 shadow-xs" title="بدء محادثة جديدة">
+          <button
+            onclick="resetChat()"
+            class="p-2.5 sm:px-3 sm:py-2 rounded-xl bg-white/12 hover:bg-rose-500/85 active:scale-95 transition text-white text-xs font-bold border border-white/20"
+            title="محادثة جديدة"
+          >
             <i class="fa-solid fa-rotate-right text-sm"></i>
           </button>
         </div>
       </div>
     </header>
 
-    <!-- Smart Top Navigation Bar (Mobile-First Touch Cards) -->
-    <nav aria-label="الأقسام الرئيسية" class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-2.5 sm:px-5 py-2 shrink-0 z-10 shadow-2xs">
+    <!-- Quick Navigation Ribbon -->
+    <nav aria-label="الأقسام الرئيسية" class="bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-2.5 sm:px-5 py-2 shrink-0 z-10">
       <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
-        <button onclick="handleUserAction('menu_main')" class="shrink-0 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-800 text-xs font-bold transition flex items-center gap-1.5 border border-slate-200/80">
-          <i class="fa-solid fa-house text-[#1e3a8a]"></i>
-          <span>الرئيسية</span>
+        <button onclick="handleUserAction('menu_main')" class="shrink-0 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-800 text-xs font-bold transition flex items-center gap-1.5 border border-slate-200">
+          <span>🏠</span><span>الرئيسية</span>
         </button>
-
-        <button onclick="handleUserAction('cat_tracks')" class="shrink-0 px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 active:scale-95 text-[#1e3a8a] text-xs font-bold transition flex items-center gap-1.5 border border-blue-200/80">
-          <i class="fa-solid fa-sitemap"></i>
-          <span>المسارات الثانوية</span>
+        <button onclick="handleUserAction('cat_tracks')" class="shrink-0 px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 active:scale-95 text-[#1e3a8a] text-xs font-bold transition flex items-center gap-1.5 border border-blue-200">
+          <span>📚</span><span>المسارات الثانوية</span>
         </button>
-
-        <button onclick="handleUserAction('cat_gpa')" class="shrink-0 px-3 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 active:scale-95 text-teal-800 text-xs font-bold transition flex items-center gap-1.5 border border-teal-200/80">
-          <i class="fa-solid fa-calculator"></i>
-          <span>حاسبة المعدل</span>
+        <button onclick="handleUserAction('cat_gpa')" class="shrink-0 px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 active:scale-95 text-teal-800 text-xs font-bold transition flex items-center gap-1.5 border border-teal-200">
+          <span>🧮</span><span>حاسبة المعدل</span>
         </button>
-
-        <button onclick="handleUserAction('cat_career')" class="shrink-0 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 active:scale-95 text-amber-800 text-xs font-bold transition flex items-center gap-1.5 border border-amber-200/80">
-          <i class="fa-solid fa-compass"></i>
-          <span>التوجيه المهني والجامعات</span>
+        <button onclick="handleUserAction('cat_scholarships')" class="shrink-0 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 active:scale-95 text-amber-900 text-xs font-bold transition flex items-center gap-1.5 border border-amber-200">
+          <span>🏅</span><span>البعثات والمنح</span>
         </button>
-
-        <button onclick="handleUserAction('cat_community')" class="shrink-0 px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 active:scale-95 text-emerald-800 text-xs font-bold transition flex items-center gap-1.5 border border-emerald-200/80">
-          <i class="fa-solid fa-hand-holding-heart"></i>
-          <span>خدمة المجتمع</span>
+        <button onclick="handleUserAction('cat_embassies')" class="shrink-0 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 active:scale-95 text-indigo-900 text-xs font-bold transition flex items-center gap-1.5 border border-indigo-200">
+          <span>🌐</span><span>منح السفارات</span>
         </button>
-
-        <button onclick="handleUserAction('cat_teams_contact')" class="shrink-0 px-3 py-2 rounded-xl bg-[#6264A7]/10 hover:bg-[#6264A7]/20 active:scale-95 text-[#464775] text-xs font-bold transition flex items-center gap-1.5 border border-[#6264A7]/30">
-          <i class="fa-solid fa-users-viewfinder text-[#6264A7]"></i>
-          <span>تواصل عبر Teams</span>
+        <button onclick="handleUserAction('career_uni_gov')" class="shrink-0 px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 active:scale-95 text-sky-900 text-xs font-bold transition flex items-center gap-1.5 border border-sky-200">
+          <span>🏛️</span><span>UOB وبوليتكنيك</span>
+        </button>
+        <button onclick="handleUserAction('career_uni_private')" class="shrink-0 px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 active:scale-95 text-purple-900 text-xs font-bold transition flex items-center gap-1.5 border border-purple-200">
+          <span>🎓</span><span>الجامعات الخاصة</span>
+        </button>
+        <button onclick="handleUserAction('cat_career')" class="shrink-0 px-3 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 active:scale-95 text-orange-900 text-xs font-bold transition flex items-center gap-1.5 border border-orange-200">
+          <span>🧭</span><span>عالم المهن والميول</span>
+        </button>
+        <button onclick="handleUserAction('career_abroad')" class="shrink-0 px-3 py-1.5 rounded-xl bg-cyan-50 hover:bg-cyan-100 active:scale-95 text-cyan-900 text-xs font-bold transition flex items-center gap-1.5 border border-cyan-200">
+          <span>✈️</span><span>الدراسة بالخارج</span>
+        </button>
+        <button onclick="handleUserAction('cat_community')" class="shrink-0 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 active:scale-95 text-emerald-800 text-xs font-bold transition flex items-center gap-1.5 border border-emerald-200">
+          <span>🤝</span><span>خدمة المجتمع</span>
+        </button>
+        <button onclick="handleUserAction('cat_teams_contact')" class="shrink-0 px-3 py-1.5 rounded-xl bg-[#6264A7]/15 hover:bg-[#6264A7]/25 active:scale-95 text-[#464775] text-xs font-bold transition flex items-center gap-1.5 border border-[#6264A7]/30">
+          <span>💬</span><span>تواصل عبر Teams</span>
         </button>
       </div>
     </nav>
 
     <!-- Chat Viewport -->
-    <main id="chatContainer" class="flex-1 overflow-y-auto px-3 sm:px-6 py-4 space-y-4 chat-bg-pattern scroll-smooth">
-      <!-- Dynamic Chat Messages -->
-    </main>
+    <main id="chatContainer" class="flex-1 overflow-y-auto px-3 sm:px-6 py-4 space-y-4 chat-bg-pattern scroll-smooth"></main>
 
     <!-- Typing Indicator -->
     <div id="typingIndicator" class="hidden px-4 sm:px-6 py-2 chat-bg-pattern shrink-0">
@@ -256,36 +227,34 @@
       </div>
     </div>
 
-    <!-- Bottom Input Bar & Quick Suggestions -->
+    <!-- Bottom Input Bar & Quick Chips -->
     <footer class="bg-white border-t border-slate-200/90 px-3 sm:px-5 pt-2 pb-3 sm:pb-3.5 shrink-0 shadow-[0_-6px_20px_rgba(15,23,42,0.04)] z-10">
-      <!-- Secondary Micro-Chips -->
       <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2">
         <span class="text-[11px] font-bold text-slate-400 shrink-0 ml-1">اختصارات:</span>
-        <button onclick="handleUserAction('career_uni_gov', 'الجامعات الحكومية')" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-[#1e3a8a] text-[11px] font-bold transition border border-slate-200">
-          🎓 جامعة البحرين وبوليتكنيك
+        <button onclick="handleUserAction('cat_scholarships', 'مقارنة البعثة والمنحة الدراسية')" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-amber-50 text-slate-700 hover:text-amber-900 text-[11px] font-bold transition border border-slate-200">
+          ⚖️ مقارنة البعثة والمنحة
         </button>
-        <button onclick="handleUserAction('career_uni_private', 'الجامعات الخاصة')" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-[#1e3a8a] text-[11px] font-bold transition border border-slate-200">
-          🏛️ الجامعات الخاصة
+        <button onclick="handleUserAction('cat_embassies', 'منح السفارات في البحرين')" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-900 text-[11px] font-bold transition border border-slate-200">
+          🌐 منح السفارات
         </button>
-        <button onclick="handleUserAction('career_world', 'منصة عالم المهن')" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-amber-50 text-slate-700 hover:text-amber-800 text-[11px] font-bold transition border border-slate-200">
-          🌐 عالم المهن
+        <button onclick="handleUserAction('career_uni_private', 'الجامعات الخاصة وتكاليفها')" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-[#1e3a8a] text-[11px] font-bold transition border border-slate-200">
+          🎓 تكاليف الجامعات الخاصة
         </button>
-        <button onclick="handleUserAction('career_abroad', 'الدراسة خارج البحرين')" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-teal-50 text-slate-700 hover:text-teal-800 text-[11px] font-bold transition border border-slate-200">
-          ✈️ الدراسة بالخارج
+        <button onclick="handleUserAction('tracks_tech_dev', 'التعليم الفني والمطور والتجاري المطور')" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-teal-50 text-slate-700 hover:text-teal-900 text-[11px] font-bold transition border border-slate-200">
+          ⚙️ الفني والمطور
         </button>
-        <button onclick="handleUserAction('tracks_tech_dev', 'التعليم الفني والمطور')" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-800 text-[11px] font-bold transition border border-slate-200">
-          ⚙️ التعليم الفني والمطور
+        <button onclick="handleUserAction('career_quiz', 'مقياس الميول السريع')" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-orange-50 text-slate-700 hover:text-orange-900 text-[11px] font-bold transition border border-slate-200">
+          🧭 مقياس الميول
         </button>
       </div>
 
-      <!-- Input Form -->
       <form id="chatForm" onsubmit="handleFormSubmit(event)" class="flex items-center gap-2">
         <div class="relative flex-1">
           <input
             type="text"
             id="userInput"
             autocomplete="off"
-            placeholder="اسألني عن المسارات، التجاري المطور، الجامعات، أو تواصل عبر التيمز..."
+            placeholder="اسألني عن البعثات، منح السفارات، الجامعات وتكاليفها، المسارات، أو التيمز..."
             class="w-full bg-slate-100/90 hover:bg-slate-100 focus:bg-white text-slate-800 placeholder-slate-400 text-sm rounded-2xl py-3 px-4 border border-slate-200 focus:border-[#1e3a8a] focus:ring-2 focus:ring-blue-900/15 outline-none transition"
           />
         </div>
@@ -300,14 +269,68 @@
     </footer>
   </div>
 
-  <!-- Toast Notification -->
+  <!-- Toast Banner -->
   <div id="toastBanner" class="fixed bottom-24 left-1/2 -translate-x-1/2 bg-slate-900/95 backdrop-blur-xs text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-2xl shadow-xl opacity-0 pointer-events-none transition-all duration-300 z-50 flex items-center gap-2 border border-white/10">
     <i class="fa-solid fa-circle-check text-emerald-400"></i>
     <span id="toastText">تم التنفيذ بنجاح</span>
   </div>
 
   <!-- =========================================================
-       MODAL 1: SHARE & A4 PRINTABLE QR POSTER
+       MODAL 1: GLOBAL VISITOR STATISTICS MODAL
+       ========================================================= -->
+  <div id="statsModal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden msg-animate">
+      <div class="bg-gradient-to-l from-[#0f172a] via-[#1e3a8a] to-[#0f766e] text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-chart-simple text-emerald-300 text-lg"></i>
+          <h2 class="font-display font-bold text-base">إحصائيات الزيارات من جميع الأجهزة</h2>
+        </div>
+        <button onclick="closeStatsModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div class="p-4 rounded-2xl bg-gradient-to-br from-blue-50 via-teal-50/70 to-amber-50/50 border border-blue-200/80 text-center">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-[#1e3a8a] text-[11px] font-bold border border-blue-100 shadow-2xs mb-2">
+            <span id="modalSyncDot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span id="modalSyncStatus">متصل ومزامَن سحابيًا (جميع الأجهزة)</span>
+          </div>
+          <div id="modalVisitorCount" class="font-display font-black text-4xl text-[#0f172a] my-1">...</div>
+          <p class="text-xs font-bold text-slate-600">إجمالي الزيارات من الهواتف الذكية والأجهزة اللوحية والحواسيب</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-slate-500 font-bold mb-0.5">زيارات هذا الجهاز</div>
+            <div id="localDeviceVisits" class="font-display font-extrabold text-xl text-[#1e3a8a]">١</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-slate-500 font-bold mb-0.5">نطاق المزامنة</div>
+            <div class="font-display font-extrabold text-sm text-teal-800 mt-1.5">عالمي (GitHub Pages)</div>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200 text-[11px] text-amber-950 leading-relaxed">
+          <i class="fa-solid fa-shield-halved text-amber-600 ml-1"></i>
+          يُحتسب كل دخول فريد للجلسة مرة واحدة تلقائيًا عبر العداد السحابي المشترك دون جمع أي بيانات شخصية للطلبة أو أولياء الأمور.
+        </div>
+
+        <div class="flex items-center gap-2 pt-1">
+          <button onclick="refreshGlobalCounter(true)" class="flex-1 py-2.5 px-4 rounded-xl bg-[#1e3a8a] hover:bg-blue-900 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-xs">
+            <i class="fa-solid fa-rotate"></i>
+            <span>تحديث الإحصائيات الآن</span>
+          </button>
+          <button onclick="closeStatsModal()" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+            إغلاق
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: SHARE & A4 PRINTABLE QR POSTER
        ========================================================= -->
   <div id="qrModal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
     <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden msg-animate">
@@ -321,7 +344,6 @@
         </button>
       </div>
 
-      <!-- A4 Printable Poster Area -->
       <div id="qrPrintableArea" class="p-6 sm:p-8 flex flex-col items-center text-center bg-white">
         <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 text-[#1e3a8a] text-xs font-extrabold border border-blue-200 mb-3">
           <i class="fa-solid fa-school"></i>
@@ -330,21 +352,19 @@
         <h3 class="font-display font-black text-xl text-slate-900">مرشد التعاون الذكي</h3>
         <p class="text-xs font-bold text-[#0f766e] mt-1 mb-4">مكتب الإرشاد الأكاديمي والتوجيه المهني وخدمة المجتمع</p>
 
-        <!-- QR Container -->
         <div class="p-4 bg-white rounded-3xl border-2 border-dashed border-[#1e3a8a]/40 shadow-sm mb-4">
           <div id="qrcodeCanvas" class="flex items-center justify-center"></div>
         </div>
 
         <p class="text-sm font-extrabold text-slate-800 mb-1">امسح الرمز بكاميرا هاتفك الذكي للدخول الفوري</p>
         <p class="text-xs text-slate-500 max-w-xs leading-relaxed">
-          المسارات الثانوية • حاسبة المعدل • الجامعات وعالم المهن • خدمة المجتمع • التواصل المباشر عبر Microsoft Teams
+          المسارات الثانوية • حاسبة المعدل • البعثات ومنح السفارات • الجامعات وتكاليفها • خدمة المجتمع • Microsoft Teams
         </p>
       </div>
 
-      <!-- Link Copy & Print Actions -->
       <div class="px-5 pb-5 pt-3 bg-slate-50 border-t border-slate-100 space-y-2.5">
         <div class="flex items-center gap-2">
-          <input id="shareUrlInput" type="text" readonly class="flex-1 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-600 dir-ltr text-left outline-none" />
+          <input id="shareUrlInput" type="text" readonly class="flex-1 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs dir-ltr text-left text-slate-600 outline-none" />
           <button onclick="copyShareUrl()" class="px-4 py-2 rounded-xl bg-[#1e3a8a] hover:bg-blue-900 text-white text-xs font-bold transition shrink-0 flex items-center gap-1.5">
             <i class="fa-regular fa-copy"></i>
             <span>نسخ الرابط</span>
@@ -365,7 +385,7 @@
   </div>
 
   <!-- =========================================================
-       MODAL 2: COUNSELOR & TEAMS SETTINGS CUSTOMIZER
+       MODAL 3: COUNSELOR & OFFICE SETTINGS CUSTOMIZER
        ========================================================= -->
   <div id="settingsModal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
     <div class="bg-white rounded-3xl max-w-lg w-full max-h-[92dvh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden msg-animate">
@@ -383,7 +403,6 @@
       </div>
 
       <form id="settingsForm" onsubmit="saveSettings(event)" class="p-5 overflow-y-auto space-y-3.5 text-sm">
-        <!-- Teams Section -->
         <div class="p-3.5 rounded-2xl bg-[#6264A7]/10 border border-[#6264A7]/30 space-y-3">
           <div class="flex items-center gap-2 text-[#464775] font-bold text-xs">
             <i class="fa-solid fa-users-viewfinder text-sm"></i>
@@ -466,60 +485,6 @@
   </div>
 
   <!-- =========================================================
-       MODAL 3: GLOBAL VISITOR STATISTICS MODAL
-       ========================================================= -->
-  <div id="statsModal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden msg-animate">
-      <div class="bg-gradient-to-l from-[#0f172a] via-[#1e3a8a] to-[#0f766e] text-white px-5 py-4 flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <i class="fa-solid fa-chart-simple text-emerald-300 text-lg"></i>
-          <h2 class="font-display font-bold text-base">إحصائيات الزوار من جميع الأجهزة</h2>
-        </div>
-        <button onclick="closeStatsModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-
-      <div class="p-5 space-y-4">
-        <div class="p-4 rounded-2xl bg-gradient-to-br from-blue-50 via-teal-50/70 to-amber-50/50 border border-blue-200/80 text-center">
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-[#1e3a8a] text-[11px] font-bold border border-blue-100 shadow-2xs mb-2">
-            <span id="counterSyncDot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span id="counterSyncStatus">مزامنة سحابية مباشرة (جميع الأجهزة)</span>
-          </div>
-          <div id="modalVisitorCount" class="font-display font-black text-3xl sm:text-4xl text-[#0f172a] my-1">...</div>
-          <p class="text-xs font-bold text-slate-600">إجمالي الزيارات من الهواتف الذكية والأجهزة اللوحية والحواسيب</p>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5 text-xs">
-          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
-            <div class="text-slate-500 font-bold mb-0.5">زياراتك من هذا الجهاز</div>
-            <div id="localDeviceVisits" class="font-display font-extrabold text-lg text-[#1e3a8a]">1</div>
-          </div>
-          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
-            <div class="text-slate-500 font-bold mb-0.5">نطاق التتبع</div>
-            <div class="font-display font-extrabold text-sm text-teal-800 mt-1">عالمي (Cloud Sync)</div>
-          </div>
-        </div>
-
-        <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200 text-[11px] text-amber-950 leading-relaxed">
-          <i class="fa-solid fa-shield-halved text-amber-600 ml-1"></i>
-          يُحتسب كل دخول فريد للجلسة تلقائيًا عبر العداد السحابي المشترك دون جمع أي بيانات شخصية للطلبة أو أولياء الأمور.
-        </div>
-
-        <div class="flex items-center gap-2 pt-1">
-          <button onclick="refreshGlobalCounter(true)" class="flex-1 py-2.5 px-4 rounded-xl bg-[#1e3a8a] hover:bg-blue-900 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-xs">
-            <i class="fa-solid fa-rotate"></i>
-            <span>تحديث العداد الآن</span>
-          </button>
-          <button onclick="closeStatsModal()" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
-            إغلاق
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================
        APPLICATION JAVASCRIPT & KNOWLEDGE BASE ENGINE
        ========================================================= -->
   <script>
@@ -536,6 +501,78 @@
     };
 
     let appConfig = { ...DEFAULT_CONFIG };
+
+    function loadConfig() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('altaawon_bot_config_v4') || '{}');
+        appConfig = { ...DEFAULT_CONFIG, ...saved };
+      } catch (e) {
+        appConfig = { ...DEFAULT_CONFIG };
+      }
+    }
+
+    function openSettingsModal() {
+      document.getElementById('cfg_counselorTeams').value = appConfig.counselorTeams || '';
+      document.getElementById('cfg_communityTeams').value = appConfig.communityTeams || '';
+      document.getElementById('cfg_gpaUrl').value = appConfig.gpaUrl || DEFAULT_CONFIG.gpaUrl;
+      document.getElementById('cfg_worldOfProfessionsUrl').value = appConfig.worldOfProfessionsUrl || DEFAULT_CONFIG.worldOfProfessionsUrl;
+      document.getElementById('cfg_communityUrl').value = appConfig.communityUrl || '';
+      document.getElementById('cfg_bookingFormUrl').value = appConfig.bookingFormUrl || '';
+      document.getElementById('cfg_whatsapp').value = appConfig.whatsapp || '';
+      document.getElementById('cfg_officeLocation').value = appConfig.officeLocation || DEFAULT_CONFIG.officeLocation;
+
+      const modal = document.getElementById('settingsModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSettingsModal() {
+      const modal = document.getElementById('settingsModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveSettings(e) {
+      e.preventDefault();
+      appConfig = {
+        counselorTeams: document.getElementById('cfg_counselorTeams').value.trim(),
+        communityTeams: document.getElementById('cfg_communityTeams').value.trim(),
+        gpaUrl: document.getElementById('cfg_gpaUrl').value.trim() || DEFAULT_CONFIG.gpaUrl,
+        worldOfProfessionsUrl: document.getElementById('cfg_worldOfProfessionsUrl').value.trim() || DEFAULT_CONFIG.worldOfProfessionsUrl,
+        communityUrl: document.getElementById('cfg_communityUrl').value.trim(),
+        bookingFormUrl: document.getElementById('cfg_bookingFormUrl').value.trim(),
+        whatsapp: document.getElementById('cfg_whatsapp').value.trim().replace(/\s+/g, ''),
+        officeLocation: document.getElementById('cfg_officeLocation').value.trim() || DEFAULT_CONFIG.officeLocation
+      };
+      try {
+        localStorage.setItem('altaawon_bot_config_v4', JSON.stringify(appConfig));
+      } catch (err) {}
+      closeSettingsModal();
+      showToast('تم حفظ إعدادات وروابط المكتب بنجاح');
+    }
+
+    function resetDefaultSettings() {
+      appConfig = { ...DEFAULT_CONFIG };
+      try {
+        localStorage.removeItem('altaawon_bot_config_v4');
+      } catch (err) {}
+      openSettingsModal();
+      showToast('تمت استعادة الإعدادات الافتراضية');
+    }
+
+    function formatTeamsUrl(rawInput, defaultMessage = '') {
+      const val = (rawInput || '').trim();
+      const encodedMsg = defaultMessage ? `&message=${encodeURIComponent(defaultMessage)}` : '';
+      if (!val || val === 'https://teams.microsoft.com/l/chat/0/0?users=') {
+        return 'https://teams.microsoft.com/';
+      }
+      if (val.startsWith('http://') || val.startsWith('https://')) {
+        return val;
+      }
+      return `https://teams.microsoft.com/l/chat/0/0?users=${encodeURIComponent(val)}${encodedMsg}`;
+    }
+
+    // 2. Global Cross-Device Visitor Counter Engine (CounterAPI + Smart Fallback)
     let currentGlobalVisits = null;
     let isCloudSynced = false;
 
@@ -555,79 +592,89 @@
       const modalCount = document.getElementById('modalVisitorCount');
       if (modalCount) modalCount.textContent = formatted;
 
-      const statusText = document.getElementById('counterSyncStatus');
-      const statusDot = document.getElementById('counterSyncDot');
-      if (statusText && statusDot) {
-        if (synced) {
-          statusText.textContent = 'مزامنة سحابية مباشرة (جميع الأجهزة)';
-          statusDot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
-        } else {
-          statusText.textContent = 'وضع التخزين المحلي المؤقت (تعذر الاتصال بالسحابة)';
-          statusDot.className = 'w-2 h-2 rounded-full bg-amber-500';
-        }
+      const headerDot = document.getElementById('headerSyncDot');
+      const modalDot = document.getElementById('modalSyncDot');
+      const modalStatus = document.getElementById('modalSyncStatus');
+
+      if (synced) {
+        if (headerDot) headerDot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+        if (modalDot) modalDot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+        if (modalStatus) modalStatus.textContent = 'متصل ومزامَن سحابيًا (جميع الأجهزة)';
+      } else {
+        if (headerDot) headerDot.className = 'w-2 h-2 rounded-full bg-amber-300';
+        if (modalDot) modalDot.className = 'w-2 h-2 rounded-full bg-amber-500';
+        if (modalStatus) modalStatus.textContent = 'وضع احتياطي محلي (تعذر الاتصال بالسحابة)';
       }
     }
 
     async function initGlobalVisitorCounter(forceRefresh = false) {
-      const COUNTER_NAMESPACE = 'altaawon-school-bot-bh';
-      const COUNTER_KEY = 'visits';
-      const SESSION_FLAG = 'altaawon_session_counted_v1';
-      const CACHE_KEY = 'altaawon_global_visits_cache';
-      const LOCAL_DEVICE_KEY = 'altaawon_local_device_visits';
+      const NAMESPACE = 'altaawon-guidance-bot';
+      const KEY = 'visits';
+      const SESSION_FLAG = 'altaawon_guidance_session_counted_v1';
+      const CACHE_KEY = 'altaawon_guidance_global_cache';
+      const LOCAL_VISITS_KEY = 'altaawon_guidance_local_visits';
 
       // Track local device visits
-      let localVisits = parseInt(localStorage.getItem(LOCAL_DEVICE_KEY) || '0', 10);
-      if (!sessionStorage.getItem(SESSION_FLAG)) {
-        localVisits += 1;
-        localStorage.setItem(LOCAL_DEVICE_KEY, String(localVisits));
-      }
-      const localEl = document.getElementById('localDeviceVisits');
-      if (localEl) localEl.textContent = formatArabicNumber(localVisits);
-
-      // Show cached count immediately for zero-latency UX
-      const cachedCount = parseInt(localStorage.getItem(CACHE_KEY) || '0', 10);
-      if (cachedCount > 0) {
-        updateCounterDisplay(cachedCount, true);
-      }
-
+      let localVisits = parseInt(localStorage.getItem(LOCAL_VISITS_KEY) || '0', 10);
       const alreadyCountedThisSession = sessionStorage.getItem(SESSION_FLAG) === 'true';
-      const endpointAction = (!alreadyCountedThisSession) ? 'up' : '';
-      const primaryUrl = endpointAction
-        ? `https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}/${COUNTER_KEY}/up`
-        : `https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}/${COUNTER_KEY}`;
+
+      if (!alreadyCountedThisSession) {
+        localVisits += 1;
+        try {
+          localStorage.setItem(LOCAL_VISITS_KEY, String(localVisits));
+        } catch (e) {}
+      }
+
+      const localEl = document.getElementById('localDeviceVisits');
+      if (localEl) localEl.textContent = formatArabicNumber(Math.max(localVisits, 1));
+
+      // Display cached global count immediately for instant UI response
+      const cachedGlobal = parseInt(localStorage.getItem(CACHE_KEY) || '0', 10);
+      if (cachedGlobal > 0) {
+        updateCounterDisplay(cachedGlobal, true);
+      }
+
+      // Use /up once per browser session, otherwise /get to read current total
+      const endpoint = !alreadyCountedThisSession
+        ? `https://api.counterapi.dev/v1/${NAMESPACE}/${KEY}/up`
+        : `https://api.counterapi.dev/v1/${NAMESPACE}/${KEY}/get`;
 
       try {
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 5000);
 
-        const response = await fetch(primaryUrl, {
+        const response = await fetch(endpoint, {
           method: 'GET',
           cache: 'no-store',
           signal: controller.signal
         });
         clearTimeout(timeoutId);
 
-        if (!response.ok) throw new Error('CounterAPI HTTP error');
+        if (!response.ok) throw new Error('CounterAPI HTTP Error');
         const data = await response.json();
 
         if (data && typeof data.count === 'number') {
           if (!alreadyCountedThisSession) {
             sessionStorage.setItem(SESSION_FLAG, 'true');
           }
-          localStorage.setItem(CACHE_KEY, String(data.count));
+          try {
+            localStorage.setItem(CACHE_KEY, String(data.count));
+          } catch (e) {}
           updateCounterDisplay(data.count, true);
           if (forceRefresh) {
-            showToast('تم تحديث عداد الزوار العالمي بنجاح');
+            showToast('تم تحديث إحصائيات الزيارات السحابية بنجاح');
           }
           return;
         }
-        throw new Error('Invalid CounterAPI payload');
+        throw new Error('Invalid JSON response');
       } catch (err) {
-        // Fallback to local cached/device count if offline or blocked
-        const fallbackCount = Math.max(cachedCount, localVisits, 1);
+        // Fallback when offline or network restricted
+        const fallbackCount = Math.max(cachedGlobal, localVisits, 1);
         if (!alreadyCountedThisSession) {
           sessionStorage.setItem(SESSION_FLAG, 'true');
-          localStorage.setItem(CACHE_KEY, String(fallbackCount));
+          try {
+            localStorage.setItem(CACHE_KEY, String(fallbackCount));
+          } catch (e) {}
         }
         updateCounterDisplay(fallbackCount, false);
         if (forceRefresh) {
@@ -644,9 +691,9 @@
       const modal = document.getElementById('statsModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      const localVisits = parseInt(localStorage.getItem('altaawon_local_device_visits') || '1', 10);
+      const localVisits = parseInt(localStorage.getItem('altaawon_guidance_local_visits') || '1', 10);
       const localEl = document.getElementById('localDeviceVisits');
-      if (localEl) localEl.textContent = formatArabicNumber(localVisits);
+      if (localEl) localEl.textContent = formatArabicNumber(Math.max(localVisits, 1));
       if (currentGlobalVisits !== null) {
         updateCounterDisplay(currentGlobalVisits, isCloudSynced);
       }
@@ -658,7 +705,7 @@
       modal.classList.remove('flex');
     }
 
-    // 2. QR Code & Share Modal
+    // 3. QR Code & Share Modal
     function openQrModal() {
       const modal = document.getElementById('qrModal');
       modal.classList.remove('hidden');
@@ -701,7 +748,7 @@
       }
     }
 
-    // 3. Toast Notification Helper
+    // 4. Toast Helper
     let toastTimeout;
     function showToast(msg) {
       const banner = document.getElementById('toastBanner');
@@ -715,7 +762,7 @@
       }, 2800);
     }
 
-    // 4. Chat UI Helpers
+    // 5. Chat UI Helpers
     const chatContainer = document.getElementById('chatContainer');
     const typingIndicator = document.getElementById('typingIndicator');
 
@@ -779,7 +826,7 @@
         <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-[#1e3a8a] to-[#0f766e] text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5 border border-white">
           <i class="fa-solid fa-graduation-cap text-sm text-amber-300"></i>
         </div>
-        <div class="flex-1 min-w-0 max-w-[90%] sm:max-w-[84%]">
+        <div class="flex-1 min-w-0 max-w-[92%] sm:max-w-[85%]">
           <div class="bg-white border border-slate-200/90 rounded-2xl rounded-tr-sm p-3.5 sm:p-4 shadow-sm text-slate-800 leading-relaxed">
             ${htmlContent}
             ${chipsHtml}
@@ -792,7 +839,7 @@
       scrollToBottom();
     }
 
-    function showBotReplyWithDelay(htmlContent, chips = [], delay = 360) {
+    function showBotReplyWithDelay(htmlContent, chips = [], delay = 320) {
       typingIndicator.classList.remove('hidden');
       scrollToBottom();
       setTimeout(() => {
@@ -803,12 +850,16 @@
 
     function renderExternalLinkCard(title, subtitle, url, iconClass, btnLabel = 'فتح الرابط', accent = 'blue') {
       const themes = {
-        blue: 'bg-blue-50/80 border-blue-200 text-[#1e3a8a] btn-bg:bg-[#1e3a8a]',
-        teal: 'bg-teal-50/80 border-teal-200 text-teal-900 btn-bg:bg-[#0f766e]',
-        amber: 'bg-amber-50/80 border-amber-200 text-amber-900 btn-bg:bg-amber-600'
+        blue: 'bg-blue-50/80 border-blue-200 text-[#1e3a8a]',
+        teal: 'bg-teal-50/80 border-teal-200 text-teal-900',
+        amber: 'bg-amber-50/80 border-amber-200 text-amber-900'
       };
       const t = themes[accent] || themes.blue;
-      const btnBg = accent === 'teal' ? 'bg-[#0f766e] hover:bg-teal-800' : accent === 'amber' ? 'bg-amber-600 hover:bg-amber-700' : 'bg-[#1e3a8a] hover:bg-blue-900';
+      const btnBg = accent === 'teal'
+        ? 'bg-[#0f766e] hover:bg-teal-800'
+        : accent === 'amber'
+          ? 'bg-amber-600 hover:bg-amber-700'
+          : 'bg-[#1e3a8a] hover:bg-blue-900';
 
       if (!url || url.trim() === '') {
         return `
@@ -825,7 +876,7 @@
       }
 
       return `
-        <div class="mt-2.5 p-3 rounded-2xl ${t.split(' btn-bg:')[0]} border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="mt-2.5 p-3 rounded-2xl ${t} border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div class="flex items-start gap-2.5 min-w-0">
             <div class="w-9 h-9 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center shrink-0 shadow-2xs mt-0.5">
               <i class="${iconClass} text-base"></i>
@@ -846,7 +897,45 @@
     function renderTeamsContactCards() {
       const counselorUrl = formatTeamsUrl(appConfig.counselorTeams, 'السلام عليكم أستاذ، أرغب في استشارة أكاديمية/مهنية (مدرسة التعاون).');
       const communityUrl = formatTeamsUrl(appConfig.communityTeams, 'السلام عليكم أستاذ، أود الاستفسار حول خدمة المجتمع والفرص التطوعية (مدرسة التعاون).');
-    // 5. Private Universities & Institutes Data in Bahrain (Categorized by Academic Field + Detailed Info & Tuition Costs)
+
+      return `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-2">
+          <div class="p-3.5 rounded-2xl bg-[#6264A7]/10 border border-[#6264A7]/30 flex flex-col justify-between gap-2.5">
+            <div>
+              <div class="flex items-center gap-2 text-[#464775] font-display font-bold text-xs sm:text-sm">
+                <i class="fa-solid fa-user-tie"></i>
+                <span>المرشد الأكاديمي والمهني</span>
+              </div>
+              <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                للاستشارات الأكاديمية، المسارات الثانوية، تحسين المعدل، البعثات، والقبول الجامعي.
+              </p>
+            </div>
+            <a href="${counselorUrl}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3 rounded-xl bg-[#6264A7] hover:bg-[#464775] text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-xs">
+              <i class="fa-solid fa-comments"></i>
+              <span>مراسلة المرشد عبر Teams</span>
+            </a>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-teal-50/90 border border-teal-200 flex flex-col justify-between gap-2.5">
+            <div>
+              <div class="flex items-center gap-2 text-teal-900 font-display font-bold text-xs sm:text-sm">
+                <i class="fa-solid fa-hand-holding-heart"></i>
+                <span>اختصاصي خدمة المجتمع</span>
+              </div>
+              <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                للاستفسار عن الفرص التطوعية، اعتماد الـ 30 ساعة، والمبادرات الطلابية.
+              </p>
+            </div>
+            <a href="${communityUrl}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3 rounded-xl bg-[#0f766e] hover:bg-teal-800 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-xs">
+              <i class="fa-solid fa-comments"></i>
+              <span>مراسلة اختصاصي خدمة المجتمع</span>
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    // 6. Private Universities & Institutes Data (15 Institutions with Location, About, Tuition Costs in BHD & Categories)
     const UNI_CATEGORIES = [
       { id: 'all', label: 'الكل (١٥)', icon: 'fa-solid fa-layer-group' },
       { id: 'medical', label: 'الطب والعلوم الصحية', icon: 'fa-solid fa-heart-pulse' },
@@ -898,28 +987,12 @@
         categories: ['medical', 'engineering', 'business', 'law', 'media']
       },
       {
-        name: 'جامعة التكنولوجيا البحرين (UTB)',
-        location: 'سلماباد',
-        about: 'جامعة متخصصة في البرامج الهندسية والتقنية والمعلوماتية الإدارية والأعمال مع تركيز عملي على مختبرات الصناعة والاعتمادات الدولية (ABET).',
-        cost: 'حوالي 75 – 95 د.ب للساعة المعتمدة (~10,000 – 13,500 د.ب لكامل برنامج البكالوريوس).',
-        url: 'https://www.utb.edu.bh',
-        categories: ['engineering', 'business']
-      },
-      {
-        name: 'الجامعة البريطانية في البحرين (BUB)',
-        location: 'سار',
-        about: 'تطرح برامج بكالوريوس بريطانية بالشراكة مع جامعة سالفورد (University of Salford) في الهندسة، علوم الحوسبة، وإدارة الأعمال.',
-        cost: 'حوالي 3,800 – 4,600 دينار بحريني للسنة الدراسية الواحدة (~12,000 – 14,500 د.ب للبرنامج).',
-        url: 'https://www.bub.bh',
-        categories: ['engineering', 'business']
-      },
-      {
-        name: 'الجامعة الأمريكية بالبحرين (AUBH)',
+        name: 'جامعة المملكة (Kingdom University)',
         location: 'الرفاع',
-        about: 'جامعة حديثة تتبع النموذج التعليمي الأمريكي بحرم جامعي متكامل، تقدم برامج الهندسة، الحوسبة، إدارة الأعمال، والوسائط الرقمية.',
-        cost: 'حوالي 4,200 – 5,200 دينار بحريني سنويًا (~16,500 – 20,000 د.ب لكامل البرنامج).',
-        url: 'https://aubh.edu.bh',
-        categories: ['engineering', 'business', 'media']
+        about: 'جامعة خاصة تضم كليات الحقوق، العمارة والتصميم البيئي، وإدارة الأعمال وتقنية المعلومات في حرم جامعي حديث.',
+        cost: 'حوالي 85 – 115 د.ب للساعة المعتمدة (~11,000 – 15,000 د.ب لكامل برنامج البكالوريوس).',
+        url: 'https://www.ku.edu.bh',
+        categories: ['business', 'law', 'media']
       },
       {
         name: 'الجامعة الخليجية (Gulf University)',
@@ -930,28 +1003,20 @@
         categories: ['engineering', 'business', 'law', 'media']
       },
       {
-        name: 'الجامعة العربية المفتوحة (AOU)',
+        name: 'الجامعة العربية المفتوحة (AOU Bahrain)',
         location: 'مدينة عيسى',
         about: 'تعتمد نظام التعليم المدمج المرن، وتمنح شهادة مزدوجة بالتعاون مع الجامعة المفتوحة البريطانية في تقنية المعلومات، الإدارة، واللغة الإنجليزية.',
-        cost: 'تُعد من الأكثر مرونة وتكلفة اقتصادية: حوالي 45 – 60 د.ب للساعة المعتمدة (~6,000 – 8,000 د.ب للبرنامج).',
+        cost: 'من الأكثر مرونة وتكلفة اقتصادية: حوالي 45 – 60 د.ب للساعة المعتمدة (~6,000 – 8,000 د.ب للبرنامج).',
         url: 'https://www.aou.org.bh',
         categories: ['engineering', 'business', 'law']
       },
       {
-        name: 'معهد البحرين للدراسات المصرفية والمالية (BIBF)',
-        location: 'خليج البحرين (Bahrain Bay)',
-        about: 'المعهد الوطني الرائد للتدريب المصرفي والمالي، يقدم شهادات بكالوريوس دولية معتمدة بالتعاون مع جامعات بريطانية مرموقة (مثل Bangor وLondon).',
-        cost: 'حوالي 3,500 – 4,500 دينار بحريني للسنة الدراسية (~11,000 – 13,500 د.ب لكامل البكالوريوس).',
-        url: 'https://www.bibf.com',
-        categories: ['business']
-      },
-      {
-        name: 'جامعة ستراثكلايد - البحرين (Strathclyde)',
-        location: 'خليج البحرين / المنامة',
-        about: 'فرع جامعة ستراثكلايد البريطانية المصنفة عالميًا، متميزة في برامج إدارة الأعمال، المالية، المحاسبة، والقيادة التنفيذية.',
-        cost: 'حوالي 4,200 – 5,000 دينار بحريني سنويًا لبرامج البكالوريوس البريطانية.',
-        url: 'https://www.strath.ac.uk/bahrain/',
-        categories: ['business']
+        name: 'جامعة التكنولوجيا البحرين (UTB)',
+        location: 'سلماباد',
+        about: 'جامعة متخصصة في البرامج الهندسية والتقنية والمعلوماتية الإدارية والأعمال مع تركيز عملي على مختبرات الصناعة والاعتمادات الدولية (ABET).',
+        cost: 'حوالي 75 – 95 د.ب للساعة المعتمدة (~10,000 – 13,500 د.ب لكامل برنامج البكالوريوس).',
+        url: 'https://www.utb.edu.bh',
+        categories: ['engineering', 'business']
       },
       {
         name: 'كلية البحرين الجامعية (UCB)',
@@ -970,12 +1035,36 @@
         categories: ['business']
       },
       {
-        name: 'جامعة المملكة (Kingdom University)',
+        name: 'الجامعة البريطانية في البحرين (BUB)',
+        location: 'سار',
+        about: 'تطرح برامج بكالوريوس بريطانية بالشراكة مع جامعة سالفورد (University of Salford) في الهندسة، علوم الحوسبة، وإدارة الأعمال.',
+        cost: 'حوالي 3,800 – 4,600 دينار بحريني للسنة الدراسية الواحدة (~12,000 – 14,500 د.ب للبرنامج).',
+        url: 'https://www.bub.bh',
+        categories: ['engineering', 'business']
+      },
+      {
+        name: 'الجامعة الأمريكية بالبحرين (AUBH)',
         location: 'الرفاع',
-        about: 'جامعة خاصة تضم كليات الحقوق، العمارة والتصميم البيئي، وإدارة الأعمال وتقنية المعلومات في حرم جامعي حديث.',
-        cost: 'حوالي 85 – 115 د.ب للساعة المعتمدة (~11,000 – 15,000 د.ب لكامل برنامج البكالوريوس).',
-        url: 'https://www.ku.edu.bh',
-        categories: ['business', 'law', 'media']
+        about: 'جامعة حديثة تتبع النموذج التعليمي الأمريكي بحرم جامعي متكامل، تقدم برامج الهندسة، الحوسبة، إدارة الأعمال، والوسائط الرقمية.',
+        cost: 'حوالي 4,200 – 5,200 دينار بحريني سنويًا (~16,500 – 20,000 د.ب لكامل البرنامج).',
+        url: 'https://aubh.edu.bh',
+        categories: ['engineering', 'business', 'media']
+      },
+      {
+        name: 'جامعة ستراثكلايد - البحرين (Strathclyde)',
+        location: 'خليج البحرين / المنامة',
+        about: 'فرع جامعة ستراثكلايد البريطانية المصنفة عالميًا، متميزة في برامج إدارة الأعمال، المالية، المحاسبة، والقيادة التنفيذية.',
+        cost: 'حوالي 4,200 – 5,000 دينار بحريني سنويًا لبرامج البكالوريوس البريطانية.',
+        url: 'https://www.strath.ac.uk/bahrain/',
+        categories: ['business']
+      },
+      {
+        name: 'معهد البحرين للدراسات المصرفية والمالية (BIBF)',
+        location: 'خليج البحرين (Bahrain Bay)',
+        about: 'المعهد الوطني الرائد للتدريب المصرفي والمالي، يقدم شهادات بكالوريوس دولية معتمدة بالتعاون مع جامعات بريطانية مرموقة (مثل Bangor وLondon).',
+        cost: 'حوالي 3,500 – 4,500 دينار بحريني للسنة الدراسية (~11,000 – 13,500 د.ب لكامل البكالوريوس).',
+        url: 'https://www.bibf.com',
+        categories: ['business']
       },
       {
         name: 'معهد البحرين للتدريب (BTI)',
@@ -1040,7 +1129,6 @@
       const listContainer = document.getElementById(containerId);
       if (!listContainer) return;
 
-      // Update active tab styling within this card
       const tabsWrapper = btnEl.parentElement;
       if (tabsWrapper) {
         tabsWrapper.querySelectorAll('button').forEach(btn => {
@@ -1052,7 +1140,7 @@
       listContainer.innerHTML = buildPrivateUniListHtml(categoryId);
     }
 
-    // 6. Mini Career Interest Finder (3 Questions)
+    // 7. Mini Career Interest Finder (3 Questions)
     let quizState = {
       step: 0,
       scores: { science: 0, tech: 0, business: 0, social: 0 }
@@ -1149,14 +1237,14 @@
           </div>
         `;
         showBotReplyWithDelay(html, [
-          { label: 'الجامعات الحكومية والخاصة', action: 'career_uni_gov', icon: 'fa-solid fa-building-columns' },
+          { label: 'الجامعات الحكومية والخاصة وتكاليفها', action: 'career_uni_gov', icon: 'fa-solid fa-building-columns' },
           { label: 'تواصل مع المرشد عبر Teams', action: 'cat_teams_contact', icon: 'fa-solid fa-comments' },
           { label: 'إعادة مقياس الميول', action: 'career_quiz', icon: 'fa-solid fa-rotate-right' }
         ]);
       }
     }
 
-    // 7. Interactive Appointment Booking Form Inside Chat
+    // 8. Interactive Appointment Booking Card
     function renderBookingCard() {
       const formId = 'bookingForm_' + Date.now();
       const html = `
@@ -1292,7 +1380,7 @@
       document.body.removeChild(tempArea);
     }
 
-    // 8. Core Knowledge Base Actions
+    // 9. Knowledge Base Routing
     function handleUserAction(actionKey, userDisplayLabel = null) {
       if (actionKey.startsWith('quiz_ans_')) {
         const parts = actionKey.split('_');
@@ -1312,14 +1400,18 @@
           `, [
             { label: 'المسارات الثانوية والفني والمطور', action: 'cat_tracks', icon: 'fa-solid fa-sitemap' },
             { label: 'حاسبة المعدل الفصلي والتراكمي', action: 'cat_gpa', icon: 'fa-solid fa-calculator' },
-            { label: 'التوجيه المهني والجامعات وعالم المهن', action: 'cat_career', icon: 'fa-solid fa-compass' },
+            { label: 'البعثات والمنح الدراسية ومقارنة بينهما', action: 'cat_scholarships', icon: 'fa-solid fa-award' },
+            { label: 'منح وبعثات السفارات في البحرين', action: 'cat_embassies', icon: 'fa-solid fa-globe' },
+            { label: 'الجامعات الحكومية والخاصة وتكاليفها', action: 'career_uni_gov', icon: 'fa-solid fa-building-columns' },
+            { label: 'عالم المهن ومقياس الميول', action: 'cat_career', icon: 'fa-solid fa-compass' },
+            { label: 'تعليمات الدراسة خارج البحرين', action: 'career_abroad', icon: 'fa-solid fa-plane-departure' },
             { label: 'خدمة المجتمع والفرص التطوعية', action: 'cat_community', icon: 'fa-solid fa-hand-holding-heart' },
             { label: 'التواصل عبر Teams وحجز موعد', action: 'cat_teams_contact', icon: 'fa-solid fa-comments', highlight: true }
-          ], 240);
+          ], 220);
           break;
 
         // ============================================================
-        // SECTION 1: SECONDARY TRACKS (SCI, COM/DEV-COM, LIT, TECH, DEV)
+        // SECTION 1: SECONDARY TRACKS
         // ============================================================
         case 'cat_tracks':
           showBotReplyWithDelay(`
@@ -1329,11 +1421,10 @@
                 <h3 class="font-display font-bold text-base">المسارات الثانوية في مملكة البحرين</h3>
               </div>
               <p class="text-xs text-slate-700 leading-relaxed">
-                تتنوع المسارات التعليمية في المرحلة الثانوية لتلائم قدرات الطلبة وميولهم الأكاديمية والتطبيقية، وتشمل المسارات الأكاديمية والتجارية المطورة والتعليم الفني والتعليم المطور:
+                تتنوع المسارات التعليمية في المرحلة الثانوية لتلائم قدرات الطلبة وميولهم الأكاديمية والتطبيقية:
               </p>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                <!-- Scientific Track -->
                 <div class="p-3 rounded-2xl bg-blue-50/90 border border-blue-200/80">
                   <div class="flex items-center gap-1.5 font-display font-bold text-[#1e3a8a] mb-1">
                     <i class="fa-solid fa-atom"></i>
@@ -1344,7 +1435,6 @@
                   </p>
                 </div>
 
-                <!-- Commercial & Developed Commercial Track -->
                 <div class="p-3 rounded-2xl bg-teal-50/90 border border-teal-200/80">
                   <div class="flex items-center gap-1.5 font-display font-bold text-teal-900 mb-1">
                     <i class="fa-solid fa-chart-pie"></i>
@@ -1355,7 +1445,6 @@
                   </p>
                 </div>
 
-                <!-- Literary Track -->
                 <div class="p-3 rounded-2xl bg-amber-50/90 border border-amber-200/80">
                   <div class="flex items-center gap-1.5 font-display font-bold text-amber-900 mb-1">
                     <i class="fa-solid fa-feather-pointed"></i>
@@ -1366,7 +1455,6 @@
                   </p>
                 </div>
 
-                <!-- Technical & Vocational Education -->
                 <div class="p-3 rounded-2xl bg-indigo-50/90 border border-indigo-200/80">
                   <div class="flex items-center gap-1.5 font-display font-bold text-indigo-900 mb-1">
                     <i class="fa-solid fa-gears"></i>
@@ -1377,7 +1465,6 @@
                   </p>
                 </div>
 
-                <!-- Developed Education -->
                 <div class="p-3 rounded-2xl bg-slate-100 border border-slate-300/80 sm:col-span-2">
                   <div class="flex items-center gap-1.5 font-display font-bold text-slate-900 mb-1">
                     <i class="fa-solid fa-layer-group text-[#0d9488]"></i>
@@ -1401,17 +1488,14 @@
           showBotReplyWithDelay(`
             <div class="space-y-2.5 text-xs">
               <h4 class="font-display font-bold text-sm text-[#1e3a8a]">مقارنة سريعة: التعليم الفني، التعليم المطور، والتجاري المطور</h4>
-
               <div class="p-3 rounded-xl bg-teal-50 border border-teal-200 space-y-1">
                 <strong class="text-teal-900 block">💼 المسار التجاري المطور:</strong>
                 <p class="text-slate-700">تحديث نوعي للمسار التجاري يدمج التقنية في الأعمال، التسويق الرقمي، المحاسبة المحوسبة، ومهارات ريادة الأعمال وإدارة المشاريع الصغيرة، ويؤهل بقوة لبرامج معهد BIBF وبوليتكنيك وكليات إدارة الأعمال.</p>
               </div>
-
               <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200 space-y-1">
                 <strong class="text-indigo-900 block">⚙️ التعليم الفني والمهني:</strong>
                 <p class="text-slate-700">يجمع بين المواد الأكاديمية الأساسية والتدريب العملي المكثف في الورش والمختبرات الصناعية والتقنية (مثل الكهرباء، الإلكترونيات، الميكانيكا، تقنية المعلومات)، ويتيح الالتحاق بالجامعات التطبيقية أو سوق العمل مباشرة.</p>
               </div>
-
               <div class="p-3 rounded-xl bg-slate-100 border border-slate-200 space-y-1">
                 <strong class="text-slate-900 block">🚀 التعليم المطور:</strong>
                 <p class="text-slate-700">يركز على التعلم القائم على المشاريع، التفكير الناقد، المهارات الرقمية، والمرونة في اختيار المقررات الاختيارية والتخصصية، مما يهيئ الطالب لبيئة الدراسة الجامعية الحديثة.</p>
@@ -1419,8 +1503,7 @@
             </div>
           `, [
             { label: 'ابدأ مقياس الميول السريع', action: 'career_quiz', icon: 'fa-solid fa-compass' },
-            { label: 'العودة لجميع المسارات', action: 'cat_tracks', icon: 'fa-solid fa-arrow-right' },
-            { label: 'القائمة الرئيسية', action: 'menu_main', icon: 'fa-solid fa-house' }
+            { label: 'العودة لجميع المسارات', action: 'cat_tracks', icon: 'fa-solid fa-arrow-right' }
           ]);
           break;
 
@@ -1437,8 +1520,7 @@
             </div>
           `, [
             { label: 'ابدأ مقياس الميول السريع', action: 'career_quiz', icon: 'fa-solid fa-compass' },
-            { label: 'تواصل مع المرشد عبر Teams', action: 'cat_teams_contact', icon: 'fa-solid fa-comments' },
-            { label: 'العودة للمسارات', action: 'cat_tracks', icon: 'fa-solid fa-arrow-right' }
+            { label: 'تواصل مع المرشد عبر Teams', action: 'cat_teams_contact', icon: 'fa-solid fa-comments' }
           ]);
           break;
 
@@ -1454,8 +1536,7 @@
             </div>
           `, [
             { label: 'احسب معدلك الحالي أولًا', action: 'cat_gpa', icon: 'fa-solid fa-calculator' },
-            { label: 'حجز موعد لمناقشة التحويل', action: 'cat_booking', icon: 'fa-solid fa-calendar-check' },
-            { label: 'القائمة الرئيسية', action: 'menu_main', icon: 'fa-solid fa-house' }
+            { label: 'حجز موعد لمناقشة التحويل', action: 'cat_booking', icon: 'fa-solid fa-calendar-check' }
           ]);
           break;
 
@@ -1504,8 +1585,7 @@
             </div>
           `, [
             { label: 'نصائح لرفع المعدل', action: 'gpa_tips', icon: 'fa-solid fa-lightbulb' },
-            { label: 'تواصل مع المرشد عبر Teams', action: 'cat_teams_contact', icon: 'fa-solid fa-comments' },
-            { label: 'القائمة الرئيسية', action: 'menu_main', icon: 'fa-solid fa-house' }
+            { label: 'تواصل مع المرشد عبر Teams', action: 'cat_teams_contact', icon: 'fa-solid fa-comments' }
           ]);
           break;
 
@@ -1527,7 +1607,160 @@
           break;
 
         // ============================================================
-        // SECTION 3: CAREER GUIDANCE, UNIVERSITIES, WORLD OF PROFESSIONS & STUDY ABROAD
+        // SECTION 3: SCHOLARSHIPS & GRANTS IN BAHRAIN + COMPARISON
+        // ============================================================
+        case 'cat_scholarships':
+          showBotReplyWithDelay(`
+            <div class="space-y-3 text-xs">
+              <div class="flex items-center gap-2 text-amber-800">
+                <i class="fa-solid fa-award text-lg"></i>
+                <h3 class="font-display font-bold text-base">البعثات والمنح الدراسية في مملكة البحرين</h3>
+              </div>
+              <p class="text-slate-700 leading-relaxed">
+                تتوفر في مملكة البحرين عدة جهات وطنية تقدم بعثات ومنحًا دراسية لخريجي المرحلة الثانوية وفق المعدل التراكمي ومعايير التنافس:
+              </p>
+
+              <div class="space-y-2">
+                <div class="p-3 rounded-xl bg-blue-50/90 border border-blue-200">
+                  <strong class="text-[#1e3a8a] block mb-0.5">١. بعثات ومنح وزارة التربية والتعليم:</strong>
+                  <p class="text-slate-700">تشمل <strong>البعثات الخارجية</strong> (في جامعات مرموقة بالخارج)، <strong>البعثات الداخلية</strong> (في جامعة البحرين وبوليتكنيك البحرين والجامعات الخاصة المعتمدة)، بالإضافة إلى <strong>المنح الدراسية المالية</strong> للطلبة المتفوقين (معدل 90% فأعلى).</p>
+                </div>
+
+                <div class="p-3 rounded-xl bg-amber-50/90 border border-amber-200">
+                  <strong class="text-amber-900 block mb-0.5">٢. برنامج ولي العهد للمنح الدراسية العالمية (CPISP):</strong>
+                  <p class="text-slate-700">برنامج تنافسي رفيع المستوى يستهدف الطلبة البحرينيين المتفوقين في الصف الثاني الثانوي، ويوفر بعثات كاملة للدراسة في أرقى الجامعات العالمية مع برامج تدريبية وقيادية مكثفة.</p>
+                </div>
+
+                <div class="p-3 rounded-xl bg-teal-50/90 border border-teal-200">
+                  <strong class="text-teal-900 block mb-0.5">٣. وقف عيسى بن سلمان التعليمي الخيري:</strong>
+                  <p class="text-slate-700">يقدم بعثات دراسية للطلبة البحرينيين في التخصصات التي تلبي احتياجات سوق العمل في الجامعات المعتمدة داخل المملكة وخارجها وفق معايير الجدارة والاستحقاق.</p>
+                </div>
+
+                <div class="p-3 rounded-xl bg-emerald-50/90 border border-emerald-200">
+                  <strong class="text-emerald-900 block mb-0.5">٤. برنامج «رايات» للمنح الدراسية (مؤسسة المبرة الخليفية):</strong>
+                  <p class="text-slate-700">يوفر منحًا دراسية شاملة في الجامعات المحلية (مثل جامعة البحرين وبوليتكنيك البحرين)، مصحوبة بمخصص شهري، ورش عمل تطويرية، وفرص للتطوع وخدمة المجتمع.</p>
+                </div>
+
+                <div class="p-3 rounded-xl bg-slate-100 border border-slate-200">
+                  <strong class="text-slate-900 block mb-0.5">٥. بعثات ومنح الشركات والمؤسسات الوطنية:</strong>
+                  <p class="text-slate-700">تطرحها مؤسسات رائدة مثل (بابكو إنرجيز، ألبا، بتلكو/بيون، بنوك البحرين، وصندوق العمل «تمكين») لدعم تخصصات الهندسة، المالية، وتقنية المعلومات.</p>
+                </div>
+              </div>
+
+              <div class="pt-2">
+                <h4 class="font-display font-extrabold text-sm text-[#1e3a8a] mb-2">⚖️ مقارنة شاملة بين البعثة الدراسية والمنحة الدراسية:</h4>
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                  <table class="w-full text-right border-collapse min-w-[430px] text-[11px]">
+                    <thead>
+                      <tr class="bg-[#0f172a] text-white">
+                        <th class="p-2.5 font-bold w-1/4">وجه المقارنة</th>
+                        <th class="p-2.5 font-bold w-[37.5%]">البعثة الدراسية</th>
+                        <th class="p-2.5 font-bold w-[37.5%]">المنحة الدراسية</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                      <tr class="bg-white">
+                        <td class="p-2.5 font-bold text-[#1e3a8a]">التغطية المالية</td>
+                        <td class="p-2.5 text-slate-700">شاملة بالكامل: الرسوم الدراسية + مخصص مالي شهري + تذاكر سفر وبدل سكن وتأمين صحي (للبعثات الخارجية).</td>
+                        <td class="p-2.5 text-slate-700">تغطي الرسوم الدراسية كليًا أو جزئيًا، أو تُصرف كمبلغ مالي مقطوع لدعم الطالب دون تغطية السكن أو السفر.</td>
+                      </tr>
+                      <tr class="bg-slate-50">
+                        <td class="p-2.5 font-bold text-[#1e3a8a]">نطاق الدراسة</td>
+                        <td class="p-2.5 text-slate-700">تُمنح للدراسة <strong>داخل مملكة البحرين أو خارجها</strong> في جامعات وتخصصات تحددها الجهة المبتعثة.</td>
+                        <td class="p-2.5 text-slate-700">غالبًا ما تكون للدراسة <strong>داخل مملكة البحرين</strong> (مثل منحة وزارة التربية المالية أو منح الجامعات المحلية).</td>
+                      </tr>
+                      <tr class="bg-white">
+                        <td class="p-2.5 font-bold text-[#1e3a8a]">معايير القبول</td>
+                        <td class="p-2.5 text-slate-700">تنافسية عالية تعتمد على المعدل التراكمي (عادة 90% فأعلى)، المقابلة الشخصية، واختبارات القبول/اللغة.</td>
+                        <td class="p-2.5 text-slate-700">تعتمد على استيفاء الحد الأدنى للمعدل المطلوب (مثل 90% لمنح الوزارة) أو معايير الاستحقاق الاجتماعي.</td>
+                      </tr>
+                      <tr class="bg-slate-50">
+                        <td class="p-2.5 font-bold text-[#1e3a8a]">الالتزامات</td>
+                        <td class="p-2.5 text-slate-700">الالتزام بالخطة الدراسية والتخصص المحدد وعدم تغييره إلا بموافقة رسمية، والحفاظ على المعدل الجامعي المطلوب.</td>
+                        <td class="p-2.5 text-slate-700">الاستمرار في الدراسة الجامعية بنجاح وتقديم ما يثبت الانتظام الأكاديمي لاستمرار صرف الدعم.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+                <a href="https://www.moe.gov.bh" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-[#1e3a8a] hover:bg-blue-900 text-white text-center font-bold transition">وزارة التربية والتعليم ↗</a>
+                <a href="https://www.cpisp.bh" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-center font-bold transition">برنامج ولي العهد ↗</a>
+                <a href="https://www.mkf.org.bh" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-[#0f766e] hover:bg-teal-800 text-white text-center font-bold transition">المبرة الخليفية (رايات) ↗</a>
+              </div>
+            </div>
+          `, [
+            { label: 'بعثات ومنح السفارات في البحرين', action: 'cat_embassies', icon: 'fa-solid fa-globe', highlight: true },
+            { label: 'الجامعات الحكومية والخاصة وتكاليفها', action: 'career_uni_gov', icon: 'fa-solid fa-building-columns' },
+            { label: 'استشارة المرشد عبر Teams', action: 'cat_teams_contact', icon: 'fa-solid fa-comments' }
+          ]);
+          break;
+
+        // ============================================================
+        // SECTION 4: EMBASSY SCHOLARSHIPS IN BAHRAIN
+        // ============================================================
+        case 'cat_embassies':
+          showBotReplyWithDelay(`
+            <div class="space-y-3 text-xs">
+              <div class="flex items-center gap-2 text-indigo-900">
+                <i class="fa-solid fa-globe text-lg"></i>
+                <h3 class="font-display font-bold text-base">البعثات والمنح المقدمة من السفارات في مملكة البحرين</h3>
+              </div>
+              <p class="text-slate-700 leading-relaxed">
+                تعلن عدة سفارات معتمدة في مملكة البحرين سنويًا عن برامج منح وبعثات دراسية للطلبة البحرينيين، سواء بشكل مباشر أو بالتنسيق مع <strong>وزارة التربية والتعليم</strong>:
+              </p>
+
+              <div class="space-y-2">
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                  <strong class="text-slate-900 block mb-0.5">🇯🇵 منحة الحكومة اليابانية (MEXT) – سفارة اليابان:</strong>
+                  <p class="text-slate-700">منحة ممولة بالكامل لمرحلة البكالوريوس والدراسات العليا تشمل الرسوم الدراسية، تذاكر السفر، المخصص الشهري، وسنة تحضيرية لتعلم اللغة اليابانية. يُفتح التقديم عادة في شهري <strong>أبريل ومايو</strong>.</p>
+                </div>
+
+                <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-200">
+                  <strong class="text-[#1e3a8a] block mb-0.5">🇬🇧 المنح البريطانية وبرامج المجلس الثقافي البريطاني (Chevening):</strong>
+                  <p class="text-slate-700">تشمل برامج التبادل والمنح الجامعية المشتركة، بالإضافة إلى منحة <strong>Chevening</strong> الممولة بالكامل لمرحلة الماجستير في الجامعات البريطانية.</p>
+                </div>
+
+                <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-200">
+                  <strong class="text-indigo-900 block mb-0.5">🇺🇸 برامج التبادل ومنح سفارة الولايات المتحدة (EducationUSA / Fulbright):</strong>
+                  <p class="text-slate-700">توفر السفارة الأمريكية ومكتب <strong>EducationUSA</strong> إرشادات القبول والمنح الجزئية والكاملة في الجامعات الأمريكية، وبرامج التبادل الشبابي والقيادي، ومنح <strong>Fulbright</strong> للدراسات العليا.</p>
+                </div>
+
+                <div class="p-3 rounded-xl bg-teal-50/70 border border-teal-200">
+                  <strong class="text-teal-900 block mb-0.5">🇰🇷 منحة الحكومة الكورية (GKS) – سفارة جمهورية كوريا:</strong>
+                  <p class="text-slate-700">تغطي الرسوم الدراسية، تذاكر الطيران، التأمين الصحي، والمخصص الشهري مع سنة لتعلم اللغة الكورية في جامعات كوريا الجنوبية.</p>
+                </div>
+
+                <div class="p-3 rounded-xl bg-rose-50/60 border border-rose-200">
+                  <strong class="text-rose-900 block mb-0.5">🇨🇳 🇫🇷 منح السفارة الصينية (CSC) والسفارة الفرنسية (Campus France):</strong>
+                  <p class="text-slate-700"><strong>السفارة الصينية:</strong> تقدم منح الحكومة الصينية (CSC) في التخصصات الهندسية والتقنية والإدارية.<br><strong>السفارة الفرنسية:</strong> توفر منحًا وبرامج دعم للدراسة في الجامعات الحكومية الفرنسية عبر وكالة <strong>Campus France</strong>.</p>
+                </div>
+
+                <div class="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200">
+                  <strong class="text-emerald-900 block mb-0.5">🤝 منح التبادل الثقافي عبر وزارة التربية والتعليم:</strong>
+                  <p class="text-slate-700">تُطرح مقاعد دراسية مخصصة للطلبة البحرينيين من سفارات دول مجلس التعاون والدول العربية والصديقة (مثل الكويت، الإمارات، مصر، الأردن، والمغرب) عبر إعلانات إدارة البعثات والملحقيات الثقافية.</p>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 space-y-1">
+                <strong class="block">📌 نصائح ذهبية للتقديم على منح السفارات:</strong>
+                <ul class="list-disc pr-4 space-y-0.5">
+                  <li><strong>التقديم المبكر:</strong> تُغلق معظم منح السفارات قبل بدء العام الجامعي بـ <strong>6 إلى 10 أشهر</strong>.</li>
+                  <li><strong>تجهيز الملف مسبقًا:</strong> احرص على توفر شهادة الآيلتس (IELTS) أو التوفل، السيرة الذاتية، رسائل التوصية، ورسالة الدافع.</li>
+                  <li><strong>الاعتماد الأكاديمي:</strong> تأكد من إدراج الجامعة والتخصص ضمن قوائم الجامعات الموصى بها لدى <strong>مجلس التعليم العالي في البحرين</strong> قبل السفر.</li>
+                </ul>
+              </div>
+            </div>
+          `, [
+            { label: 'البعثات والمنح الوطنية ومقارنة بينهما', action: 'cat_scholarships', icon: 'fa-solid fa-award' },
+            { label: 'تعليمات الدراسة خارج البحرين', action: 'career_abroad', icon: 'fa-solid fa-plane-departure' },
+            { label: 'استشر المرشد لتجهيز ملف المنحة', action: 'cat_teams_contact', icon: 'fa-solid fa-comments' }
+          ]);
+          break;
+
+        // ============================================================
+        // SECTION 5: CAREER GUIDANCE, UNIVERSITIES & STUDY ABROAD
         // ============================================================
         case 'cat_career':
           showBotReplyWithDelay(`
@@ -1543,7 +1776,7 @@
             </div>
           `, [
             { label: 'جامعة البحرين وبوليتكنيك البحرين', action: 'career_uni_gov', icon: 'fa-solid fa-landmark', highlight: true },
-            { label: 'الجامعات الخاصة في البحرين', action: 'career_uni_private', icon: 'fa-solid fa-building-columns' },
+            { label: 'الجامعات الخاصة في البحرين وتكاليفها', action: 'career_uni_private', icon: 'fa-solid fa-building-columns' },
             { label: 'مقياس الميول السريع (٣ أسئلة)', action: 'career_quiz', icon: 'fa-solid fa-wand-magic-sparkles' },
             { label: 'تعليمات الدراسة خارج البحرين', action: 'career_abroad', icon: 'fa-solid fa-plane-departure' }
           ]);
@@ -1557,7 +1790,7 @@
                 <h3 class="font-display font-bold text-base">منصة عالم المهن</h3>
               </div>
               <p class="text-slate-700 leading-relaxed">
-                تُعد منصة <strong>«عالم المهن»</strong> مرجعًا مبسطًا ومفيدًا لطلبة المرحلة الثانوية؛ حيث تتيح لك تصفح القطاعات المهنية المختلفة (الهندسة، الطب، التقنية، الإدارة، القانون، وغيرها) والتعرف على:
+                تُعد منصة <strong>«عالم المهن»</strong> مرجعًا مبسطًا ومفيدًا لطلبة المرحلة الثانوية؛ حيث تتيح لك تصفح القطاعات المهنية المختلفة والتعرف على:
               </p>
               <ul class="list-disc pr-4 space-y-1 text-slate-700">
                 <li>طبيعة العمل والمسؤوليات اليومية لكل مهنة.</li>
@@ -1568,8 +1801,7 @@
             </div>
           `, [
             { label: 'ابدأ مقياس الميول السريع', action: 'career_quiz', icon: 'fa-solid fa-compass' },
-            { label: 'الجامعات الحكومية في البحرين', action: 'career_uni_gov', icon: 'fa-solid fa-landmark' },
-            { label: 'العودة للتوجيه المهني', action: 'cat_career', icon: 'fa-solid fa-arrow-right' }
+            { label: 'الجامعات الحكومية في البحرين', action: 'career_uni_gov', icon: 'fa-solid fa-landmark' }
           ]);
           break;
 
@@ -1582,12 +1814,11 @@
               </div>
               <p class="text-xs text-slate-600">تتميز مؤسسات التعليم العالي الحكومية بالرسوم الدراسية المدعومة للطلبة البحرينيين وجودة البرامج الأكاديمية والتطبيقية:</p>
 
-              <!-- University of Bahrain (UOB) -->
               <div class="p-3.5 rounded-2xl bg-gradient-to-l from-blue-50 to-white border border-blue-200 space-y-2.5">
                 <div class="flex items-start justify-between gap-2">
                   <div>
                     <span class="inline-block px-2 py-0.5 rounded-md bg-blue-100 text-[#1e3a8a] text-[10px] font-extrabold mb-1">الجامعة الوطنية الأم • الصخير ومدينة عيسى والسلمانية</span>
-                    <h4 class="font-display font-extrabold text-sm text-[#1e3a8a]">جامعة البحرين (University of Bahrain)</h4>
+                    <h4 class="font-display font-extrabold text-sm text-[#1e3a8a]">جامعة البحرين (University of Bahrain - UOB)</h4>
                   </div>
                   <div class="w-9 h-9 rounded-xl bg-[#1e3a8a] text-white flex items-center justify-center shrink-0">
                     <i class="fa-solid fa-university"></i>
@@ -1607,7 +1838,6 @@
                 </a>
               </div>
 
-              <!-- Bahrain Polytechnic -->
               <div class="p-3.5 rounded-2xl bg-gradient-to-l from-teal-50 to-white border border-teal-200 space-y-2.5">
                 <div class="flex items-start justify-between gap-2">
                   <div>
@@ -1633,8 +1863,8 @@
               </div>
             </div>
           `, [
-            { label: 'الجامعات الخاصة وتكاليفها', action: 'career_uni_private', icon: 'fa-solid fa-building-columns' },
-            { label: 'البعثات والمنح الدراسية', action: 'scholarships', icon: 'fa-solid fa-award' },
+            { label: 'الجامعات الخاصة الـ 15 وتكاليفها', action: 'career_uni_private', icon: 'fa-solid fa-building-columns' },
+            { label: 'البعثات والمنح الدراسية', action: 'cat_scholarships', icon: 'fa-solid fa-award' },
             { label: 'استشارة القبول الجامعي عبر Teams', action: 'cat_teams_contact', icon: 'fa-solid fa-comments' }
           ]);
           break;
@@ -1684,7 +1914,7 @@
             </div>
           `, [
             { label: 'الجامعات الحكومية (UOB وبوليتكنيك)', action: 'career_uni_gov', icon: 'fa-solid fa-landmark' },
-            { label: 'البعثات والمنح الدراسية', action: 'scholarships', icon: 'fa-solid fa-award' },
+            { label: 'البعثات والمنح الدراسية', action: 'cat_scholarships', icon: 'fa-solid fa-award' },
             { label: 'القائمة الرئيسية', action: 'menu_main', icon: 'fa-solid fa-house' }
           ]);
           break;
@@ -1720,10 +1950,11 @@
                   <p class="text-slate-700 leading-relaxed">مراجعة ميزانية الرسوم الدراسية والمعيشة والتأمين الصحي والسكن الجامعي، والمبادرة بفتح ملف طالب لدى <strong>الملحقية الثقافية البحرينية</strong> فور الوصول لبلد الدراسة.</p>
                 </div>
               </div>
+              ${renderExternalLinkCard('الأمانة العامة لمجلس التعليم العالي (HEC)', 'للتحقق من الجامعات والبرامج الموصى بها خارج مملكة البحرين', 'https://www.mohe.gov.bh', 'fa-solid fa-landmark text-[#1e3a8a]', 'موقع مجلس التعليم العالي', 'blue')}
             </div>
           `, [
+            { label: 'منح وبعثات السفارات في البحرين', action: 'cat_embassies', icon: 'fa-solid fa-globe' },
             { label: 'استشارة المرشد حول الدراسة بالخارج', action: 'cat_teams_contact', icon: 'fa-solid fa-comments' },
-            { label: 'الجامعات داخل مملكة البحرين', action: 'career_uni_gov', icon: 'fa-solid fa-landmark' },
             { label: 'القائمة الرئيسية', action: 'menu_main', icon: 'fa-solid fa-house' }
           ]);
           break;
@@ -1733,7 +1964,7 @@
           break;
 
         // ============================================================
-        // SECTION 4: COMMUNITY SERVICE & VOLUNTEERING
+        // SECTION 6: COMMUNITY SERVICE & VOLUNTEERING
         // ============================================================
         case 'cat_community':
           showBotReplyWithDelay(`
@@ -1780,8 +2011,7 @@
             </div>
           `, [
             { label: 'مراسلة اختصاصي خدمة المجتمع عبر Teams', action: 'cat_teams_contact', icon: 'fa-solid fa-comments' },
-            { label: 'مبادرات تطوعية داخل المدرسة', action: 'community_ideas', icon: 'fa-solid fa-school' },
-            { label: 'القائمة الرئيسية', action: 'menu_main', icon: 'fa-solid fa-house' }
+            { label: 'مبادرات تطوعية داخل المدرسة', action: 'community_ideas', icon: 'fa-solid fa-school' }
           ]);
           break;
 
@@ -1815,7 +2045,7 @@
           break;
 
         // ============================================================
-        // SECTION 5: DIRECT MICROSOFT TEAMS CONTACT & BOOKING
+        // SECTION 7: DIRECT MICROSOFT TEAMS CONTACT & BOOKING
         // ============================================================
         case 'cat_teams_contact':
           showBotReplyWithDelay(`
@@ -1848,7 +2078,7 @@
       }
     }
 
-    // 9. Arabic Natural Language Intent Engine
+    // 10. Arabic Natural Language Intent Engine
     function normalizeArabic(text) {
       return text
         .toLowerCase()
@@ -1865,11 +2095,15 @@
       if (/^(السلام|هلا|اهلا|مرحبا|صباح|مساء|شلونك|يعطيك العافيه)/.test(norm) && norm.split(' ').length <= 4) {
         return 'greeting';
       }
-      // Microsoft Teams
       if (/(تيمز|teams|مراسل|محادثه|اختصاصي|مرشد)/.test(norm) && /(تيمز|teams|تواصل|مراسل|اكلم)/.test(norm)) {
         return 'cat_teams_contact';
       }
-      // Universities & World of Professions & Study Abroad
+      if (/(سفار|اليابان|mext|تشيفنينج|كوريا|الصين|فرنسا|تبادل ثقافي)/.test(norm)) {
+        return 'cat_embassies';
+      }
+      if (/(بعث|منح|مقارن|رايات|ولي العهد|وقف)/.test(norm)) {
+        return 'cat_scholarships';
+      }
       if (/(جامعة البحرين|uob|بوليتكنيك|polytechnic|حكومي)/.test(norm)) {
         return 'career_uni_gov';
       }
@@ -1888,16 +2122,15 @@
       if (/(جامعات الاعلام|تصميم|فنون رقميه)/.test(norm)) {
         return 'career_uni_private_media';
       }
-      if (/(جامعات خاصه|الاهليه|العلوم التطبيقيه|الخليجيه|الخليج العربي|ستراثكلايد|ستارثكلايد|strathclyde|agu|المملكه|العربيه المفتوحه|الجراحين|البريطانيه|الامريكيه|bibf|التكنولوجيا|كلية البحرين الجامعية|كليه البحرين الجامعيه|ucb|الاوروبيه|euro|معهد البحرين للتدريب|bti)/.test(norm)) {
+      if (/(جامعات خاصه|الاهليه|العلوم التطبيقيه|الخليجيه|الخليج العربي|ستراثكلايد|ستارثكلايد|strathclyde|agu|المملكه|العربيه المفتوحه|الجراحين|البريطانيه|الامريكيه|bibf|التكنولوجيا|كلية البحرين الجامعية|كليه البحرين الجامعيه|ucb|الاوروبيه|euro|معهد البحرين للتدريب|bti|تكاليف|رسوم)/.test(norm)) {
         return 'career_uni_private';
       }
       if (/(عالم المهن|مهن)/.test(norm)) {
         return 'career_world';
       }
-      if (/(خارج البحرين|بالخارج|ابتعاث|بعثات|معادله|التعليم العالي|سفر للدراسه)/.test(norm)) {
+      if (/(خارج البحرين|بالخارج|ابتعاث|معادله|التعليم العالي|سفر للدراسه)/.test(norm)) {
         return 'career_abroad';
       }
-      // Tracks (Technical, Developed, Commercial Developed, Scientific, Literary)
       if (/(فني|مطور|تجاري مطور|تقني|مهني)/.test(norm)) {
         return 'tracks_tech_dev';
       }
@@ -1906,28 +2139,23 @@
         if (/(اختار|افضل|مناسب|معايير)/.test(norm)) return 'tracks_criteria';
         return 'cat_tracks';
       }
-      // GPA
       if (/(معدل|حاسب|حساب|نقاط|ساعات معتمد|تراكمي|فصلي|تحسين|درجات)/.test(norm)) {
         if (/(تحسين|اعاده|اعيد)/.test(norm)) return 'gpa_improvement';
         if (/(نصائح|كيف ارفع|شلون ارفع)/.test(norm)) return 'gpa_tips';
         return 'cat_gpa';
       }
-      // Career General
       if (/(مهني|ميول|اختبار|جامع|مستقبل|قدرات)/.test(norm)) {
         if (/(مقياس|اختبار|اسئل|اكتشف)/.test(norm)) return 'career_quiz';
         return 'cat_career';
       }
-      // Community Service
       if (/(مجتمع|تطوع|خجم|30 ساع|ثلاثين|مبادر|استماره|توثيق)/.test(norm)) {
         if (/(شروط|اعتماد|قبول)/.test(norm)) return 'community_rules';
         if (/(فرص|افكار|لجان)/.test(norm)) return 'community_ideas';
         return 'cat_community';
       }
-      // Booking
       if (/(موعد|حجز|احجز|مرشد|استشار|مقابل|تواصل|ولي امر|مكتب)/.test(norm)) {
         return 'cat_booking';
       }
-      // Main Menu
       if (/(قائم|بدايه|رئيسي|خدمات|مساعده)/.test(norm)) {
         return 'menu_main';
       }
@@ -1949,14 +2177,14 @@
       if (intent === 'greeting') {
         showBotReplyWithDelay(`
           <p class="font-display font-bold text-base text-[#1e3a8a]">وعليكم السلام ورحمة الله وبركاته! أهلاً بك في <strong>مرشد التعاون الذكي</strong> 🌟</p>
-          <p class="text-xs text-slate-600 mt-1">يسعدني خدمتك في كل ما يتعلق بالمسارات الثانوية، حاسبة المعدل، الجامعات، خدمة المجتمع، أو التواصل المباشر عبر Microsoft Teams.</p>
+          <p class="text-xs text-slate-600 mt-1">يسعدني خدمتك في كل ما يتعلق بالمسارات الثانوية، حاسبة المعدل، البعثات ومنح السفارات، الجامعات وتكاليفها، خدمة المجتمع، أو التواصل عبر Microsoft Teams.</p>
         `, [
           { label: 'المسارات الثانوية والفني والمطور', action: 'cat_tracks', icon: 'fa-solid fa-sitemap' },
-          { label: 'حاسبة المعدل', action: 'cat_gpa', icon: 'fa-solid fa-calculator' },
-          { label: 'التوجيه المهني والجامعات', action: 'cat_career', icon: 'fa-solid fa-compass' },
-          { label: 'خدمة المجتمع', action: 'cat_community', icon: 'fa-solid fa-hand-holding-heart' },
+          { label: 'البعثات والمنح الدراسية', action: 'cat_scholarships', icon: 'fa-solid fa-award' },
+          { label: 'منح وبعثات السفارات', action: 'cat_embassies', icon: 'fa-solid fa-globe' },
+          { label: 'الجامعات الحكومية والخاصة وتكاليفها', action: 'career_uni_gov', icon: 'fa-solid fa-building-columns' },
           { label: 'تواصل عبر Teams', action: 'cat_teams_contact', icon: 'fa-solid fa-comments', highlight: true }
-        ], 280);
+        ], 260);
       } else if (intent === 'fallback') {
         showBotReplyWithDelay(`
           <p class="text-xs sm:text-sm text-slate-700">
@@ -1965,16 +2193,17 @@
         `, [
           { label: 'المسارات الثانوية والفني والمطور', action: 'cat_tracks', icon: 'fa-solid fa-sitemap' },
           { label: 'حاسبة المعدل الفصلي والتراكمي', action: 'cat_gpa', icon: 'fa-solid fa-calculator' },
-          { label: 'الجامعات وعالم المهن والدراسة بالخارج', action: 'cat_career', icon: 'fa-solid fa-compass' },
-          { label: 'خدمة المجتمع', action: 'cat_community', icon: 'fa-solid fa-hand-holding-heart' },
+          { label: 'البعثات والمنح الدراسية', action: 'cat_scholarships', icon: 'fa-solid fa-award' },
+          { label: 'منح وبعثات السفارات', action: 'cat_embassies', icon: 'fa-solid fa-globe' },
+          { label: 'الجامعات الحكومية والخاصة وتكاليفها', action: 'career_uni_gov', icon: 'fa-solid fa-building-columns' },
           { label: 'تواصل عبر Microsoft Teams', action: 'cat_teams_contact', icon: 'fa-solid fa-comments', highlight: true }
-        ], 320);
+        ], 300);
       } else {
         handleUserAction(intent);
       }
     }
 
-    // 10. Welcome Screen & Initialization
+    // 11. Welcome Screen & Initialization
     function initWelcomeChat() {
       chatContainer.innerHTML = '';
       const welcomeHtml = `
@@ -1988,7 +2217,7 @@
             مرحبًا بك في <span class="text-[#1e3a8a]">مرشد التعاون الذكي</span>
           </p>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            بوابتك الرقمية الذكية لمكتب <strong>الإرشاد الأكاديمي والتوجيه المهني وخدمة المجتمع</strong> بمدرسة التعاون الثانوية للبنين. اختر من الأقسام أدناه لاستكشاف المسارات الثانوية، حساب معدلك، التعرف على الجامعات وعالم المهن، أو مراسلتنا مباشرة عبر <strong>Microsoft Teams</strong>:
+            بوابتك الرقمية الذكية لمكتب <strong>الإرشاد الأكاديمي والتوجيه المهني وخدمة المجتمع</strong> بمدرسة التعاون الثانوية للبنين. اختر من الأقسام أدناه لاستكشاف المسارات الثانوية، حساب معدلك، البعثات ومنح السفارات، الجامعات وتكاليفها، أو مراسلتنا مباشرة عبر <strong>Microsoft Teams</strong>:
           </p>
         </div>
       `;
@@ -1996,7 +2225,12 @@
       appendBotMessage(welcomeHtml, [
         { label: 'المسارات الثانوية (العلمي، التجاري المطور، الفني، المطور)', action: 'cat_tracks', icon: 'fa-solid fa-sitemap' },
         { label: 'حاسبة المعدل الفصلي والتراكمي', action: 'cat_gpa', icon: 'fa-solid fa-calculator' },
-        { label: 'التوجيه المهني، الجامعات، وعالم المهن', action: 'cat_career', icon: 'fa-solid fa-compass' },
+        { label: 'البعثات والمنح الدراسية ومقارنة بينهما', action: 'cat_scholarships', icon: 'fa-solid fa-award' },
+        { label: 'بعثات ومنح السفارات في البحرين', action: 'cat_embassies', icon: 'fa-solid fa-globe' },
+        { label: 'جامعة البحرين وبوليتكنيك وتكاليفهما', action: 'career_uni_gov', icon: 'fa-solid fa-landmark' },
+        { label: 'الجامعات الخاصة (١٥ مؤسسة) وتكاليفها', action: 'career_uni_private', icon: 'fa-solid fa-building-columns' },
+        { label: 'عالم المهن ومقياس الميول السريع', action: 'cat_career', icon: 'fa-solid fa-compass' },
+        { label: 'تعليمات الدراسة خارج البحرين', action: 'career_abroad', icon: 'fa-solid fa-plane-departure' },
         { label: 'خدمة المجتمع والفرص التطوعية', action: 'cat_community', icon: 'fa-solid fa-hand-holding-heart' },
         { label: 'التواصل عبر Microsoft Teams وحجز موعد', action: 'cat_teams_contact', icon: 'fa-solid fa-comments', highlight: true }
       ]);
