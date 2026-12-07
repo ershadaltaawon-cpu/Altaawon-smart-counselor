@@ -2010,9 +2010,13 @@
           return `<optgroup label="📚 ${escapeHtml(grpLabel)}">${opts}</optgroup>`;
         }).join('');
 
+        const prevPickVal = pick.value || '';
         pick.innerHTML =
           '<option value="">🔽 افتح القائمة المنسدلة لاختيار مقرر وإضافته للجدول...</option>' +
           optGroupsHtml;
+        if (prevPickVal && Array.from(pick.options).some(o => o.value === prevPickVal)) {
+          pick.value = prevPickVal;
+        }
       }
 
       // Show only selected courses as neat removable tags (not all 37 courses!)
@@ -2038,21 +2042,48 @@
       renderCourseChipsAndDropdown(card);
     }
 
+    function addSelectedDropdownCourse(btn) {
+      const card = btn.closest('.planner-calc-card');
+      const sel = card?.querySelector('.course-quick-pick');
+      if (!sel || !sel.value) {
+        const statusEl = card?.querySelector('.pl-pick-status');
+        if (statusEl) {
+          statusEl.style.color = '#b45309';
+          statusEl.textContent = '⚠️ اختر مقررًا من القائمة المنسدلة أولًا ثم اضغط إضافة.';
+        }
+        return;
+      }
+      quickPickCourseToPlan(sel);
+    }
+
     function quickPickCourseToPlan(sel) {
       const courseName = sel.value;
       if (!courseName) return;
       const card = sel.closest('.planner-calc-card');
       if (!card) return;
+      const statusEl = card.querySelector('.pl-pick-status');
+
       const existingRow = Array.from(card.querySelectorAll('.planner-lesson-row .lesson-sub-sel'))
         .find(s => s.value === courseName);
+
       if (existingRow) {
         const row = existingRow.closest('.planner-lesson-row');
         const plusBtn = row?.querySelector('.cnt-btn:last-of-type');
         if (plusBtn) stepLessonCount(plusBtn, 1);
+        if (statusEl) {
+          statusEl.style.color = '#0f4c81';
+          statusEl.textContent = `✅ المقرر «${courseName}» مضاف مسبقًا — تم زيادة عدد دروسه (+1 درس).`;
+        }
       } else {
         addPlannerLesson(card.querySelector('.planner-lessons-box'), courseName, 1, 'high');
+        if (statusEl) {
+          statusEl.style.color = '#0f766e';
+          statusEl.textContent = `✅ تمت إضافة «${courseName}» إلى المقررات المختارة وجدول المذاكرة.`;
+        }
       }
-      sel.value = '';
+
+      const freshSel = card.querySelector('.course-quick-pick');
+      if (freshSel) freshSel.value = '';
     }
 
     function buildGroupedOptionsHtml(card, selectedValue) {
@@ -2601,10 +2632,15 @@
                   <button type="button" class="track-f-btn" data-track="lit">الأدبي</button>
                 </div>
 
-                <select class="course-quick-pick" onchange="quickPickCourseToPlan(this)" title="اختر مقررًا من القائمة الكاملة لإضافته مباشرة إلى خطة المذاكرة">
-                  <option value="">-- اختر مقررًا محددًا من القائمة الكاملة لإضافته --</option>
-                </select>
+                <div style="display:flex; gap:6px; align-items:center; margin:6px 0 4px; flex-wrap:wrap;">
+                  <select class="course-quick-pick" style="flex:1; min-width:200px; margin:0;" onchange="event.stopPropagation(); quickPickCourseToPlan(this)" title="اختر مقررًا من القائمة الكاملة لإضافته مباشرة إلى خطة المذاكرة">
+                    <option value="">🔽 افتح القائمة المنسدلة لاختيار مقرر وإضافته للجدول...</option>
+                  </select>
+                  <button type="button" class="action-btn solid" style="padding:8px 12px; font-size:0.78rem; white-space:nowrap;" onclick="addSelectedDropdownCourse(this)">➕ إضافة المقرر</button>
+                </div>
+                <div class="pl-pick-status" style="font-size:0.74rem; color:#0f766e; font-weight:700; min-height:18px; margin-bottom:6px;"></div>
 
+                <div style="font-size:0.74rem; color:var(--muted); font-weight:700; margin-bottom:4px;">المقررات المختارة في الجدول (اضغط × لإزالة أي مقرر):</div>
                 <div class="planner-courses-bar"></div>
 
                 <div class="custom-course-row">
