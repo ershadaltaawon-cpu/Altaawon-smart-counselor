@@ -1419,6 +1419,58 @@
     }
 
     #printPoster, #printScheduleArea { display: none; }
+
+    /* ===== Design refresh v2 ===== */
+    :root{
+      --primary:#0b4a7d; --primary-dark:#062f52; --primary-light:#e6f0fa;
+      --gold:#c8941f; --gold-light:#fdf4dc;
+      --shadow-sm:0 1px 2px rgba(15,23,42,.05),0 4px 14px rgba(15,23,42,.06);
+    }
+    body{background:radial-gradient(1200px 600px at 80% -10%,#dbe8f5 0,transparent 60%),linear-gradient(135deg,#e5ecf4 0,#f7f9fc 100%)}
+    .header{background:linear-gradient(125deg,#041f38 0,var(--primary) 60%,#1a6fb0 100%);position:relative;padding:12px 16px 13px}
+    .header::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:linear-gradient(90deg,var(--gold),#f3d17a,var(--gold))}
+    .header h1{letter-spacing:.2px}
+    .bot-avatar{border-radius:16px;box-shadow:0 0 0 3px rgba(255,255,255,.18),0 6px 14px rgba(0,0,0,.25)}
+    .icon-btn{backdrop-filter:blur(6px);border-radius:12px}
+    .nav-ribbon{background:#fff;padding:9px 12px}
+    .nav-pill{border-radius:12px;padding:7px 13px;box-shadow:none;border-color:#dbe4ee;background:#f6f9fc}
+    .nav-pill:hover,.nav-pill:active{transform:translateY(-1px);box-shadow:0 4px 10px rgba(11,74,125,.18)}
+    .chat-container{background-color:#f4f7fb;background-image:radial-gradient(#d3dde8 .8px,transparent .8px);background-size:20px 20px}
+    .msg-bubble{border-radius:20px;border-top-right-radius:6px;border-color:#e3eaf2}
+    .msg-row.user .msg-bubble{background:linear-gradient(135deg,var(--primary) 0,#1769a8 100%);box-shadow:0 6px 16px rgba(11,74,125,.25)}
+    .card-title{font-size:1.02rem;border-bottom:2px solid var(--primary-light)}
+    .info-box{border-radius:14px;box-shadow:0 1px 0 rgba(15,23,42,.03)}
+    .footer-area{box-shadow:0 -6px 18px rgba(15,23,42,.05)}
+    .chip-btn{background:#fff;border:1px solid #cfe0f1;color:var(--primary-dark);transition:all .15s}
+    .chip-btn:hover{background:var(--primary);border-color:var(--primary)}
+    .chat-input{border-radius:16px;padding:11px 15px}
+    .chat-input:focus{box-shadow:0 0 0 4px rgba(11,74,125,.12)}
+    .send-btn{border-radius:16px;background:linear-gradient(135deg,var(--primary),#1769a8);box-shadow:0 6px 14px rgba(11,74,125,.25)}
+
+    /* Persistent credits banner */
+    .credits-banner{flex-shrink:0;background:linear-gradient(90deg,var(--gold-light),#fffaf0);border-bottom:1px solid #efdcaa;position:relative;z-index:5}
+    .cb-row{display:flex;align-items:center;gap:8px;padding:6px 12px;min-height:38px}
+    .cb-icon{font-size:1rem;flex-shrink:0}
+    .cb-ticker{flex:1;min-width:0;position:relative;height:24px;overflow:hidden}
+    .cb-slide{position:absolute;inset:0;display:flex;align-items:center;gap:6px;font-size:.78rem;color:#5b4310;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s}
+    .cb-slide.active{opacity:1;transform:none}
+    .cb-slide b{color:#7a5200;font-weight:800;flex-shrink:0}
+    .cb-slide span{overflow:hidden;text-overflow:ellipsis}
+    .cb-toggle{flex-shrink:0;background:#fff;border:1px solid #e8cf86;color:#7a5200;border-radius:999px;padding:3px 11px;font-size:.72rem;font-weight:800;cursor:pointer}
+    .cb-toggle:hover{background:#7a5200;color:#fff}
+    .cb-panel{display:none;padding:4px 12px 12px;max-height:42dvh;overflow-y:auto}
+    .credits-banner.open .cb-panel{display:grid;gap:8px;grid-template-columns:1fr}
+    @media(min-width:640px){.credits-banner.open .cb-panel{grid-template-columns:1fr 1fr}}
+    .cb-card{background:#fff;border:1px solid #efdcaa;border-right:4px solid var(--gold);border-radius:12px;padding:8px 11px}
+    .cb-card h5{font-size:.76rem;color:#7a5200;font-weight:800;margin-bottom:2px}
+    .cb-card p{font-size:.82rem;color:#1e293b;line-height:1.55;font-weight:700}
+    .cb-card.thanks{border-right-color:var(--teal);background:#f3fcfa;border-color:#bfe8e1}
+    .cb-card.thanks h5{color:#0b6b62}
+    .cb-card.wide{grid-column:1/-1}
+    .credits-strip{background:var(--gold-light);border:1px solid #efdcaa;border-radius:10px;padding:4px 8px;color:#5b4310}
+    .credits-strip button{color:#7a5200}
+    @media(max-width:480px){.header p{font-size:.68rem}.cb-slide{font-size:.72rem}}
+    @media(prefers-reduced-motion:reduce){.cb-slide{transition:none}}
   </style>
 </head>
 <body>
@@ -1447,6 +1499,29 @@
         </button>
       </div>
     </header>
+
+
+    <!-- Persistent credits banner -->
+    <section class="credits-banner" id="creditsBanner" aria-label="الإشراف والإعداد والشكر">
+      <div class="cb-row">
+        <span class="cb-icon">🏅</span>
+        <div class="cb-ticker" id="cbTicker" aria-live="off">
+          <div class="cb-slide active"><b>الإشراف العام:</b><span>أ. محمود عبدالحسين الإسكافي — مدير المدرسة</span></div>
+          <div class="cb-slide"><b>المتابعة:</b><span>أ. عادل أحمد جاسم</span></div>
+          <div class="cb-slide"><b>المديرون المساعدون:</b><span>أ. عادل أحمد جاسم • أ. وليد جاسم القلاف • أ. هاشم عبدالحميد الكوهجي</span></div>
+          <div class="cb-slide"><b>الإعداد:</b><span>أ. عبدالنبي منصور محمد آل سعيد — المرشد الأكاديمي والمهني</span></div>
+          <div class="cb-slide"><b>شكر خاص:</b><span>أ. محمد خليل ابراهيم • أ. السيد مجيد باقر عبدالله</span></div>
+        </div>
+        <button type="button" class="cb-toggle" id="cbToggle" aria-expanded="false" aria-controls="cbPanel">عرض الكل ▾</button>
+      </div>
+      <div class="cb-panel" id="cbPanel">
+        <div class="cb-card"><h5>🏛️ الإشراف العام</h5><p>أ. محمود عبدالحسين الإسكافي<br><span style="font-weight:600;color:#475569">مدير المدرسة</span></p></div>
+        <div class="cb-card"><h5>📋 المتابعة</h5><p>أ. عادل أحمد جاسم</p></div>
+        <div class="cb-card wide"><h5>🧑‍💼 المديرون المساعدون</h5><p>أ. عادل أحمد جاسم • أ. وليد جاسم القلاف • أ. هاشم عبدالحميد الكوهجي</p></div>
+        <div class="cb-card"><h5>💻 الإعداد</h5><p>أ. عبدالنبي منصور محمد آل سعيد<br><span style="font-weight:600;color:#475569">المرشد الأكاديمي والمهني</span></p></div>
+        <div class="cb-card thanks"><h5>🙏 شكر خاص — أعضاء مكتب الإرشاد وخدمة المجتمع</h5><p>أ. محمد خليل ابراهيم<br>أ. السيد مجيد باقر عبدالله</p></div>
+      </div>
+    </section>
 
     <!-- Quick Navigation Ribbon -->
     <nav class="nav-ribbon" aria-label="الأقسام الرئيسية">
@@ -1479,6 +1554,7 @@
         <button class="chip-btn" onclick="handleTopic('brochure')">نشرة التخصصات وسوق العمل</button>
         <button class="chip-btn" onclick="handleTopic('quiz')">اختبار الميول السريع</button>
         <button class="chip-btn" onclick="handleTopic('teams_contact')">مراسلة المرشد عبر تيمز</button>
+        <button class="chip-btn" onclick="handleTopic('school')">عن المدرسة</button>
         <button class="chip-btn" onclick="handleTopic('credits')">الإشراف والإعداد والشكر</button>
       </div>
       <form class="input-row" onsubmit="handleUserSubmit(event)">
@@ -1486,15 +1562,11 @@
           type="text"
           id="userInput"
           class="chat-input"
-          placeholder="اكتب سؤالك هنا (مثال: البعثات، أمريكا، بوليتكنيك، الإشراف، تيمز)..."
+          placeholder="اكتب سؤالك هنا (مثال: السلام عليكم، البعثات، عن المدرسة، تيمز)..."
           autocomplete="off"
         />
         <button type="submit" class="send-btn">إرسال ◀</button>
       </form>
-      <div class="credits-strip">
-        إعداد المرشد الأكاديمي والمهني: <strong>أ. عبدالنبي منصور محمد آل سعيد</strong> •
-        <button type="button" onclick="handleTopic('credits')">الإشراف والإدارة والشكر</button>
-      </div>
     </footer>
   </div>
 
@@ -1867,6 +1939,7 @@
           <button class="action-btn" onclick="handleTopic('study_usa')">🇺🇸 كيف أستعد للدراسة وميزانيتها في أمريكا؟</button>
           <button class="action-btn" onclick="handleTopic('community')">🤝 كيف أنجز وأوثّق ساعات خدمة المجتمع؟</button>
           <button class="action-btn teams-btn" onclick="handleTopic('teams_contact')">💬 أريد التحدث معك عبر Teams</button>
+          <button class="action-btn" onclick="handleTopic('school')">🏫 أخبرني عن مدرسة التعاون الثانوية للبنين</button>
           <button class="action-btn" onclick="handleTopic('credits')">🏅 من يشرف على المكتب ويعدّ برامجه؟</button>
         </div>
       `;
@@ -3126,6 +3199,37 @@
             </p>
           `;
 
+        case 'school':
+          return `
+            <div class="card-title">🏫 مدرسة التعاون الثانوية للبنين</div>
+            <p style="font-size:0.86rem; margin-bottom:6px;">مدرستك يا بطل 🌟 — مدرسة ثانوية للبنين في <strong>مملكة البحرين</strong>، تابعة لـ<strong>وزارة التربية والتعليم</strong>، وتعمل على أن يكمل كل طالب مرحلته الثانوية بخطة واضحة ومستقبل مدروس.</p>
+            <div class="info-box">
+              <h4>🏛️ الإدارة المدرسية</h4>
+              <ul class="clean-list">
+                <li><strong>مدير المدرسة:</strong> أ. محمود عبدالحسين الإسكافي</li>
+                <li><strong>المديرون المساعدون:</strong> أ. عادل أحمد جاسم، أ. وليد جاسم القلاف، أ. هاشم عبدالحميد الكوهجي</li>
+              </ul>
+            </div>
+            <div class="info-box teal">
+              <h4>🎓 مكتب الإرشاد الأكاديمي والمهني وخدمة المجتمع</h4>
+              <ul class="clean-list">
+                <li>إرشادك في اختيار المسار الثانوي وتنظيم المذاكرة ورفع المعدل.</li>
+                <li>التوجيه المهني: اكتشاف الميول وعالم المهن وسوق العمل.</li>
+                <li>البعثات والمنح، والجامعات الحكومية والخاصة، والدراسة بالخارج.</li>
+                <li>برامج خدمة المجتمع وتوثيق ساعاتها.</li>
+              </ul>
+              <p style="margin-top:4px;">يعدّ برامج المكتب المرشد الأكاديمي والمهني <strong>أ. عبدالنبي منصور محمد آل سعيد</strong>، بمشاركة الأستاذين محمد خليل ابراهيم والسيد مجيد باقر عبدالله.</p>
+            </div>
+            <div class="info-box accent">
+              <h4>📞 معلومات عملية</h4>
+              <p>بالنسبة لموقع المدرسة وأوقات الدوام وأرقام التواصل الرسمية، الأفضل تتأكد منها مباشرة من إدارة المدرسة حتى تحصل على المعلومة المحدّثة، وتقدر تراسلنا في المكتب عبر Teams.</p>
+            </div>
+            <div class="btn-grid" style="margin-top:8px;">
+              <button class="action-btn teams-btn" onclick="handleTopic('teams_contact')">💬 راسل المرشد عبر Teams</button>
+              <button class="action-btn" onclick="handleTopic('credits')">🏅 الإشراف والإعداد والشكر</button>
+            </div>
+          `;
+
         case 'credits':
           return `
             <div class="card-title">🏅 الإشراف والإعداد والشكر</div>
@@ -3254,7 +3358,8 @@
         study_usa: 'ما هي خطوات وتكاليف وميزانية الدراسة في الولايات المتحدة الأمريكية؟',
         community: 'كيف أشارك وأوثق ساعات خدمة المجتمع؟',
         teams_contact: 'أريد التواصل عبر Microsoft Teams مع المرشد أو اختصاصي خدمة المجتمع',
-        credits: 'الإشراف العام والإدارة والإعداد والشكر'
+        credits: 'الإشراف العام والإدارة والإعداد والشكر',
+        school: 'أخبرني عن مدرسة التعاون الثانوية للبنين'
       };
 
       if (labels[topic]) {
@@ -3301,6 +3406,83 @@
       }[m]));
     }
 
+
+    /* ---- Conversational layer (greetings, small talk, school info) ---- */
+    function normAr(t) {
+      return t.toLowerCase()
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+        .replace(/[إأآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
+        .replace(/[؟?!.,،؛:"'()\-_~]+/g, ' ')
+        .replace(/\s+/g, ' ').trim();
+    }
+    function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+    function chatBubble(title, body, extra) {
+      return `<div class="info-box teal" style="margin-top:0;"><h4>${title}</h4><p>${body}</p></div>${extra || ''}`;
+    }
+
+    function quickButtons() {
+      return `<div class="btn-grid" style="margin-top:8px;">
+        <button class="action-btn" onclick="handleTopic('tracks')">📚 المسارات الثانوية</button>
+        <button class="action-btn" onclick="handleTopic('scholarships')">🏅 البعثات والمنح</button>
+        <button class="action-btn" onclick="handleTopic('school')">🏫 عن مدرسة التعاون</button>
+        <button class="action-btn teams-btn" onclick="handleTopic('teams_contact')">💬 تواصل معي عبر Teams</button>
+      </div>`;
+    }
+
+    function smallTalkReply(raw) {
+      const n = normAr(raw);
+      const hasWords = (re) => re.test(n);
+
+      // identity: be honest if the student sincerely asks what/who the bot is
+      if (hasWords(/(انت|انتي) (انسان|بشر|روبوت|بوت|ذكاء|حقيقي|شخص|ادمي)|هل انت (انسان|بشر|روبوت|بوت|حقيقي|شخص)|مين انت|من انت|منو انت|شنو اسمك|ما اسمك|وش اسمك|اسمك ايش|شسمك/)) {
+        return chatBubble('🙋 أنا مرشد التعاون',
+          'أنا مساعدك الإلكتروني في مكتب الإرشاد الأكاديمي والمهني بمدرسة التعاون، أجاوبك على أسئلتك بأسلوب بسيط وأرتّب لك المعلومات. وإذا حبيت تتكلم مع مرشد حقيقي، تقدر تراسله مباشرة عبر Teams وهو يسعد بمساعدتك.',
+          quickButtons());
+      }
+      if (hasWords(/^(السلام عليكم|سلام عليكم|السلام|سلام|سلامو عليكم)( ورحمه الله( وبركاته)?)?$/)) {
+        return chatBubble(pick(['🤝 وعليكم السلام ورحمة الله وبركاته', '🤝 وعليكم السلام ورحمة الله، حياك الله']),
+          pick(['أهلاً وسهلاً بك، نوّرت المكان! 🌟 تفضل، بماذا أقدر أخدمك اليوم؟', 'يا هلا ومرحبا، تشرفنا بوجودك. قل لي وش في بالك وأنا أسمعك.']),
+          quickButtons());
+      }
+      if (hasWords(/^(صباح الخير|صباح النور|صباحو|صبحك الله بالخير)$/)) {
+        return chatBubble('☀️ صباح النور والسرور', 'صباحك الله بالخير والعافية، أتمنى لك يوماً دراسياً موفقاً. كيف أقدر أساعدك؟', quickButtons());
+      }
+      if (hasWords(/^(مساء الخير|مساء النور|مساء الورد)$/)) {
+        return chatBubble('🌙 مساء النور والسرور', 'مساؤك سعيد، يسعدني وجودك. تفضل، وش أقدر أخدمك فيه؟', quickButtons());
+      }
+      if (hasWords(/^(مرحبا|مرحبتين|هلا|هلا والله|هلا وغلا|اهلا|اهلا وسهلا|اهلا بك|يا هلا|حياك|حياك الله|هاي|هلو|هلاو|هي|hello|hi|hey)( .*)?$/) && n.split(' ').length <= 3) {
+        return chatBubble(pick(['👋 أهلاً وسهلاً بك', '👋 يا هلا والله، حياك الله']),
+          pick(['تشرفنا بوجودك، تفضل قل لي كيف أقدر أساعدك.', 'نورت، أنا هنا أسمعك. اسألني عن أي شي يخص دراستك ومستقبلك.']),
+          quickButtons());
+      }
+      if (hasWords(/(كيف حالك|كيفك|شلونك|شخبارك|اخبارك|كيف الحال|شلون الحال|وش اخبارك|علومك|عساك بخير|كيف حالكم)/)) {
+        return chatBubble('😊 الحمد لله بخير',
+          'الله يسلمك ويعافيك، شكراً على سؤالك الطيب. وانت كيف حالك؟ أتمنى أنك بخير، وقل لي إذا في شي أقدر أساعدك فيه في دراستك أو خططك بعد الثانوية.',
+          '');
+      }
+      if (hasWords(/(الحمد لله|بخير|تمام|زين|الحمدلله)$/) && n.split(' ').length <= 3) {
+        return chatBubble('🌸 الله يحفظك', 'سعيد إنك بخير، تفضل متى ما حبيت تسأل عن أي موضوع، أنا حاضر.', quickButtons());
+      }
+      if (hasWords(/(شكرا|شكراً|مشكور|يعطيك العافيه|الله يعطيك العافيه|جزاك الله|الله يجزاك|تسلم|يسلمو|ممنون|thanks|thank you|thx)/)) {
+        return chatBubble(pick(['🌹 العفو، هذا واجبنا', '🌹 الله يعافيك، لا شكر على واجب']),
+          pick(['سعيد جداً إني قدرت أفيدك، وإذا بقي عندك أي سؤال أنا موجود دائماً.', 'يسعدني خدمتك، وبالتوفيق في دراستك ومستقبلك إن شاء الله.']),
+          '');
+      }
+      if (hasWords(/(مع السلامه|الى اللقاء|في امان الله|بالتوفيق|باي|bye|تصبح على خير|الله معك|يلا باي)/)) {
+        return chatBubble('👋 في أمان الله', 'الله يوفقك ويسدد خطاك، ونتشرف بك في أي وقت. وإذا احتجت أي شي لا تتردد ترجع لنا.', '');
+      }
+      if (hasWords(/(احبك|ما شاء الله عليك|حلو|ممتاز|رائع|جميل|مبدع|عاش|برافو)/) && n.split(' ').length <= 4) {
+        return chatBubble('😄 الله يسلمك', 'كلامك لطيف وأسعدني، وعلى فكرة جهد زملائنا في مكتب الإرشاد هو أساس هذا العمل. كيف أقدر أخدمك الآن؟', '');
+      }
+
+      // school information
+      if (hasWords(/(عن|معلومات عن|نبذه عن|تعريف|تعريف ب|احكي لي عن|اخبرني عن|ابي اعرف عن|ابغى اعرف عن|اريد معرفه) (مدرست(ك|كم|نا)|المدرسه|مدرسه التعاون)|مدرسه التعاون|مدرستكم|مدرستنا|وش هي المدرسه|ايش المدرسه|ما هي المدرسه|عن المدرسه|اين المدرسه|موقع المدرسه|دوام المدرسه|اوقات الدوام|رقم المدرسه|تلفون المدرسه|عنوان المدرسه/)) {
+        return getTopicResponse('school');
+      }
+      return null;
+    }
+
     function buildHumanIntro(raw) {
       const q = raw.trim();
       if (/^(سلام|السلام|مرحبا|هلا|اهلا|أهلا|صباح|مساء)/i.test(q)) {
@@ -3309,10 +3491,12 @@
       if (q.includes('خايف') || q.includes('قلق') || q.includes('متوتر') || q.includes('ضايع') || q.includes('محتار') || q.includes('صعب')) {
         return `<div class="info-box accent" style="margin-top:0;"><h4>💙 طبيعي جداً تشعر بالتردد أو الحيرة، ولا تشيل هم</h4><p>كثير من الطلبة يمرون بنفس هذه المرحلة، ووجودنا هنا لمساعدتك خطوة بخطوة حتى تتضح الصورة أمامك بكل هدوء.</p></div>`;
       }
-      return `<p style="font-size:0.84rem; color:var(--muted); margin-bottom:8px;">بناءً على سؤالك، إليك ما يهمك معرفته بشكل واضح ومباشر:</p>`;
+      return `<p style="font-size:0.84rem; color:var(--muted); margin-bottom:8px;">تمام، خلني أوضح لك الموضوع بشكل بسيط ومباشر:</p>`;
     }
 
     function routeFreeText(raw) {
+      const talk = smallTalkReply(raw);
+      if (talk) return talk;
       const q = raw.toLowerCase();
       const intro = buildHumanIntro(raw);
 
@@ -3366,7 +3550,7 @@
       }
 
       return `
-        <p>أهلاً بك! فهمت سؤالك عن: <strong>«${escapeHtml(raw)}»</strong>.</p>
+        <p>أبشر، سمعتك وأنت تسأل عن: <strong>«${escapeHtml(raw)}»</strong>.</p>
         <p style="margin-top:5px;">حتى أعطيك إجابة دقيقة ومناسبة لحالتك، تحب نرتبها من خلال أي نقطة من هذه المحاور، أو تحب تكلمني مباشرة عبر Teams؟</p>
         <div class="btn-grid">
           <button class="action-btn" onclick="handleTopic('tracks')">📚 المسارات الثانوية</button>
@@ -3433,6 +3617,26 @@
       showWelcome();
       refreshGlobalCounter(false);
     });
+  </script>
+
+  <script>
+    (function(){
+      var banner=document.getElementById('creditsBanner'),btn=document.getElementById('cbToggle');
+      var slides=[].slice.call(document.querySelectorAll('#cbTicker .cb-slide')),i=0,paused=false;
+      if(btn&&banner){btn.addEventListener('click',function(){
+        var o=banner.classList.toggle('open');
+        btn.setAttribute('aria-expanded',o);btn.textContent=o?'إخفاء ▴':'عرض الكل ▾';
+      });
+      var t=document.getElementById('cbTicker');
+      ['mouseenter','touchstart','focusin'].forEach(function(e){t.addEventListener(e,function(){paused=true})});
+      ['mouseleave','touchend','focusout'].forEach(function(e){t.addEventListener(e,function(){paused=false})});}
+      if(slides.length>1&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+        setInterval(function(){
+          if(paused||(banner&&banner.classList.contains('open')))return;
+          slides[i].classList.remove('active');i=(i+1)%slides.length;slides[i].classList.add('active');
+        },4200);
+      }
+    })();
   </script>
 </body>
 </html>
