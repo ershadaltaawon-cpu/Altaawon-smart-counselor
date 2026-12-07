@@ -1798,25 +1798,35 @@
     }
 
     function showWelcome() {
-      const welcomeHtml = `
-        <div class="card-title">👋 أهلاً بك في مرشد التعاون الذكي</div>
-        <p>يسعدنا خدمتك في <strong>مكتب الإرشاد الأكاديمي والمهني وخدمة المجتمع</strong> بمدرسة التعاون الثانوية للبنين. اختر أحد المحاور التالية أو اكتب استفسارك مباشرة:</p>
+      const greetingHtml = `
+        <div class="card-title">👋 أهلاً وسهلاً بك في مكتب الإرشاد الأكاديمي والمهني وخدمة المجتمع</div>
+        <p>حياك الله يا بطل في <strong>مدرسة التعاون الثانوية للبنين</strong>. يسعدني جداً أكون معك خطوة بخطوة في رحلتك الدراسية، واختيار مسارك، وتنظيم وقتك، واستكشاف فرصك الجامعية والمهنية.</p>
+        <p style="margin-top:6px; color:var(--muted); font-size:0.84rem;">خذ راحتك واطرح أي سؤال يدور في بالك كأنك تسأل مرشدك مباشرة، أو اختر من الأسئلة والمحاور التالية لنبدأ معًا:</p>
+      `;
+
+      const questionsHtml = `
+        <div class="card-title">💬 بماذا تحب أن نبدأ اليوم؟</div>
+        <p style="font-size:0.84rem; margin-bottom:6px;">اختر أحد الأسئلة أو المحاور الجاهزة، أو اكتب سؤالك في الأسفل:</p>
         <div class="btn-grid">
-          <button class="action-btn" onclick="handleTopic('tracks')">📚 المسارات الثانوية والتخصصات</button>
-          <button class="action-btn" onclick="handleTopic('gpa')">📈 خطة رفع التحصيل ومؤقت المذاكرة</button>
-          <button class="action-btn" onclick="handleTopic('scholarships')">🏅 البعثات والمنح الدراسية</button>
-          <button class="action-btn" onclick="handleTopic('embassies')">🌐 منح وبعثات السفارات</button>
-          <button class="action-btn" onclick="handleTopic('gov_unis')">🏛️ جامعة البحرين وبوليتكنيك</button>
-          <button class="action-btn" onclick="handleTopic('private_unis')">🎓 الجامعات الخاصة وتكاليفها</button>
-          <button class="action-btn" onclick="handleTopic('career_world')">🧭 عالم المهن واختبار الميول</button>
-          <button class="action-btn" onclick="handleTopic('study_abroad')">✈️ إرشادات الدراسة بالخارج</button>
-          <button class="action-btn" onclick="handleTopic('study_usa')">🇺🇸 خطوات وميزانية الدراسة في أمريكا</button>
-          <button class="action-btn" onclick="handleTopic('community')">🤝 خدمة المجتمع والتطوع</button>
-          <button class="action-btn teams-btn" onclick="handleTopic('teams_contact')">💬 التواصل المباشر عبر Teams</button>
-          <button class="action-btn" onclick="handleTopic('credits')">🏅 الإشراف والإعداد والشكر</button>
+          <button class="action-btn" onclick="handleTopic('tracks')">📚 ما هي المسارات الثانوية والتخصصات؟</button>
+          <button class="action-btn" onclick="handleTopic('gpa')">📈 كيف أرفع معدلي وأنظّم وقت مذاكرتي؟</button>
+          <button class="action-btn" onclick="handleTopic('scholarships')">🏅 ما الفرق بين البعثة والمنحة الدراسية؟</button>
+          <button class="action-btn" onclick="handleTopic('embassies')">🌐 ما هي منح السفارات المتاحة بالبحرين؟</button>
+          <button class="action-btn" onclick="handleTopic('gov_unis')">🏛️ ما تفاصيل جامعة البحرين وبوليتكنيك؟</button>
+          <button class="action-btn" onclick="handleTopic('private_unis')">🎓 ما الجامعات الخاصة وتكاليفها؟</button>
+          <button class="action-btn" onclick="handleTopic('career_world')">🧭 كيف أكتشف ميولي ومهنتي المناسبة؟</button>
+          <button class="action-btn" onclick="handleTopic('study_abroad')">✈️ ما ضوابط الدراسة خارج البحرين؟</button>
+          <button class="action-btn" onclick="handleTopic('study_usa')">🇺🇸 كيف أستعد للدراسة وميزانيتها في أمريكا؟</button>
+          <button class="action-btn" onclick="handleTopic('community')">🤝 كيف أنجز وأوثّق ساعات خدمة المجتمع؟</button>
+          <button class="action-btn teams-btn" onclick="handleTopic('teams_contact')">💬 أريد التحدث معك عبر Teams</button>
+          <button class="action-btn" onclick="handleTopic('credits')">🏅 من يشرف على المكتب ويعدّ برامجه؟</button>
         </div>
       `;
-      appendMessage(welcomeHtml, 'bot');
+
+      appendMessage(greetingHtml, 'bot');
+      setTimeout(() => {
+        appendMessage(questionsHtml, 'bot');
+      }, 480);
     }
 
     function renderPrivateUnisHtml(selectedCat = 'all') {
@@ -3072,7 +3082,11 @@
       setTimeout(() => {
         const reply = routeFreeText(text);
         appendMessage(reply, 'bot');
-      }, 240);
+        const lastPlanner = chatContainer.querySelector('.msg-row.bot:last-child .planner-calc-card');
+        if (lastPlanner) updateStudyPlanner(lastPlanner);
+        const lastBudget = chatContainer.querySelector('.msg-row.bot:last-child .budget-calc-card');
+        if (lastBudget) updateUsaBudget(lastBudget);
+      }, 280);
     }
 
     function escapeHtml(str) {
@@ -3081,64 +3095,78 @@
       }[m]));
     }
 
+    function buildHumanIntro(raw) {
+      const q = raw.trim();
+      if (/^(سلام|السلام|مرحبا|هلا|اهلا|أهلا|صباح|مساء)/i.test(q)) {
+        return `<div class="info-box teal" style="margin-top:0;"><h4>🤝 وعليكم السلام ورحمة الله وبركاته، أهلاً بك!</h4><p>يسعدني جداً وجودك هنا. قل لي بماذا تفكر أو ما الذي يشغلك في دراستك أو مستقبلك وسنجيب عنه ببساطة ووضوح.</p></div>`;
+      }
+      if (q.includes('خايف') || q.includes('قلق') || q.includes('متوتر') || q.includes('ضايع') || q.includes('محتار') || q.includes('صعب')) {
+        return `<div class="info-box accent" style="margin-top:0;"><h4>💙 طبيعي جداً تشعر بالتردد أو الحيرة، ولا تشيل هم</h4><p>كثير من الطلبة يمرون بنفس هذه المرحلة، ووجودنا هنا لمساعدتك خطوة بخطوة حتى تتضح الصورة أمامك بكل هدوء.</p></div>`;
+      }
+      return `<p style="font-size:0.84rem; color:var(--muted); margin-bottom:8px;">بناءً على سؤالك، إليك ما يهمك معرفته بشكل واضح ومباشر:</p>`;
+    }
+
     function routeFreeText(raw) {
       const q = raw.toLowerCase();
+      const intro = buildHumanIntro(raw);
 
       if (q.includes('إشراف') || q.includes('اشراف') || q.includes('إعداد') || q.includes('اعداد') || q.includes('شكر') || q.includes('الإسكافي') || q.includes('الاسكافي') || q.includes('عادل') || q.includes('وليد') || q.includes('هاشم') || q.includes('عبدالنبي') || q.includes('محمد خليل') || q.includes('السيد مجيد')) {
-        return getTopicResponse('credits');
+        return intro + getTopicResponse('credits');
       }
       if (q.includes('أمريكا') || q.includes('امريكا') || q.includes('الولايات المتحدة') || q.includes('usa') || q.includes('i-20') || q.includes('sevis') || q.includes('f-1') || q.includes('educationusa') || q.includes('ميزاني')) {
-        return getTopicResponse('study_usa');
+        return intro + getTopicResponse('study_usa');
       }
       if (q.includes('سفار') || q.includes('اليابان') || q.includes('mext') || q.includes('تشيفنينج') || q.includes('كوريا') || q.includes('الصين') || q.includes('فرنسا') || q.includes('تبادل ثقافي')) {
-        return getTopicResponse('embassies');
+        return intro + getTopicResponse('embassies');
       }
       if (q.includes('بعث') || q.includes('منح') || q.includes('مقارن') || q.includes('رايات') || q.includes('ولي العهد') || q.includes('وقف')) {
-        return getTopicResponse('scholarships');
+        return intro + getTopicResponse('scholarships');
       }
       if (q.includes('تيمز') || q.includes('teams') || q.includes('مرشد') || q.includes('تواصل') || q.includes('موعد') || q.includes('استشار')) {
-        return getTopicResponse('teams_contact');
+        return intro + getTopicResponse('teams_contact');
       }
-      if (q.includes('معدل') || q.includes('حاسب') || q.includes('تحسين') || q.includes('درجات')) {
-        return getTopicResponse('gpa');
+      if (q.includes('معدل') || q.includes('حاسب') || q.includes('تحسين') || q.includes('درجات') || q.includes('وقت') || q.includes('مذاكر') || q.includes('جدول') || q.includes('مقرر')) {
+        return intro + getTopicResponse('gpa');
       }
       if (q.includes('مسار') || q.includes('فني') || q.includes('مطور') || q.includes('تجاري') || q.includes('علمي') || q.includes('أدبي') || q.includes('ادبي')) {
-        return getTopicResponse('tracks');
+        return intro + getTopicResponse('tracks');
       }
       if (q.includes('بوليتكنيك') || q.includes('معهد البحرين للتدريب') || q.includes('bti') || q.includes('جامعة البحرين') || q.includes('uob') || q.includes('حكومي')) {
-        return getTopicResponse('gov_unis');
+        return intro + getTopicResponse('gov_unis');
       }
       if (q.includes('طب') || q.includes('صحي') || q.includes('جراح')) {
-        return renderPrivateUnisHtml('med');
+        return intro + renderPrivateUnisHtml('med');
       }
       if (q.includes('هندس') || q.includes('تقنية') || q.includes('حاسوب')) {
-        return renderPrivateUnisHtml('eng');
+        return intro + renderPrivateUnisHtml('eng');
       }
       if (q.includes('خاص') || q.includes('تكاليف') || q.includes('رسوم') || q.includes('الخليج العربي') || q.includes('ستراثكلايد') || q.includes('ستارثكلايد') || q.includes('الأوروبية') || q.includes('الاوروبية') || q.includes('كلية البحرين') || q.includes('الأهلية') || q.includes('العلوم التطبيقية') || q.includes('جامع')) {
-        return getTopicResponse('private_unis');
+        return intro + getTopicResponse('private_unis');
       }
       if (q.includes('خارج') || q.includes('سفر') || q.includes('ابتعاث') || q.includes('معادل')) {
-        return getTopicResponse('study_abroad');
+        return intro + getTopicResponse('study_abroad');
       }
       if (q.includes('عالم المهن') || q.includes('مهن') || q.includes('وظيف')) {
-        return getTopicResponse('career_world');
+        return intro + getTopicResponse('career_world');
       }
       if (q.includes('ميول') || q.includes('اختبار') || q.includes('مقياس')) {
-        return getTopicResponse('quiz');
+        return intro + getTopicResponse('quiz');
       }
       if (q.includes('مجتمع') || q.includes('تطوع') || q.includes('ساعات')) {
-        return getTopicResponse('community');
+        return intro + getTopicResponse('community');
       }
 
       return `
-        <p>شكرًا لتواصلك مع <strong>مرشد التعاون الذكي</strong>. لم أتمكن من تحديد القسم بدقة من عبارتك، يمكنك اختيار الموضوع المناسب أدناه أو التحدث مباشرة مع المرشد عبر Microsoft Teams:</p>
+        <p>أهلاً بك! فهمت سؤالك عن: <strong>«${escapeHtml(raw)}»</strong>.</p>
+        <p style="margin-top:5px;">حتى أعطيك إجابة دقيقة ومناسبة لحالتك، تحب نرتبها من خلال أي نقطة من هذه المحاور، أو تحب تكلمني مباشرة عبر Teams؟</p>
         <div class="btn-grid">
           <button class="action-btn" onclick="handleTopic('tracks')">📚 المسارات الثانوية</button>
+          <button class="action-btn" onclick="handleTopic('gpa')">📈 خطة المذاكرة والمعدل</button>
           <button class="action-btn" onclick="handleTopic('scholarships')">🏅 البعثات والمنح الدراسية</button>
           <button class="action-btn" onclick="handleTopic('embassies')">🌐 منح السفارات</button>
           <button class="action-btn" onclick="handleTopic('private_unis')">🎓 الجامعات الخاصة وتكاليفها</button>
-          <button class="action-btn" onclick="handleTopic('study_usa')">🇺🇸 خطوات وميزانية الدراسة في أمريكا</button>
-          <button class="action-btn teams-btn" onclick="handleTopic('teams_contact')">💬 محادثة Teams مباشرة</button>
+          <button class="action-btn" onclick="handleTopic('study_usa')">🇺🇸 الدراسة في أمريكا</button>
+          <button class="action-btn teams-btn" onclick="handleTopic('teams_contact')">💬 محادثة مباشرة مع المرشد</button>
         </div>
       `;
     }
