@@ -1447,15 +1447,24 @@
     .chat-input:focus{box-shadow:0 0 0 4px rgba(11,74,125,.12)}
     .send-btn{border-radius:16px;background:linear-gradient(135deg,var(--primary),#1769a8);box-shadow:0 6px 14px rgba(11,74,125,.25)}
 
+    /* Static preparer bar */
+    .prep-bar{flex-shrink:0;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 8px;padding:5px 12px;background:linear-gradient(90deg,#b9851a 0,#e1b64a 50%,#b9851a 100%);color:#3b2a05;font-size:.8rem;border-bottom:1px solid #a87614;text-align:center}
+    .prep-label{font-weight:800;background:rgba(255,255,255,.5);border-radius:999px;padding:1px 10px}
+    .prep-name{font-weight:800;font-size:.86rem}
+    .prep-role{font-weight:700;font-size:.76rem;opacity:.9}
+    @media(max-width:480px){.prep-bar{font-size:.74rem;padding:4px 8px}.prep-name{font-size:.8rem}.prep-role{font-size:.68rem}}
     /* Persistent credits banner */
     .credits-banner{flex-shrink:0;background:linear-gradient(90deg,var(--gold-light),#fffaf0);border-bottom:1px solid #efdcaa;position:relative;z-index:5}
     .cb-row{display:flex;align-items:center;gap:8px;padding:6px 12px;min-height:38px}
     .cb-icon{font-size:1rem;flex-shrink:0}
-    .cb-ticker{flex:1;min-width:0;position:relative;height:24px;overflow:hidden}
-    .cb-slide{position:absolute;inset:0;display:flex;align-items:center;gap:6px;font-size:.78rem;color:#5b4310;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s}
-    .cb-slide.active{opacity:1;transform:none}
-    .cb-slide b{color:#7a5200;font-weight:800;flex-shrink:0}
-    .cb-slide span{overflow:hidden;text-overflow:ellipsis}
+    .cb-ticker{flex:1;min-width:0;position:relative;height:26px;overflow:hidden;direction:ltr;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+    .cb-track{display:flex;width:max-content;height:100%;align-items:center;animation:cbScroll 38s linear infinite;will-change:transform}
+    .cb-group{display:flex;align-items:center;flex-shrink:0}
+    .cb-item{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;color:#5b4310;white-space:nowrap;padding:0 4px}
+    .cb-item b{color:#7a5200;font-weight:800}
+    .cb-sep{color:var(--gold);font-size:.7rem;padding:0 14px}
+    .cb-ticker:hover .cb-track,.cb-ticker.paused .cb-track,.credits-banner.open .cb-track{animation-play-state:paused}
+    @keyframes cbScroll{from{transform:translateX(-50%)}to{transform:translateX(0)}}
     .cb-toggle{flex-shrink:0;background:#fff;border:1px solid #e8cf86;color:#7a5200;border-radius:999px;padding:3px 11px;font-size:.72rem;font-weight:800;cursor:pointer}
     .cb-toggle:hover{background:#7a5200;color:#fff}
     .cb-panel{display:none;padding:4px 12px 12px;max-height:42dvh;overflow-y:auto}
@@ -1469,8 +1478,8 @@
     .cb-card.wide{grid-column:1/-1}
     .credits-strip{background:var(--gold-light);border:1px solid #efdcaa;border-radius:10px;padding:4px 8px;color:#5b4310}
     .credits-strip button{color:#7a5200}
-    @media(max-width:480px){.header p{font-size:.68rem}.cb-slide{font-size:.72rem}}
-    @media(prefers-reduced-motion:reduce){.cb-slide{transition:none}}
+    @media(max-width:480px){.header p{font-size:.68rem}.cb-item{font-size:.72rem}.cb-track{animation-duration:34s}}
+    @media(prefers-reduced-motion:reduce){.cb-track{animation:none}.cb-ticker{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.cb-group[aria-hidden]{display:none}}
   </style>
 </head>
 <body>
@@ -1501,16 +1510,22 @@
     </header>
 
 
+    <!-- Static preparer bar -->
+    <div class="prep-bar" role="note" aria-label="الإعداد">
+      <span class="prep-label">💻 الإعداد</span>
+      <span class="prep-role">المرشد الأكاديمي والمهني</span>
+      <span class="prep-name">أ. عبدالنبي منصور آل سعيد</span>
+    </div>
+
     <!-- Persistent credits banner -->
     <section class="credits-banner" id="creditsBanner" aria-label="الإشراف والإعداد والشكر">
       <div class="cb-row">
         <span class="cb-icon">🏅</span>
-        <div class="cb-ticker" id="cbTicker" aria-live="off">
-          <div class="cb-slide active"><b>الإشراف العام:</b><span>أ. محمود عبدالحسين الإسكافي — مدير المدرسة</span></div>
-          <div class="cb-slide"><b>المتابعة:</b><span>أ. عادل أحمد جاسم</span></div>
-          <div class="cb-slide"><b>المديرون المساعدون:</b><span>أ. عادل أحمد جاسم • أ. وليد جاسم القلاف • أ. هاشم عبدالحميد الكوهجي</span></div>
-          <div class="cb-slide"><b>الإعداد:</b><span>أ. عبدالنبي منصور محمد آل سعيد — المرشد الأكاديمي والمهني</span></div>
-          <div class="cb-slide"><b>شكر خاص:</b><span>أ. محمد خليل ابراهيم • أ. السيد مجيد باقر عبدالله</span></div>
+        <div class="cb-ticker" id="cbTicker" aria-label="الإشراف والإعداد والشكر">
+          <div class="cb-track" id="cbTrack">
+            <div class="cb-group"><span class="cb-item" dir="rtl"><b>الإشراف العام:</b> <span>أ. محمود الإسكافي</span></span><span class="cb-sep" aria-hidden="true">✦</span><span class="cb-item" dir="rtl"><b>المتابعة:</b> <span>أ. عادل أحمد جاسم</span></span><span class="cb-sep" aria-hidden="true">✦</span><span class="cb-item" dir="rtl"><b>المديرون المساعدون:</b> <span>أ. عادل جاسم • أ. وليد القلاف • أ. هاشم الكوهجي</span></span><span class="cb-sep" aria-hidden="true">✦</span><span class="cb-item" dir="rtl"><b>الإعداد:</b> <span>أ. عبدالنبي آل سعيد</span></span><span class="cb-sep" aria-hidden="true">✦</span><span class="cb-item" dir="rtl"><b>شكر خاص:</b> <span>أ. محمد خليل • أ. السيد مجيد</span></span><span class="cb-sep" aria-hidden="true">✦</span></div>
+            <div class="cb-group" aria-hidden="true"><span class="cb-item" dir="rtl"><b>الإشراف العام:</b> <span>أ. محمود الإسكافي</span></span><span class="cb-sep" aria-hidden="true">✦</span><span class="cb-item" dir="rtl"><b>المتابعة:</b> <span>أ. عادل أحمد جاسم</span></span><span class="cb-sep" aria-hidden="true">✦</span><span class="cb-item" dir="rtl"><b>المديرون المساعدون:</b> <span>أ. عادل جاسم • أ. وليد القلاف • أ. هاشم الكوهجي</span></span><span class="cb-sep" aria-hidden="true">✦</span><span class="cb-item" dir="rtl"><b>الإعداد:</b> <span>أ. عبدالنبي آل سعيد</span></span><span class="cb-sep" aria-hidden="true">✦</span><span class="cb-item" dir="rtl"><b>شكر خاص:</b> <span>أ. محمد خليل • أ. السيد مجيد</span></span><span class="cb-sep" aria-hidden="true">✦</span></div>
+          </div>
         </div>
         <button type="button" class="cb-toggle" id="cbToggle" aria-expanded="false" aria-controls="cbPanel">عرض الكل ▾</button>
       </div>
@@ -1555,6 +1570,9 @@
         <button class="chip-btn" onclick="handleTopic('quiz')">اختبار الميول السريع</button>
         <button class="chip-btn" onclick="handleTopic('teams_contact')">مراسلة المرشد عبر تيمز</button>
         <button class="chip-btn" onclick="handleTopic('school')">عن المدرسة</button>
+        <button class="chip-btn" onclick="handleTopic('school_schedule')">الدوام والحصص</button>
+        <button class="chip-btn" onclick="handleTopic('school_contact')">التواصل مع المدرسة</button>
+        <button class="chip-btn" onclick="handleTopic('account_help')">كلمة المرور والحساب</button>
         <button class="chip-btn" onclick="handleTopic('credits')">الإشراف والإعداد والشكر</button>
       </div>
       <form class="input-row" onsubmit="handleUserSubmit(event)">
@@ -1940,6 +1958,7 @@
           <button class="action-btn" onclick="handleTopic('community')">🤝 كيف أنجز وأوثّق ساعات خدمة المجتمع؟</button>
           <button class="action-btn teams-btn" onclick="handleTopic('teams_contact')">💬 أريد التحدث معك عبر Teams</button>
           <button class="action-btn" onclick="handleTopic('school')">🏫 أخبرني عن مدرسة التعاون الثانوية للبنين</button>
+          <button class="action-btn" onclick="handleTopic('account_help')">🔐 نسيت كلمة المرور / مشكلة في حسابي</button>
           <button class="action-btn" onclick="handleTopic('credits')">🏅 من يشرف على المكتب ويعدّ برامجه؟</button>
         </div>
       `;
@@ -3202,31 +3221,207 @@
         case 'school':
           return `
             <div class="card-title">🏫 مدرسة التعاون الثانوية للبنين</div>
-            <p style="font-size:0.86rem; margin-bottom:6px;">مدرستك يا بطل 🌟 — مدرسة ثانوية للبنين في <strong>مملكة البحرين</strong>، تابعة لـ<strong>وزارة التربية والتعليم</strong>، وتعمل على أن يكمل كل طالب مرحلته الثانوية بخطة واضحة ومستقبل مدروس.</p>
-            <div class="info-box">
-              <h4>🏛️ الإدارة المدرسية</h4>
-              <ul class="clean-list">
-                <li><strong>مدير المدرسة:</strong> أ. محمود عبدالحسين الإسكافي</li>
-                <li><strong>المديرون المساعدون:</strong> أ. عادل أحمد جاسم، أ. وليد جاسم القلاف، أ. هاشم عبدالحميد الكوهجي</li>
-              </ul>
-            </div>
             <div class="info-box teal">
-              <h4>🎓 مكتب الإرشاد الأكاديمي والمهني وخدمة المجتمع</h4>
-              <ul class="clean-list">
-                <li>إرشادك في اختيار المسار الثانوي وتنظيم المذاكرة ورفع المعدل.</li>
-                <li>التوجيه المهني: اكتشاف الميول وعالم المهن وسوق العمل.</li>
-                <li>البعثات والمنح، والجامعات الحكومية والخاصة، والدراسة بالخارج.</li>
-                <li>برامج خدمة المجتمع وتوثيق ساعاتها.</li>
-              </ul>
-              <p style="margin-top:4px;">يعدّ برامج المكتب المرشد الأكاديمي والمهني <strong>أ. عبدالنبي منصور محمد آل سعيد</strong>، بمشاركة الأستاذين محمد خليل ابراهيم والسيد مجيد باقر عبدالله.</p>
+              <h4>من نحن</h4>
+              <p>افتُتحت المدرسة في عام <strong>2006م</strong>، وهي مدرسة ثانوية تنتهج <strong>نظام توحيد المسارات الأكاديمية</strong> (علمي، تجاري، أدبي). تقع في منطقة <strong>سند</strong> بمحافظة العاصمة، وتتبع إدارياً <strong>المنطقة التعليمية الثانية</strong> التابعة لوزارة التربية والتعليم.</p>
+            </div>
+            <div class="info-box">
+              <h4>💡 الرؤية</h4>
+              <p>نخرّج طلاباً متمكنين من مواصلة الدراسة الجامعية باقتدار ونجعلهم الخيار الأمثل لسوق العمل.</p>
+            </div>
+            <div class="info-box">
+              <h4>✉️ الرسالة</h4>
+              <p>نقدّم تعليماً جيداً لأبنائنا الطلاب يلبّي احتياجاتهم المختلفة ويعزّز القيم الإنسانية والإسلامية في بيئة تعليمية جاذبة ومحفّزة، وفق معايير هيئة جودة التعليم والتدريب.</p>
             </div>
             <div class="info-box accent">
-              <h4>📞 معلومات عملية</h4>
-              <p>بالنسبة لموقع المدرسة وأوقات الدوام وأرقام التواصل الرسمية، الأفضل تتأكد منها مباشرة من إدارة المدرسة حتى تحصل على المعلومة المحدّثة، وتقدر تراسلنا في المكتب عبر Teams.</p>
+              <h4>⭐ قيم المدرسة</h4>
+              <p>الإنتاجية • الجودة • التطور</p>
+            </div>
+            <div class="info-box teal">
+              <h4>🏛️ مجلس الإدارة</h4>
+              <ul class="clean-list">
+                <li><strong>مدير المدرسة:</strong> أ. محمود الإسكافي</li>
+                <li><strong>المديرون المساعدون:</strong> أ. وليد القلاف، أ. عادل جاسم، أ. هاشم الكوهجي</li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <h4>🤝 مكاتب الدعم</h4>
+              <ul class="clean-list">
+                <li><a class="uni-link" href="https://moebh-my.sharepoint.com/:b:/g/personal/821002368_moe_bh/EZczVJLzQohKhTHsENf9r6sB7dR6qBa_zhKphRKmcedrUQ?e=iqzxjw" target="_blank" rel="noopener">الإرشاد الاجتماعي ↗</a></li>
+                <li><a class="uni-link" href="https://moebh-my.sharepoint.com/:b:/g/personal/821002368_moe_bh/ET-4W1Qy4GJNmbcBAbUWhC0B0NAvYuSB931JYwsGGb1Gwg?e=gheN0g" target="_blank" rel="noopener">الإرشاد الأكاديمي ↗</a> — مكتبنا الذي أنت فيه الآن 😊</li>
+                <li><a class="uni-link" href="https://moebh-my.sharepoint.com/:b:/g/personal/821002368_moe_bh/ES0IQmHiQC9DqsSGTK_xhqAB9hLpohSYCES7tPzfWS0OJA?e=7TyW2e" target="_blank" rel="noopener">التمكين الرقمي ↗</a></li>
+                <li><a class="uni-link" href="https://moebh-my.sharepoint.com/:b:/g/personal/821002368_moe_bh/EZ_WllygoStEtttNIHhBH8gBvIAOVaFygMTi0tI9G8f_Fg?e=zhsdCd" target="_blank" rel="noopener">الإشراف الإداري ↗</a></li>
+              </ul>
+            </div>
+            <p style="font-size:0.74rem; color:var(--text-muted); margin:6px 0;">المصدر: الملف التعريفي للمدرسة 2025-2026م، إشراف مدير المدرسة أ. محمود الإسكافي، وإعداد وتصميم أ. أحمد غزوان وأ. فاضل السكري.</p>
+            <div class="btn-grid" style="margin-top:8px;">
+              <button class="action-btn" onclick="handleTopic('school_schedule')">⏰ الدوام وجدول الحصص</button>
+              <button class="action-btn" onclick="handleTopic('school_uniform')">👔 الزي المدرسي</button>
+              <button class="action-btn" onclick="handleTopic('school_contact')">📞 التواصل مع المدرسة</button>
+              <button class="action-btn" onclick="handleTopic('school_links')">🔗 روابط مهمة</button>
+            </div>
+          `;
+
+        case 'account_help':
+          return `
+            <div class="card-title">🔐 كلمة المرور والحساب المدرسي</div>
+            <p style="font-size:0.86rem; margin-bottom:6px;">لا تقلق يا بطل، مشاكل الحساب لها حلول سريعة، ونحن هنا لمساعدتك دائماً 🤝 اختر الحالة التي تناسبك:</p>
+
+            <div class="info-box teal">
+              <h4>1️⃣ نسيت كلمة المرور</h4>
+              <p>تستطيع طلب كلمة مرور جديدة عن طريق رسائل <strong>SMS</strong> أو <strong>البريد الإلكتروني</strong> بالضغط على الرابط التالي:</p>
+              <a class="action-btn solid" href="https://bit.ly/3CHB0tv" target="_blank" rel="noopener">🔑 استرجاع كلمة المرور ↗</a>
+              <p dir="ltr" style="font-size:0.74rem; color:var(--text-muted); margin-top:4px; text-align:left;">https://bit.ly/3CHB0tv</p>
+            </div>
+
+            <div class="info-box">
+              <h4>2️⃣ مشكلة في الحساب المدرسي (مايكروسوفت تيمز)</h4>
+              <p>إذا واجهتك أي مشكلة في حسابك المدرسي، تقدر الآن تقدّم <strong>طلب دعم</strong> بسهولة من خلال تعبئة النموذج التالي:</p>
+              <a class="action-btn solid" href="https://forms.cloud.microsoft/r/hgm8BN3Cfw" target="_blank" rel="noopener">📝 نموذج طلب الدعم ↗</a>
+              <p dir="ltr" style="font-size:0.74rem; color:var(--text-muted); margin-top:4px; text-align:left;">https://forms.cloud.microsoft/r/hgm8BN3Cfw</p>
+            </div>
+
+            <div class="info-box accent">
+              <h4>3️⃣ دعم فني مباشر عبر الدردشة (تيليجرام)</h4>
+              <p>تقدر تحصل على الدعم الفني المباشر عبر الدردشة، وتشرح مشكلتك بإحدى هذه الطرق:</p>
+              <ul class="clean-list">
+                <li>🎙️ إرسال رسالة صوتية</li>
+                <li>📷 إرسال صورة للمشكلة</li>
+                <li>✍️ كتابة الرسالة</li>
+              </ul>
+              <a class="action-btn solid" href="https://t.me/altawonBot" target="_blank" rel="noopener">💬 فتح دردشة الدعم الفني ↗</a>
+              <p dir="ltr" style="font-size:0.74rem; color:var(--text-muted); margin-top:4px; text-align:left;">https://t.me/altawonBot</p>
+            </div>
+
+            <p style="font-size:0.78rem; color:var(--text-muted); margin:6px 0;">دعم سريع وفعّال، وفريق متخصص لخدمتكم. لا تترددوا في التواصل معنا.</p>
+            <div class="btn-grid" style="margin-top:8px;">
+              <button class="action-btn" onclick="handleTopic('school_links')">🔗 روابط مهمة للمدرسة</button>
+              <button class="action-btn" onclick="handleTopic('school_contact')">📞 التواصل مع المدرسة</button>
+            </div>
+          `;
+
+        case 'school_schedule':
+          return `
+            <div class="card-title">⏰ الدوام وجدول الحصص</div>
+            <div class="info-box accent">
+              <h4>الانتظام الصباحي</h4>
+              <ul class="clean-list">
+                <li>🟢 <strong>7:00</strong> يبدأ الدوام المدرسي.</li>
+                <li>🟡 <strong>7:06</strong> يُسجَّل الطالب متأخراً.</li>
+                <li>🔴 <strong>7:16</strong> يدخل الطالب المدرسة بمعية ولي الأمر.</li>
+              </ul>
+              <p>نصيحتي لك: احرص على الحضور المبكر، فبداية اليوم الهادئة تفرق كثيراً.</p>
+            </div>
+            <table class="comp-table">
+              <thead><tr><th>الحصة</th><th>الوقت</th><th>المدة</th></tr></thead>
+              <tbody>
+                <tr><td>الطابور</td><td>7:05 – 7:15</td><td>10 دقائق</td></tr>
+                <tr><td>الحصة 1</td><td>7:15 – 8:05</td><td>50 دقيقة</td></tr>
+                <tr><td>الحصة 2</td><td>8:05 – 8:55</td><td>50 دقيقة</td></tr>
+                <tr><td>الفسحة 1</td><td>8:55 – 9:30</td><td>35 دقيقة</td></tr>
+                <tr><td>الحصة 3</td><td>9:30 – 10:20</td><td>50 دقيقة</td></tr>
+                <tr><td>الحصة 4</td><td>10:20 – 11:10</td><td>50 دقيقة</td></tr>
+                <tr><td>الحصة 5</td><td>11:10 – 11:55</td><td>45 دقيقة</td></tr>
+                <tr><td>الفسحة 2</td><td>11:55 – 12:15</td><td>20 دقيقة</td></tr>
+                <tr><td>الحصة 6</td><td>12:15 – 13:00</td><td>45 دقيقة</td></tr>
+                <tr><td>الحصة 7</td><td>13:00 – 13:45</td><td>45 دقيقة</td></tr>
+              </tbody>
+            </table>
+            <div class="btn-grid" style="margin-top:8px;">
+              <button class="action-btn" onclick="handleTopic('school')">🏫 عن المدرسة</button>
+            </div>
+          `;
+
+        case 'school_uniform':
+          return `
+            <div class="card-title">👔 الزي المدرسي الرسمي</div>
+            <div class="info-box teal">
+              <h4>الخيارات المعتمدة</h4>
+              <ul class="clean-list">
+                <li>البنطال <strong>أخضر زيتي</strong> مع القميص <strong>الأبيض</strong>.</li>
+                <li>الثوب <strong>أخضر زيتي أو أبيض</strong>.</li>
+                <li>السروال <strong>أخضر زيتي</strong> مع الفانيلة <strong>البيضاء</strong> (للتربية البدنية).</li>
+              </ul>
+            </div>
+            <div class="info-box accent">
+              <h4>ملاحظات هامة</h4>
+              <ul class="clean-list">
+                <li>يمنع لبس الملابس ذات الرسومات والشعارات.</li>
+                <li>يمنع لبس الإكسسوارات مثل السلاسل.</li>
+                <li>يُسمح بلبس النعال الجلدي مع الثوب فقط.</li>
+                <li>الابتعاد عن قصات الشعر الغربية.</li>
+                <li>يمنع لبس البنطال الجينز.</li>
+                <li>يمنع لبس القبعات داخل المبنى الأكاديمي.</li>
+              </ul>
             </div>
             <div class="btn-grid" style="margin-top:8px;">
+              <button class="action-btn" onclick="handleTopic('school')">🏫 عن المدرسة</button>
+              <button class="action-btn" onclick="handleTopic('school_links')">🔗 لائحة الانضباط الطلابي</button>
+            </div>
+          `;
+
+        case 'school_contact':
+          return `
+            <div class="card-title">📞 التواصل مع المدرسة</div>
+            <div class="info-box teal">
+              <h4>قنوات التواصل الرسمية</h4>
+              <ul class="clean-list">
+                <li>☎️ <strong>هاتف:</strong> <a class="uni-link" href="tel:+97317623497" dir="ltr">17623497</a></li>
+                <li>💬 <strong>واتساب:</strong> <a class="uni-link" href="https://wa.me/97317623497" target="_blank" rel="noopener" dir="ltr">17623497</a></li>
+                <li>✉️ <strong>البريد الإلكتروني:</strong> <a class="uni-link" href="mailto:tawon.se.b@moe.bh" dir="ltr">tawon.se.b@moe.bh</a></li>
+                <li>📍 <strong>الموقع:</strong> منطقة سند، محافظة العاصمة — <a class="uni-link" href="https://maps.app.goo.gl/uwKrf8SdwMHYEETb7" target="_blank" rel="noopener">فتح الخريطة ↗</a></li>
+              </ul>
+            </div>
+            <div class="info-box accent">
+              <h4>🟢 مجتمعات التعاون على واتساب</h4>
+              <ul class="clean-list">
+                <li><a class="uni-link" href="https://chat.whatsapp.com/BvuuJXs8FGs6b0NXf6Nr3e?mode=ac_t" target="_blank" rel="noopener">المستوى الأول ↗</a></li>
+                <li><a class="uni-link" href="https://chat.whatsapp.com/GQdl5chXDEi4atFOOwIu7s?mode=ac_t" target="_blank" rel="noopener">المستوى الثاني ↗</a></li>
+                <li><a class="uni-link" href="https://chat.whatsapp.com/Gm3Q4dfzrnHGrkb1u3kpOa?mode=ac_t" target="_blank" rel="noopener">المستوى الثالث ↗</a></li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <h4>🎓 مكتب الإرشاد الأكاديمي والمهني</h4>
+              <p>لأي استفسار عن المسارات والمعدل والبعثات والجامعات، راسل المرشد مباشرة عبر Teams وسيسعد بمساعدتك.</p>
+            </div>
+            <div class="btn-grid" style="margin-top:8px;">
+              <a class="action-btn solid" href="tel:+97317623497">📞 اتصل بالمدرسة</a>
+              <a class="action-btn solid" href="https://wa.me/97317623497" target="_blank" rel="noopener">💬 واتساب المدرسة</a>
+              <a class="action-btn solid" href="mailto:tawon.se.b@moe.bh">✉️ أرسل بريداً</a>
               <button class="action-btn teams-btn" onclick="handleTopic('teams_contact')">💬 راسل المرشد عبر Teams</button>
-              <button class="action-btn" onclick="handleTopic('credits')">🏅 الإشراف والإعداد والشكر</button>
+            </div>
+          `;
+
+        case 'school_links':
+          return `
+            <div class="card-title">🔗 روابط مهمة للطالب</div>
+            <div class="info-box teal">
+              <h4>أدلة وخدمات المدرسة</h4>
+              <ul class="clean-list">
+                <li><a class="uni-link" href="https://moebh-my.sharepoint.com/:b:/g/personal/821002368_moe_bh/EUIa5R5SL8ZLgDOGr-1BRd8BDxEi-Z_2TfxtkDtoKZByxQ?e=AaEKtv" target="_blank" rel="noopener">📜 لائحة الانضباط الطلابي ↗</a></li>
+                <li><a class="uni-link" href="https://moebh-my.sharepoint.com/:b:/g/personal/821002368_moe_bh/ETGdtchGTR1AmBS_kZxIUbkB3TV4PX9m8rF3_VDkmBUwWg?e=gw1qad" target="_blank" rel="noopener">🗓️ دليل التقويم الأكاديمي ↗</a></li>
+                <li><a class="uni-link" href="https://moebh-my.sharepoint.com/:b:/g/personal/821002368_moe_bh/EZHTfnA6kPZPhphMtp9L-LQBuJq69FKT2XSsTMqQPAxtLw?e=18FAD6" target="_blank" rel="noopener">🚌 خط سير الباصات المدرسية ↗</a></li>
+                <li><a class="uni-link" href="https://moebh-my.sharepoint.com/:b:/g/personal/821002368_moe_bh/EYg9xvL9ZR9LmzJbozOaU2MBF-r9DnCxhqj0bO3m1802bA?e=GZf8pG" target="_blank" rel="noopener">❓ أسئلة شائعة ↗</a></li>
+                <li><a class="uni-link" href="https://moebh-my.sharepoint.com/:b:/g/personal/821002368_moe_bh/Ee9aWhHUt8BJkkWKikEGUD4Bc-1KathfOe9cc8JbKNzwiQ?e=4CAqp8" target="_blank" rel="noopener">🗺️ الخريطة التفصيلية للمدرسة ↗</a></li>
+                <li><a class="uni-link" href="https://moebh-my.sharepoint.com/:b:/g/personal/821002368_moe_bh/EXdC0D0hz6FPj19bdVREwfYBYfT1oSWN1f0pEjaeBaSSJA?e=2NsATC" target="_blank" rel="noopener">📚 دليل نظام توحيد المسارات ↗</a></li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <h4>💻 الدعم التقني</h4>
+              <ul class="clean-list">
+                <li><a class="uni-link" href="#" onclick="handleTopic('account_help'); return false;">🔐 نسيت كلمة المرور أو مشكلة في الحساب ↗</a></li>
+                <li><a class="uni-link" href="https://moebh-my.sharepoint.com/:b:/g/personal/821002368_moe_bh/ES0IQmHiQC9DqsSGTK_xhqAB9hLpohSYCES7tPzfWS0OJA?e=QRWhnx" target="_blank" rel="noopener">دعم Office 365 ↗</a></li>
+                <li><a class="uni-link" href="https://moebh-my.sharepoint.com/:b:/g/personal/821002368_moe_bh/ES0IQmHiQC9DqsSGTK_xhqAB9hLpohSYCES7tPzfWS0OJA?e=QRWhnx" target="_blank" rel="noopener">دعم البوابة التعليمية ↗</a></li>
+              </ul>
+            </div>
+            <div class="info-box accent">
+              <h4>📝 صندوق الملاحظات والاقتراحات</h4>
+              <p>رأيك يهمنا، شاركنا ملاحظاتك واقتراحاتك لتطوير المدرسة.</p>
+              <a class="action-btn solid" href="https://forms.office.com/r/AdYBW7pxdH" target="_blank" rel="noopener">✍️ أرسل ملاحظة أو اقتراحاً ↗</a>
+            </div>
+            <div class="btn-grid" style="margin-top:8px;">
+              <button class="action-btn" onclick="handleTopic('school')">🏫 عن المدرسة</button>
+              <button class="action-btn" onclick="handleTopic('school_contact')">📞 التواصل مع المدرسة</button>
             </div>
           `;
 
@@ -3359,7 +3554,12 @@
         community: 'كيف أشارك وأوثق ساعات خدمة المجتمع؟',
         teams_contact: 'أريد التواصل عبر Microsoft Teams مع المرشد أو اختصاصي خدمة المجتمع',
         credits: 'الإشراف العام والإدارة والإعداد والشكر',
-        school: 'أخبرني عن مدرسة التعاون الثانوية للبنين'
+        school: 'أخبرني عن مدرسة التعاون الثانوية للبنين',
+        school_schedule: 'ما هو الدوام وجدول الحصص؟',
+        school_uniform: 'ما هو الزي المدرسي؟',
+        school_contact: 'كيف أتواصل مع المدرسة؟',
+        school_links: 'أريد الروابط المهمة للمدرسة',
+        account_help: 'نسيت كلمة المرور أو عندي مشكلة في الحساب المدرسي'
       };
 
       if (labels[topic]) {
@@ -3476,8 +3676,25 @@
         return chatBubble('😄 الله يسلمك', 'كلامك لطيف وأسعدني، وعلى فكرة جهد زملائنا في مكتب الإرشاد هو أساس هذا العمل. كيف أقدر أخدمك الآن؟', '');
       }
 
+      // school account / password help
+      if (hasWords(/(نسيت.*(كلمه|الرقم|الباسورد|الباسوورد|باسورد|الحساب)|كلمه المرور|كلمه السر|الباسورد|الباسوورد|باسورد|password|استرجاع (الحساب|كلمه)|استرجع (حسابي|الحساب|كلمه)|استعاده (الحساب|حسابي|كلمه)|نسيت حسابي|حسابي|اسم المستخدم|تغيير كلمه|مشكله في الحساب|مشكله بالحساب|مشكله في حسابي|الحساب المدرسي|حسابي (المدرسي|مقفل|معلق)|مايكروسوفت|ما اقدر ادخل|ما استطيع الدخول|تسجيل الدخول|دخول تيمز|مشكله تيمز|مشكله في تيمز|الدعم الفني|دعم فني|تيليجرام|تلغرام|بوت الدعم)/)) {
+        return getTopicResponse('account_help');
+      }
+      // school: schedule / uniform / contact / links
+      if (hasWords(/(جدول الحصص|اوقات الحصص|توقيت الحصص|توقيت الدوام|وقت الدوام|مواعيد الدوام|دوام المدرسه|اوقات الدوام|بدايه الدوام|متي يبدا الدوام|متي الدوام|الدوام|الفسحه|الطابور|التاخر|تاخير|حصص اليوم)/)) {
+        return getTopicResponse('school_schedule');
+      }
+      if (hasWords(/(الزي|زي المدرسه|لبس|اللبس|الثوب|الجينز|قصات الشعر|القبعه|ملابس المدرسه)/)) {
+        return getTopicResponse('school_uniform');
+      }
+      if (hasWords(/(رقم المدرسه|هاتف المدرسه|تلفون المدرسه|واتساب المدرسه|ايميل المدرسه|بريد المدرسه|تواصل مع المدرسه|اتواصل مع المدرسه|تواصل مع الاداره|رقم الهاتف|رقم التلفون|واتساب|الوتساب|ايميل|بريد الكتروني|عنوان المدرسه|موقع المدرسه|اين المدرسه|وين المدرسه|خريطه المدرسه|مجتمعات التعاون|قروب)/)) {
+        return getTopicResponse('school_contact');
+      }
+      if (hasWords(/(روابط مهمه|لايحه الانضباط|لائحه الانضباط|الانضباط الطلابي|خط سير|باصات|الباص|حافلات المدرسه|التقويم الاكاديمي|دليل التقويم|اسئله شايعه|الاسئله الشائعه|ملاحظات واقتراحات|اقتراحات|شكوى|شكاوي|دعم office|دعم اوفس|البوابه التعليميه)/)) {
+        return getTopicResponse('school_links');
+      }
       // school information
-      if (hasWords(/(عن|معلومات عن|نبذه عن|تعريف|تعريف ب|احكي لي عن|اخبرني عن|ابي اعرف عن|ابغى اعرف عن|اريد معرفه) (مدرست(ك|كم|نا)|المدرسه|مدرسه التعاون)|مدرسه التعاون|مدرستكم|مدرستنا|وش هي المدرسه|ايش المدرسه|ما هي المدرسه|عن المدرسه|اين المدرسه|موقع المدرسه|دوام المدرسه|اوقات الدوام|رقم المدرسه|تلفون المدرسه|عنوان المدرسه/)) {
+      if (hasWords(/(عن|معلومات عن|نبذه عن|تعريف|تعريف ب|احكي لي عن|اخبرني عن|ابي اعرف عن|ابغى اعرف عن|اريد معرفه) (مدرست(ك|كم|نا)|المدرسه|مدرسه التعاون)|مدرسه التعاون|مدرستكم|مدرستنا|وش هي المدرسه|ايش المدرسه|ما هي المدرسه|عن المدرسه/)) {
         return getTopicResponse('school');
       }
       return null;
@@ -3621,20 +3838,15 @@
 
   <script>
     (function(){
-      var banner=document.getElementById('creditsBanner'),btn=document.getElementById('cbToggle');
-      var slides=[].slice.call(document.querySelectorAll('#cbTicker .cb-slide')),i=0,paused=false;
+      var banner=document.getElementById('creditsBanner'),btn=document.getElementById('cbToggle'),t=document.getElementById('cbTicker');
       if(btn&&banner){btn.addEventListener('click',function(){
         var o=banner.classList.toggle('open');
         btn.setAttribute('aria-expanded',o);btn.textContent=o?'إخفاء ▴':'عرض الكل ▾';
-      });
-      var t=document.getElementById('cbTicker');
-      ['mouseenter','touchstart','focusin'].forEach(function(e){t.addEventListener(e,function(){paused=true})});
-      ['mouseleave','touchend','focusout'].forEach(function(e){t.addEventListener(e,function(){paused=false})});}
-      if(slides.length>1&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-        setInterval(function(){
-          if(paused||(banner&&banner.classList.contains('open')))return;
-          slides[i].classList.remove('active');i=(i+1)%slides.length;slides[i].classList.add('active');
-        },4200);
+      });}
+      if(t){
+        var on=function(){t.classList.add('paused')},off=function(){t.classList.remove('paused')};
+        ['touchstart','pointerdown','focusin'].forEach(function(e){t.addEventListener(e,on,{passive:true})});
+        ['touchend','touchcancel','pointerup','pointercancel','focusout'].forEach(function(e){t.addEventListener(e,off,{passive:true})});
       }
     })();
   </script>
