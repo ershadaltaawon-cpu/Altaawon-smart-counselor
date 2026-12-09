@@ -1447,6 +1447,80 @@
     .chat-input:focus{box-shadow:0 0 0 4px rgba(11,74,125,.12)}
     .send-btn{border-radius:16px;background:linear-gradient(135deg,var(--primary),#1769a8);box-shadow:0 6px 14px rgba(11,74,125,.25)}
 
+    /* ===== Layout v3: sections + comfort ===== */
+    :root{--text:#243447;--muted:#5a6b7d;--border:#e4eaf1;--bg:#f3f6f9}
+    body{font-size:16px}
+    .chat-container{background-image:none;background-color:#f3f6f9;padding:14px 12px;gap:12px;zoom:var(--chat-zoom,1)}
+    .msg-bubble{font-size:.95rem;line-height:1.85;padding:14px 16px;border-color:#e6ecf2;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+    .msg-bubble p{margin-bottom:6px}
+    .msg-bubble .card-title{margin-bottom:10px;padding-bottom:7px}
+    .info-box{margin-top:10px;padding:11px 13px;line-height:1.8}
+    .clean-list li{margin-bottom:5px}
+    .action-btn{padding:11px 14px;font-size:.88rem;min-height:44px;border-radius:12px}
+    .btn-grid{gap:9px}
+    .chat-input{font-size:1rem}
+
+    /* top tabs: always fully visible */
+    .nav-tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;background:#fff;border-bottom:1px solid var(--border);padding:6px 8px;flex-shrink:0}
+    .nav-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:50px;padding:4px 2px;border:1px solid transparent;border-radius:12px;background:transparent;color:#41566b;cursor:pointer;transition:background .15s,color .15s}
+    .nav-tab .nt-ic{font-size:1.15rem;line-height:1}
+    .nav-tab .nt-tx{font-size:.7rem;font-weight:800;line-height:1.2;white-space:nowrap}
+    .nav-tab:hover{background:#eef4fa}
+    .nav-tab.active{background:var(--primary-light);color:var(--primary-dark);border-color:#c9dcee;box-shadow:inset 0 -3px 0 var(--gold)}
+
+    /* sections grid (home) */
+    .sec-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+    .sec-card{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:right;padding:12px 12px 11px;border-radius:16px;border:1px solid #dbe6f0;background:#fff;cursor:pointer;min-height:104px;box-shadow:0 1px 2px rgba(15,23,42,.04);transition:transform .15s,box-shadow .15s,border-color .15s}
+    .sec-card:hover,.sec-card:active{transform:translateY(-2px);box-shadow:0 8px 18px rgba(11,74,125,.12);border-color:#9fc0de}
+    .sec-card .sc-ic{font-size:1.6rem;line-height:1}
+    .sec-card .sc-t{font-size:.95rem;font-weight:800;color:var(--primary-dark);margin-top:3px}
+    .sec-card .sc-d{font-size:.76rem;color:var(--muted);line-height:1.5}
+    .sec-card.wide{grid-column:1/-1;min-height:0;flex-direction:row;align-items:center;gap:10px}
+    .sec-card.wide .sc-txt{display:flex;flex-direction:column}
+    .sec-card.c-study{background:linear-gradient(160deg,#f1f7fd,#fff)}
+    .sec-card.c-uni{background:linear-gradient(160deg,#fbf6e8,#fff)}
+    .sec-card.c-career{background:linear-gradient(160deg,#eef9f6,#fff)}
+    .sec-card.c-school{background:linear-gradient(160deg,#f3f1fb,#fff)}
+    .sec-card.c-contact{background:linear-gradient(160deg,#fdf1ee,#fff)}
+
+    /* section menu items */
+    .sec-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+    .sec-item{display:flex;align-items:center;gap:10px;width:100%;text-align:right;padding:11px 13px;border-radius:14px;border:1px solid #dbe6f0;background:#fff;cursor:pointer;min-height:52px;transition:background .15s,border-color .15s}
+    .sec-item:hover,.sec-item:active{background:var(--primary-light);border-color:#9fc0de}
+    .sec-item .si-ic{font-size:1.35rem;flex-shrink:0}
+    .sec-item .si-txt{flex:1;min-width:0;display:flex;flex-direction:column}
+    .sec-item .si-t{font-size:.92rem;font-weight:800;color:#1d3b57}
+    .sec-item .si-d{font-size:.76rem;color:var(--muted);line-height:1.45}
+    .sec-item .si-go{color:#8aa4bd;font-size:1.1rem}
+    .sec-back{margin-top:10px;display:flex;gap:8px}
+    .sec-back .action-btn{flex:1}
+
+    /* bottom quick row: fixed, never cut */
+    .quick-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 10px 2px}
+    .quick-btn{border:1px solid #d3e1ee;background:#f6f9fc;color:var(--primary-dark);border-radius:12px;padding:8px 2px;font-size:.76rem;font-weight:800;cursor:pointer;min-height:40px;white-space:nowrap;transition:background .15s}
+    .quick-btn:hover,.quick-btn:active{background:var(--primary-light)}
+
+    /* text size control */
+    .fs-btn{font-weight:800}
+    @media(max-width:380px){.sec-grid{gap:8px}.sec-card{padding:10px}.nav-tab .nt-tx{font-size:.66rem}.quick-btn{font-size:.72rem}}
+    /* fixes after visual review */
+    .sec-card .sc-txt{display:flex;flex-direction:column;gap:2px;width:100%}
+    .sec-card .sc-t,.sec-card .sc-d{display:block}
+    .sched-table{min-width:0;font-size:.86rem}
+    .sched-table td,.sched-table th{padding:8px 8px;text-align:center}
+    .send-btn{white-space:nowrap;flex-shrink:0;padding:10px 16px}
+    .header-actions{flex-shrink:0}
+    @media(max-width:560px){
+      .icon-btn:not(.visitor-badge):not(.fs-btn) span:nth-child(2){display:none}
+      .icon-btn{padding:7px 9px}
+      .header{gap:8px}
+      .brand-info p{display:none}
+      .brand-info h1{font-size:.86rem}
+      .bot-avatar{width:38px;height:38px;font-size:19px;border-radius:12px}
+      .brand{gap:8px}
+      .cb-row{min-height:34px;padding:4px 10px}
+      .prep-bar{padding:3px 8px}
+    }
     /* Static preparer bar */
     .prep-bar{flex-shrink:0;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 8px;padding:5px 12px;background:linear-gradient(90deg,#b9851a 0,#e1b64a 50%,#b9851a 100%);color:#3b2a05;font-size:.8rem;border-bottom:1px solid #a87614;text-align:center}
     .prep-label{font-weight:800;background:rgba(255,255,255,.5);border-radius:999px;padding:1px 10px}
@@ -1493,10 +1567,11 @@
         </div>
         <div class="brand-info">
           <h1>مرشد التعاون الذكي</h1>
-          <p>مكتب الإرشاد الأكاديمي والمهني وخدمة المجتمع • مدرسة التعاون الثانوية للبنين</p>
+          <p>مكتب الإرشاد الأكاديمي والمهني وخدمة المجتمع • مدرسة التعاون</p>
         </div>
       </div>
       <div class="header-actions">
+        <button class="icon-btn fs-btn" id="fsBtn" onclick="cycleFontSize()" title="حجم الخط">Aa</button>
         <button class="icon-btn visitor-badge" onclick="openModal('statsModal')" title="إحصائيات الزوار من جميع الأجهزة">
           <span>👥</span><span id="headerVisitorCount">...</span>
         </button>
@@ -1539,20 +1614,13 @@
     </section>
 
     <!-- Quick Navigation Ribbon -->
-    <nav class="nav-ribbon" aria-label="الأقسام الرئيسية">
-      <button class="nav-pill" onclick="handleTopic('tracks')">📚 المسارات الثانوية</button>
-      <button class="nav-pill" onclick="handleTopic('gpa')">📈 خطة التحصيل والمعدل</button>
-      <button class="nav-pill" onclick="handleTopic('scholarships')">🏅 البعثات والمنح</button>
-      <button class="nav-pill" onclick="handleTopic('embassies')">🌐 منح السفارات</button>
-      <button class="nav-pill" onclick="handleTopic('gov_unis')">🏛️ UOB وبوليتكنيك</button>
-      <button class="nav-pill" onclick="handleTopic('private_unis')">🎓 الجامعات الخاصة (14)</button>
-      <button class="nav-pill" onclick="handleTopic('career_world')">🧭 عالم المهن والميول</button>
-      <button class="nav-pill" onclick="handleTopic('brochure')">📄 نشرة سوق العمل</button>
-      <button class="nav-pill" onclick="handleTopic('study_abroad')">✈️ الدراسة بالخارج</button>
-      <button class="nav-pill" onclick="handleTopic('study_usa')">🇺🇸 الدراسة في أمريكا</button>
-      <button class="nav-pill" onclick="handleTopic('community')">🤝 خدمة المجتمع</button>
-      <button class="nav-pill teams-pill" onclick="handleTopic('teams_contact')">💬 تواصل عبر Teams</button>
-      <button class="nav-pill" onclick="handleTopic('credits')">🏅 الإشراف والإعداد والشكر</button>
+    <nav class="nav-tabs" id="navTabs" aria-label="الأقسام الرئيسية">
+      <button type="button" class="nav-tab active" data-sec="home" onclick="handleTopic('home')"><span class="nt-ic">🏠</span><span class="nt-tx">الرئيسية</span></button>
+      <button type="button" class="nav-tab" data-sec="study" onclick="handleTopic('sec_study')"><span class="nt-ic">🎓</span><span class="nt-tx">الدراسة</span></button>
+      <button type="button" class="nav-tab" data-sec="uni" onclick="handleTopic('sec_uni')"><span class="nt-ic">🏛️</span><span class="nt-tx">الجامعات</span></button>
+      <button type="button" class="nav-tab" data-sec="career" onclick="handleTopic('sec_career')"><span class="nt-ic">🧭</span><span class="nt-tx">المهن</span></button>
+      <button type="button" class="nav-tab" data-sec="school" onclick="handleTopic('sec_school')"><span class="nt-ic">🏫</span><span class="nt-tx">مدرستي</span></button>
+      <button type="button" class="nav-tab" data-sec="contact" onclick="handleTopic('sec_contact')"><span class="nt-ic">🤝</span><span class="nt-tx">تواصل</span></button>
     </nav>
 
     <!-- Chat Container -->
@@ -1560,27 +1628,18 @@
 
     <!-- Footer Input -->
     <footer class="footer-area">
-      <div class="suggestions-bar">
-        <button class="chip-btn" onclick="handleTopic('tracks')">الفرق بين المسارات الثانوية</button>
-        <button class="chip-btn" onclick="handleTopic('scholarships')">مقارنة البعثة والمنحة</button>
-        <button class="chip-btn" onclick="handleTopic('embassies')">منح السفارات بالبحرين</button>
-        <button class="chip-btn" onclick="handleTopic('private_unis')">الجامعات الخاصة والتكاليف</button>
-        <button class="chip-btn" onclick="handleTopic('study_usa')">خطوات وميزانية الدراسة في أمريكا</button>
-        <button class="chip-btn" onclick="handleTopic('brochure')">نشرة التخصصات وسوق العمل</button>
-        <button class="chip-btn" onclick="handleTopic('quiz')">اختبار الميول السريع</button>
-        <button class="chip-btn" onclick="handleTopic('teams_contact')">مراسلة المرشد عبر تيمز</button>
-        <button class="chip-btn" onclick="handleTopic('school')">عن المدرسة</button>
-        <button class="chip-btn" onclick="handleTopic('school_schedule')">الدوام والحصص</button>
-        <button class="chip-btn" onclick="handleTopic('school_contact')">التواصل مع المدرسة</button>
-        <button class="chip-btn" onclick="handleTopic('account_help')">كلمة المرور والحساب</button>
-        <button class="chip-btn" onclick="handleTopic('credits')">الإشراف والإعداد والشكر</button>
+      <div class="quick-row" aria-label="اختصارات سريعة">
+        <button type="button" class="quick-btn" onclick="handleTopic('home')">🏠 الأقسام</button>
+        <button type="button" class="quick-btn" onclick="handleTopic('tracks')">📚 المسارات</button>
+        <button type="button" class="quick-btn" onclick="handleTopic('scholarships')">🏅 البعثات</button>
+        <button type="button" class="quick-btn" onclick="handleTopic('account_help')">🔐 الحساب</button>
       </div>
       <form class="input-row" onsubmit="handleUserSubmit(event)">
         <input
           type="text"
           id="userInput"
           class="chat-input"
-          placeholder="اكتب سؤالك هنا (مثال: السلام عليكم، البعثات، عن المدرسة، تيمز)..."
+          placeholder="اكتب سؤالك هنا…"
           autocomplete="off"
         />
         <button type="submit" class="send-btn">إرسال ◀</button>
@@ -1934,34 +1993,98 @@
       chatContainer.scrollTop = chatContainer.scrollHeight;
     }
 
+
+    /* ===== Sections / navigation ===== */
+    const SECTIONS = [
+      { id:'study', cls:'c-study', ic:'🎓', t:'الدراسة والمعدل', d:'المسارات الثانوية وخطة رفع المعدل',
+        items:[
+          {k:'tracks', ic:'📚', t:'المسارات الثانوية والتخصصات', d:'الفرق بين العلمي والتجاري والأدبي'},
+          {k:'gpa', ic:'📈', t:'خطة التحصيل وحاسبة المعدل', d:'أرفع معدلي وأنظّم وقت مذاكرتي'} ] },
+      { id:'uni', cls:'c-uni', ic:'🏛️', t:'الجامعات والبعثات', d:'البعثات والمنح والجامعات والدراسة بالخارج',
+        items:[
+          {k:'scholarships', ic:'🏅', t:'البعثات والمنح الدراسية', d:'الفرق بينهما وكيف أتقدم'},
+          {k:'embassies', ic:'🌐', t:'منح السفارات في البحرين', d:'الفرص المقدمة من السفارات'},
+          {k:'gov_unis', ic:'🏛️', t:'جامعة البحرين وبوليتكنيك', d:'التفاصيل والتكاليف والروابط'},
+          {k:'private_unis', ic:'🎓', t:'الجامعات الخاصة وتكاليفها', d:'14 جامعة مصنفة حسب التخصص'},
+          {k:'study_abroad', ic:'✈️', t:'ضوابط الدراسة بالخارج', d:'التعليمات والإرشادات'},
+          {k:'study_usa', ic:'🇺🇸', t:'الدراسة في أمريكا', d:'الخطوات والميزانية'} ] },
+      { id:'career', cls:'c-career', ic:'🧭', t:'المهن وسوق العمل', d:'ميولي ومهنتي والتخصصات المطلوبة',
+        items:[
+          {k:'career_world', ic:'🧭', t:'عالم المهن والميول', d:'اكتشف ما يناسبك'},
+          {k:'quiz', ic:'📝', t:'اختبار الميول السريع', d:'أسئلة قصيرة تعطيك اتجاهاً'},
+          {k:'brochure', ic:'📄', t:'نشرة سوق العمل والتخصصات', d:'التخصصات المطلوبة وفرصها'} ] },
+      { id:'school', cls:'c-school', ic:'🏫', t:'مدرستي', d:'الدوام والزي والتواصل وحسابي',
+        items:[
+          {k:'school', ic:'🏫', t:'عن مدرسة التعاون', d:'من نحن والإدارة ومكاتب الدعم'},
+          {k:'school_schedule', ic:'⏰', t:'الدوام وجدول الحصص', d:'الطابور والحصص والفسحة'},
+          {k:'school_uniform', ic:'👔', t:'الزي المدرسي', d:'المسموح والممنوع'},
+          {k:'school_contact', ic:'📞', t:'التواصل مع المدرسة', d:'هاتف وواتساب وبريد وخريطة'},
+          {k:'school_links', ic:'🔗', t:'روابط مهمة', d:'اللائحة والتقويم والباصات'},
+          {k:'account_help', ic:'🔐', t:'كلمة المرور والحساب المدرسي', d:'نسيت كلمة المرور أو عندي مشكلة'} ] },
+      { id:'contact', cls:'c-contact', ic:'🤝', t:'خدمة المجتمع والتواصل', d:'الساعات والمراسلة والشكر',
+        items:[
+          {k:'community', ic:'🤝', t:'خدمة المجتمع', d:'كيف أنجز وأوثّق ساعاتي'},
+          {k:'teams_contact', ic:'💬', t:'راسل المرشد عبر Teams', d:'تواصل مباشر مع المكتب'},
+          {k:'credits', ic:'🏅', t:'الإشراف والإعداد والشكر', d:'من وراء هذا العمل'} ] }
+    ];
+
+    function sectionOfTopic(topic) {
+      if (topic === 'home') return 'home';
+      if (topic.indexOf('sec_') === 0) return topic.slice(4);
+      for (const sec of SECTIONS) { if (sec.items.some(i => i.k === topic)) return sec.id; }
+      return null;
+    }
+    function setActiveTab(topic) {
+      const id = sectionOfTopic(topic);
+      if (!id) return;
+      document.querySelectorAll('#navTabs .nav-tab').forEach(b => b.classList.toggle('active', b.dataset.sec === id));
+    }
+    function homeHtml() {
+      const cards = SECTIONS.map((sec, i) => `
+        <button type="button" class="sec-card ${sec.cls} ${i === SECTIONS.length - 1 ? 'wide' : ''}" onclick="handleTopic('sec_${sec.id}')">
+          <span class="sc-ic">${sec.ic}</span>
+          <span class="sc-txt"><span class="sc-t">${sec.t}</span><span class="sc-d">${sec.d}</span></span>
+        </button>`).join('');
+      return `<div class="card-title">🗂️ اختر القسم الذي يهمك</div>
+        <p style="font-size:0.86rem; color:var(--muted);">كل قسم يضم أسئلته ومحاوره في مكان واحد، أو اكتب سؤالك في الأسفل مباشرة.</p>
+        <div class="sec-grid">${cards}</div>`;
+    }
+    function sectionHtml(id) {
+      const sec = SECTIONS.find(x => x.id === id);
+      if (!sec) return homeHtml();
+      const items = sec.items.map(it => `
+        <button type="button" class="sec-item" onclick="handleTopic('${it.k}')">
+          <span class="si-ic">${it.ic}</span>
+          <span class="si-txt"><span class="si-t">${it.t}</span><span class="si-d">${it.d}</span></span>
+          <span class="si-go">‹</span>
+        </button>`).join('');
+      return `<div class="card-title">${sec.ic} ${sec.t}</div>
+        <p style="font-size:0.86rem; color:var(--muted);">اختر ما تريد معرفته:</p>
+        <div class="sec-list">${items}</div>
+        <div class="sec-back"><button type="button" class="action-btn" onclick="handleTopic('home')">🏠 الأقسام الرئيسية</button></div>`;
+    }
+
+    /* text size control (chat area only) */
+    (function () {
+      const sizes = [1, 1.12, 1.25]; let idx = 0;
+      try { idx = Math.min(2, Math.max(0, parseInt(localStorage.getItem('altaawonFs') || '0', 10) || 0)); } catch (e) {}
+      function apply() { document.documentElement.style.setProperty('--chat-zoom', sizes[idx]); }
+      apply();
+      window.cycleFontSize = function () {
+        idx = (idx + 1) % sizes.length; apply();
+        try { localStorage.setItem('altaawonFs', String(idx)); } catch (e) {}
+        const b = document.getElementById('fsBtn'); if (b) b.title = 'حجم الخط: ' + ['عادي', 'كبير', 'أكبر'][idx];
+      };
+    })();
+
     function showWelcome() {
       const greetingHtml = `
         <div class="card-title">👋 أهلاً وسهلاً بك في مكتب الإرشاد الأكاديمي والمهني وخدمة المجتمع</div>
         <p>حياك الله يا بطل في <strong>مدرسة التعاون الثانوية للبنين</strong>. يسعدني جداً أكون معك خطوة بخطوة في رحلتك الدراسية، واختيار مسارك، وتنظيم وقتك، واستكشاف فرصك الجامعية والمهنية.</p>
-        <p style="margin-top:6px; color:var(--muted); font-size:0.84rem;">خذ راحتك واطرح أي سؤال يدور في بالك كأنك تسأل مرشدك مباشرة، أو اختر من الأسئلة والمحاور التالية لنبدأ معًا:</p>
+        <p style="margin-top:6px; color:var(--muted); font-size:0.84rem;">خذ راحتك واطرح أي سؤال يدور في بالك كأنك تسأل مرشدك مباشرة، أو اختر القسم المناسب لك من الأسفل:</p>
       `;
 
-      const questionsHtml = `
-        <div class="card-title">💬 بماذا تحب أن نبدأ اليوم؟</div>
-        <p style="font-size:0.84rem; margin-bottom:6px;">اختر أحد الأسئلة أو المحاور الجاهزة، أو اكتب سؤالك في الأسفل:</p>
-        <div class="btn-grid">
-          <button class="action-btn" onclick="handleTopic('tracks')">📚 ما هي المسارات الثانوية والتخصصات؟</button>
-          <button class="action-btn" onclick="handleTopic('gpa')">📈 كيف أرفع معدلي وأنظّم وقت مذاكرتي؟</button>
-          <button class="action-btn" onclick="handleTopic('scholarships')">🏅 ما الفرق بين البعثة والمنحة الدراسية؟</button>
-          <button class="action-btn" onclick="handleTopic('embassies')">🌐 ما هي منح السفارات المتاحة بالبحرين؟</button>
-          <button class="action-btn" onclick="handleTopic('gov_unis')">🏛️ ما تفاصيل جامعة البحرين وبوليتكنيك؟</button>
-          <button class="action-btn" onclick="handleTopic('private_unis')">🎓 ما الجامعات الخاصة وتكاليفها؟</button>
-          <button class="action-btn" onclick="handleTopic('career_world')">🧭 كيف أكتشف ميولي ومهنتي المناسبة؟</button>
-          <button class="action-btn" onclick="handleTopic('brochure')">📄 نشرة سوق العمل والتخصصات المطلوبة</button>
-          <button class="action-btn" onclick="handleTopic('study_abroad')">✈️ ما ضوابط الدراسة خارج البحرين؟</button>
-          <button class="action-btn" onclick="handleTopic('study_usa')">🇺🇸 كيف أستعد للدراسة وميزانيتها في أمريكا؟</button>
-          <button class="action-btn" onclick="handleTopic('community')">🤝 كيف أنجز وأوثّق ساعات خدمة المجتمع؟</button>
-          <button class="action-btn teams-btn" onclick="handleTopic('teams_contact')">💬 أريد التحدث معك عبر Teams</button>
-          <button class="action-btn" onclick="handleTopic('school')">🏫 أخبرني عن مدرسة التعاون الثانوية للبنين</button>
-          <button class="action-btn" onclick="handleTopic('account_help')">🔐 نسيت كلمة المرور / مشكلة في حسابي</button>
-          <button class="action-btn" onclick="handleTopic('credits')">🏅 من يشرف على المكتب ويعدّ برامجه؟</button>
-        </div>
-      `;
+      const questionsHtml = homeHtml();
 
       appendMessage(greetingHtml, 'bot');
       setTimeout(() => {
@@ -2625,6 +2748,8 @@
     }
 
     function getTopicResponse(topic) {
+      if (topic === 'home') return homeHtml();
+      if (topic.indexOf('sec_') === 0) return sectionHtml(topic.slice(4));
       const cfg = getConfig();
 
       switch (topic) {
@@ -3312,7 +3437,7 @@
               </ul>
               <p>نصيحتي لك: احرص على الحضور المبكر، فبداية اليوم الهادئة تفرق كثيراً.</p>
             </div>
-            <table class="comp-table">
+            <div class="comp-table-wrap"><table class="comp-table sched-table">
               <thead><tr><th>الحصة</th><th>الوقت</th><th>المدة</th></tr></thead>
               <tbody>
                 <tr><td>الطابور</td><td>7:05 – 7:15</td><td>10 دقائق</td></tr>
@@ -3326,7 +3451,7 @@
                 <tr><td>الحصة 6</td><td>12:15 – 13:00</td><td>45 دقيقة</td></tr>
                 <tr><td>الحصة 7</td><td>13:00 – 13:45</td><td>45 دقيقة</td></tr>
               </tbody>
-            </table>
+            </table></div>
             <div class="btn-grid" style="margin-top:8px;">
               <button class="action-btn" onclick="handleTopic('school')">🏫 عن المدرسة</button>
             </div>
@@ -3539,7 +3664,14 @@
     }
 
     function handleTopic(topic) {
+      setActiveTab(topic);
       const labels = {
+        home: '🗂️ الأقسام الرئيسية',
+        sec_study: '🎓 قسم الدراسة والمعدل',
+        sec_uni: '🏛️ قسم الجامعات والبعثات',
+        sec_career: '🧭 قسم المهن وسوق العمل',
+        sec_school: '🏫 قسم مدرستي',
+        sec_contact: '🤝 قسم خدمة المجتمع والتواصل',
         tracks: 'ما هي المسارات الثانوية والتخصصات المتاحة؟',
         gpa: 'أريد استخدام حاسبة المعدل الفصلي والتراكمي',
         scholarships: 'أعطني معلومات عن البعثات والمنح الدراسية ومقارنة بينهما',
@@ -3623,9 +3755,7 @@
 
     function quickButtons() {
       return `<div class="btn-grid" style="margin-top:8px;">
-        <button class="action-btn" onclick="handleTopic('tracks')">📚 المسارات الثانوية</button>
-        <button class="action-btn" onclick="handleTopic('scholarships')">🏅 البعثات والمنح</button>
-        <button class="action-btn" onclick="handleTopic('school')">🏫 عن مدرسة التعاون</button>
+        <button class="action-btn" onclick="handleTopic('home')">🗂️ تصفّح الأقسام</button>
         <button class="action-btn teams-btn" onclick="handleTopic('teams_contact')">💬 تواصل معي عبر Teams</button>
       </div>`;
     }
