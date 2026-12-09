@@ -1526,6 +1526,86 @@
       .cb-row{min-height:34px;padding:4px 10px}
       .prep-bar{padding:3px 8px}
     }
+    /* ===== University programmes ===== */
+    .prog-wrap{margin-top:10px;border:1px solid #cfe0f0;border-radius:14px;background:#f7fbff;overflow:hidden}
+    .prog-wrap>summary{cursor:pointer;padding:11px 13px;font-weight:800;font-size:.88rem;color:var(--primary-dark);list-style:none;display:flex;justify-content:space-between;gap:8px}
+    .prog-wrap>summary::after{content:'▾';color:#6c8aa6}
+    .prog-wrap[open]>summary::after{content:'▴'}
+    .prog-body{padding:4px 10px 12px}
+    .prog-src{font-size:.74rem;color:var(--muted);line-height:1.6;margin:4px 2px 8px}
+    .prog-src a{color:var(--primary);font-weight:800}
+    .prog-col{margin-top:8px;border:1px solid #dbe6f0;border-radius:12px;background:#fff}
+    .prog-col>summary{cursor:pointer;padding:9px 11px;font-weight:800;font-size:.84rem;color:#1d3b57;list-style:none;display:flex;justify-content:space-between}
+    .prog-col>summary span{color:var(--muted);font-weight:700;font-size:.74rem}
+    .prog-item{border-top:1px solid #eef2f6;padding:0 11px}
+    .prog-item>summary{cursor:pointer;padding:9px 0;list-style:none}
+    .prog-item .pi-ar{display:block;font-size:.84rem;font-weight:800;color:#1b3a57}
+    .prog-item .pi-en{display:block;font-size:.72rem;color:var(--muted);direction:ltr;text-align:left}
+    .prog-item p{font-size:.82rem;line-height:1.8;color:#334155;margin:0 0 6px}
+    .pi-tags{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px}
+    .pi-tags span{font-size:.7rem;font-weight:700;background:#eef4fa;border:1px solid #d3e1ee;border-radius:999px;padding:2px 9px;color:#41566b}
+    .pi-tags span.warn{background:#fff7e6;border-color:#f0d9a4;color:#7a5200}
+    .prog-pending{margin-top:10px;border:1px dashed #e0c88a;background:#fffaf0;border-radius:12px;padding:9px 11px;font-size:.78rem;line-height:1.7;color:#6b5210}
+    /* ===== Study timetable builder ===== */
+    .tt-card{container-type:inline-size;background:#fbfdff;border:1px solid #d6e4f0;border-radius:16px;padding:12px;margin-top:10px}
+    .tt-top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+    .tt-top label{font-size:.8rem;font-weight:800;color:var(--primary-dark)}
+    .tt-name{flex:1;min-width:150px;border:1px solid #cfdce9;border-radius:10px;padding:8px 10px;font-size:.9rem;background:#fff}
+    .tt-head,.tt-row{display:grid;grid-template-columns:1.7fr 1.9fr .95fr 1fr 1.25fr 34px;gap:8px;align-items:center}
+    .tt-head{background:var(--primary-dark);color:#fff;border-radius:12px;padding:9px 10px;font-size:.8rem;font-weight:800;text-align:center}
+    .tt-row{background:#fff;border:1px solid #dbe6f0;border-radius:12px;padding:8px 10px;margin-top:6px}
+    .tt-cell{min-width:0;display:flex;flex-direction:column;gap:4px}
+    .tt-cell::before{content:attr(data-label);display:none;font-size:.72rem;font-weight:800;color:var(--muted)}
+    .tt-row select,.tt-row input[type=time],.tt-add-box input,.tt-add-box select{width:100%;min-width:0;border:1px solid #cfdce9;border-radius:9px;padding:7px 6px;font-size:.84rem;background:#fff;color:var(--text);font-family:inherit}
+    .tt-time-line{display:grid;grid-template-columns:1.2fr 1fr;gap:5px}
+    .tt-end{font-size:.72rem;color:var(--muted);font-weight:700}
+    .tt-step{display:flex;align-items:center;justify-content:center;gap:6px}
+    .tt-step button{width:30px;height:30px;border-radius:9px;border:1px solid #bcd0e2;background:#eef4fa;color:var(--primary-dark);font-size:1.1rem;font-weight:800;cursor:pointer;line-height:1}
+    .tt-step b{min-width:22px;text-align:center;font-size:.95rem}
+    .tt-del{width:30px;height:30px;border-radius:9px;border:1px solid #f1c9c9;background:#fff3f3;color:#b42323;cursor:pointer;font-size:.9rem;font-weight:800}
+    .tt-prio-high{border-color:#e6a1a1!important;background:#fff3f3!important}
+    .tt-prio-med{border-color:#e8cf86!important;background:#fffaf0!important}
+    .tt-prio-low{border-color:#9fd1c0!important;background:#f1fbf7!important}
+    .tt-rest{display:flex;align-items:center;justify-content:center;gap:8px;margin:5px 0 0;padding:4px 8px;border:1px dashed #b8cfe2;border-radius:10px;background:#f3f8fc;font-size:.78rem;font-weight:800;color:#4a6179}
+    .tt-rest select{width:auto;min-width:130px;border:1px solid #cfdce9;border-radius:8px;padding:4px 6px;font-size:.8rem;background:#fff;font-family:inherit}
+    .tt-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .tt-actions .action-btn{flex:1;min-width:140px;padding:9px 10px;font-size:.82rem}
+    .tt-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+    .tt-sum div{background:#eef4fa;border-radius:10px;padding:7px 4px;text-align:center}
+    .tt-sum b{display:block;font-size:.95rem;color:var(--primary-dark)}
+    .tt-sum span{font-size:.68rem;color:var(--muted);font-weight:700}
+    .tt-add-box{margin-top:10px;border:1px solid #d6e4f0;border-radius:12px;background:#fff;padding:8px 10px}
+    .tt-add-box summary{cursor:pointer;font-weight:800;font-size:.84rem;color:var(--primary-dark)}
+    .tt-add-grid{display:grid;grid-template-columns:1fr 2fr auto;gap:6px;margin-top:8px}
+    .tt-chip{display:inline-flex;align-items:center;gap:5px;margin:6px 4px 0 0;padding:3px 9px;border-radius:999px;background:#eef9f6;border:1px solid #b8e0d6;font-size:.76rem;font-weight:700}
+    .tt-chip button{border:none;background:none;color:#b42323;cursor:pointer;font-weight:800}
+    .tt-status{min-height:20px;margin-top:8px;font-size:.78rem;font-weight:800;color:#0f766e}
+    .tt-status.err{color:#b42323}
+    @container (max-width:640px){
+      .tt-head{display:none}
+      .tt-row{grid-template-columns:1fr 1fr;gap:8px 10px;padding:10px;position:relative;padding-top:12px}
+      .tt-cell::before{display:block}
+      .tt-cell.tt-c-time{grid-column:1/-1}
+      .tt-cell.tt-c-course{grid-column:1/-1}
+      .tt-del{position:absolute;top:6px;left:6px;width:26px;height:26px}
+      .tt-sum{grid-template-columns:1fr 1fr}
+      .tt-add-grid{grid-template-columns:1fr}
+    }
+    /* generated document (print + PDF) */
+    .tt-doc{width:794px;background:#fff;color:#1f2937;direction:rtl;text-align:right;padding:34px 36px;font-family:'Cairo',system-ui,sans-serif;box-sizing:border-box}
+    .tt-doc h2{font-size:24px;color:#0b4a7d;margin:0 0 4px}
+    .tt-doc .tt-meta{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#475569;border-bottom:3px solid #c8941f;padding-bottom:10px;margin-bottom:14px}
+    .tt-doc table{width:100%;border-collapse:collapse;font-size:13px}
+    .tt-doc th{background:#0b4a7d;color:#fff;padding:9px 6px;border:1px solid #0b4a7d;font-weight:800}
+    .tt-doc td{padding:8px 6px;border:1px solid #cbd5e1;text-align:center;vertical-align:middle}
+    .tt-doc td.l{text-align:right}
+    .tt-doc tr.rest td{background:#f1f5f9;color:#475569;font-weight:700;font-size:12px;padding:5px}
+    .tt-doc .p-high{color:#b42323;font-weight:800}.tt-doc .p-med{color:#a16207;font-weight:800}.tt-doc .p-low{color:#0f766e;font-weight:800}
+    .tt-doc .tt-tot{display:flex;gap:10px;margin-top:14px}
+    .tt-doc .tt-tot div{flex:1;background:#eef4fa;border-radius:10px;padding:8px;text-align:center;font-size:12px;color:#475569}
+    .tt-doc .tt-tot b{display:block;font-size:17px;color:#0b4a7d}
+    .tt-doc .tt-foot{margin-top:18px;font-size:11px;color:#64748b;text-align:center;border-top:1px solid #e2e8f0;padding-top:8px}
+    #printScheduleArea .tt-doc{width:100%;padding:0}
     /* Static preparer bar */
     .prep-bar{flex-shrink:0;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 8px;padding:5px 12px;background:linear-gradient(90deg,#b9851a 0,#e1b64a 50%,#b9851a 100%);color:#3b2a05;font-size:.8rem;border-bottom:1px solid #a87614;text-align:center}
     .prep-label{font-weight:800;background:rgba(255,255,255,.5);border-radius:999px;padding:1px 10px}
@@ -1572,7 +1652,7 @@
         </div>
         <div class="brand-info">
           <h1>مرشد التعاون الذكي</h1>
-          <p>مكتب الإرشاد الأكاديمي والمهني وخدمة المجتمع • مدرسة التعاون</p>
+          <p>مكتب الإرشاد الأكاديمي والمهني وخدمة المجتمع • مدرسة التعاون الثانوية للبنين</p>
         </div>
       </div>
       <div class="header-actions">
@@ -1999,6 +2079,271 @@
     }
 
 
+
+    /* ===== Study timetable builder (new) ===== */
+    const TT_COURSE_GROUPS = [{"g":"التربية الإسلامية","c":[["دين101","دراسات في العقيدة"],["دين201","أحكام الأسرة في الإسلام"],["دين204","التربية الإسلامية4"],["دين216","التربية الإسلامية7"],["دين301","السلوك الاجتماعي في الإسلام"],["دين302","التربية الإسلامية5"],["دين326","التربية الإسلامية9"]]},{"g":"اللغة العربية","c":[["عرب101","ملامح من صور الذات"],["عرب102","من فنون الأدب"],["عرب201","اللغة العربية في النص الحجاجي"],["عرب202","اللغة العربية (الأدب والحياة)"],["عرب213","اللغة العربية الشعر العربي القديم"],["عرب214","اللغة العربية الأدب في العصر العباسي و الأندلسي"],["عرب221","اللغة العربية10 الأدب العربية الحديث التيار الإحيائي والتيار الرومانسي"],["عرب222","اللغة العربية11 الأدب العربي الحديث المدرسة الواقعية"],["عرب301","الأدب البحريني"],["عرب302","النص على النص"],["عرب311","اللغة العربية9 من الأدب العالمي"]]},{"g":"اللغة الإنجليزية","c":[["إنج101","اللغة الإنجليزية"],["إنج102","اللغة الإنجليزية"],["إنج201","اللغة الإنجليزية"],["إنج202","اللغة الإنجليزية"],["إنج217","اللغة الإنجليزية"],["إنج218","الكتابة الوظيفية"],["إنج225","اللغة الإنجليزية إدارة الأعمال"],["إنج301","اللغة الإنجليزية"],["إنج302","اللغة الإنجليزية"]]},{"g":"الرياضيات","c":[["ريض151","الرياضيات1"],["ريض152","الرياضيات2"],["ريض253","الرياضيات3"],["ريض261","الرياضيات3"],["ريض262","الرياضيات4"],["ريض263","الرياضيات4"],["ريض352","الرياضيات7"],["ريض362","الرياضيات4"],["ريض363","الرياضيات5"],["ريض364","الرياضيات5"],["ريض365","الرياضيات5"],["ريض366","الرياضيات6"]]},{"g":"الفيزياء","c":[["فيز102","الفيزياء1"],["فيز210","الفيزياء2"],["فيز217","الفيزياء2"],["فيز218","الفيزياء3"],["فيز219","الفيزياء3"],["فيز311","الفيزياء4"],["فيز312","الفيزياء4"],["فيز313","الفيزياء5"],["فيز324","الفيزياء6"]]},{"g":"الكيمياء","c":[["كيم102","الكيمياء1"],["كيم211","الكيمياء2"],["كيم214","الكيمياء3"],["كيم216","الكيمياء3"],["كيم315","الكيمياء4"],["كيم317","الكيمياء4"],["كيم318","الكيمياء5"]]},{"g":"الأحياء","c":[["حيا102","الأحياء1"],["حيا211","الأحياء2"],["حيا215","الأحياء2"],["حيا217","الأحياء3"],["حيا316","الأحياء4"],["حيا317","الأحياء5"],["حيا318","الأحياء4"]]},{"g":"الجيولوجيا","c":[["جيو211","جيولوجيا1"]]},{"g":"العلوم والبيئة","c":[["علم202","التربية البيئية والتنمية المستدامة"]]},{"g":"التقنية والبرمجة","c":[["تقن107","البرمجة بلغة بايثون"],["تقن108","البرمجة بلغة بايثون"],["تقن221","بايثون للرياضيات"]]},{"g":"الجغرافيا والتاريخ","c":[["اجا102","الجغرافيا الإقتصادية"],["اجا103","تاريخ العالم الحديث والمعاصر"],["اجا203","تاريخ البحرين الحديث والمعاصر"],["اجا210","جغرافيا الوطن العربي"],["اجا211","الجغرافيا الطبيعية"],["اجا213","تاريخ العرب الحديث والمعاصر"],["اجا221","جغرافيا دول الخليج العربية"],["اجا312","الجغرافيا السكانية"]]},{"g":"التربية للمواطنة","c":[["وطن101","التربية للمواطنة"],["وطن201","التربية للمواطنة وحقوق الإنسان2"],["وطن301","التربية للمواطنة وحقوق الإنسان3 / التربية للمواطنة وحقوق الانسان3"]]},{"g":"العلوم الإنسانية","c":[["أنس211","مبادئ علم الإجتماع"],["أنس213","مشكلات فلسفية"],["أنس311","علم النفس العام"]]},{"g":"الاقتصاد","c":[["قصد101","التربية الإقتصادية"],["قصد211","مبادئ الاقتصاد"],["قصد312","الاقتصاد"],["قصد326","الاقتصاد الرقمي"]]},{"g":"إدارة الأعمال","c":[["أدر111","إدارة مكتبية"],["أدر215","المشروعات الصغيرة وريادة الأعمال"]]},{"g":"المحاسبة","c":[["محا111","مبادئ المحاسبة"],["محا212","المحاسبة المالية2"],["محا213","المحاسبة المالية3"]]},{"g":"الرياضة المالية","c":[["مال111","الرياضة المالية"],["مال316","الرياضة المالية2"]]},{"g":"البنوك","c":[["بنك211","مقدمة في البنوك والعمليات المصرفية"]]},{"g":"التأمين","c":[["تام211","التأمين"]]},{"g":"السفر والسياحة","c":[["سفر334","السفر والسياحة"]]},{"g":"القانون","c":[["قان322","قانون العمل"]]},{"g":"الإعداد البدني","c":[["بدن101","الإعداد البدني"],["بدن201","الإعداد البدني"],["بدن301","ألعاب القوة"]]},{"g":"مهارات الحياة","c":[["أسر102","مهارات الحياة"],["أسر211","مهارات حياتية"]]},{"g":"الفنون","c":[["فنو211","الفنون"]]}];
+    const TT_KEY = 'altaawon_tt_v2';
+    const TT_PRIOS = { high: 'عالية', med: 'متوسطة', low: 'منخفضة' };
+    const TT_RATES = [['', '— اختر —'], ['5', '⭐⭐⭐⭐⭐ ممتاز'], ['4', '⭐⭐⭐⭐ جيد جداً'], ['3', '⭐⭐⭐ جيد'], ['2', '⭐⭐ مقبول'], ['1', '⭐ أحتاج دعماً']];
+    const TT_RESTS = [[5, '5 دقائق'], [10, '10 دقائق'], [15, '15 دقيقة'], [20, '20 دقيقة'], [30, '30 دقيقة'], [45, '45 دقيقة'], [60, '60 دقيقة (ساعة)']];
+    const TT_DURS = [15, 20, 25, 30, 40, 45, 50, 60, 75, 90, 120];
+    let ttState = null;
+
+    function ttEsc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+    function ttToMin(t) { const m = /^(\d{1,2}):(\d{2})$/.exec(t || ''); return m ? (parseInt(m[1], 10) * 60 + parseInt(m[2], 10)) : 16 * 60; }
+    function ttClock(min) {
+      min = ((min % 1440) + 1440) % 1440;
+      const h = Math.floor(min / 60), m = min % 60, ap = h >= 12 ? 'م' : 'ص';
+      const h12 = h % 12 === 0 ? 12 : h % 12;
+      return String(h12).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ' ' + ap;
+    }
+    function ttInput(min) { min = ((min % 1440) + 1440) % 1440; return String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0'); }
+    function ttNewRow(start) { return { start: start, dur: 45, course: '', lessons: 1, prio: 'med', rate: '', rest: 10, manual: false }; }
+    function ttDefaultState() {
+      const st = { name: '', custom: [], rows: [] };
+      let t = 16 * 60;
+      for (let i = 0; i < 3; i++) { st.rows.push(ttNewRow(ttInput(t))); t += 45 + 10; }
+      return st;
+    }
+    function ttLoad() {
+      if (ttState) return ttState;
+      try {
+        const raw = JSON.parse(localStorage.getItem(TT_KEY) || 'null');
+        if (raw && Array.isArray(raw.rows) && raw.rows.length) { ttState = { name: raw.name || '', custom: raw.custom || [], rows: raw.rows }; return ttState; }
+      } catch (e) {}
+      ttState = ttDefaultState();
+      return ttState;
+    }
+    function ttSave() { try { localStorage.setItem(TT_KEY, JSON.stringify(ttState)); } catch (e) {} }
+    function ttChain(from) {
+      const rows = ttState.rows;
+      for (let i = Math.max(1, from + 1); i < rows.length; i++) {
+        if (rows[i].manual) continue;
+        const p = rows[i - 1];
+        rows[i].start = ttInput(ttToMin(p.start) + p.dur + p.rest);
+      }
+    }
+    function ttCourseInfo(val) {
+      if (!val) return null;
+      if (val.charAt(0) === 'u') {
+        const c = ttState.custom.find(x => 'u' + x.id === val);
+        return c ? { code: c.code || '—', name: c.name } : null;
+      }
+      for (const g of TT_COURSE_GROUPS) { for (const c of g.c) { if (c[0] === val) return { code: c[0], name: c[1] }; } }
+      return null;
+    }
+    function ttCourseOptions(sel) {
+      let h = '<option value="">— اختر المقرر —</option>';
+      if (ttState.custom.length) {
+        h += '<optgroup label="➕ مقررات أضفتها">' + ttState.custom.map(c => {
+          const v = 'u' + c.id; return `<option value="${v}" ${sel === v ? 'selected' : ''}>${ttEsc((c.code ? c.code + ' — ' : '') + c.name)}</option>`;
+        }).join('') + '</optgroup>';
+      }
+      TT_COURSE_GROUPS.forEach(g => {
+        h += `<optgroup label="${ttEsc(g.g)}">` + g.c.map(c => `<option value="${c[0]}" ${sel === c[0] ? 'selected' : ''}>${ttEsc(c[0] + ' — ' + c[1])}</option>`).join('') + '</optgroup>';
+      });
+      return h;
+    }
+    function ttRowHtml(r, i, last) {
+      const endMin = ttToMin(r.start) + r.dur;
+      const durs = TT_DURS.map(d => `<option value="${d}" ${r.dur === d ? 'selected' : ''}>${d} د</option>`).join('');
+      const prios = Object.keys(TT_PRIOS).map(k => `<option value="${k}" ${r.prio === k ? 'selected' : ''}>${TT_PRIOS[k]}</option>`).join('');
+      const rates = TT_RATES.map(x => `<option value="${x[0]}" ${r.rate === x[0] ? 'selected' : ''}>${x[1]}</option>`).join('');
+      const rests = TT_RESTS.map(x => `<option value="${x[0]}" ${r.rest === x[0] ? 'selected' : ''}>${x[1]}</option>`).join('');
+      return `
+        <div class="tt-row" data-i="${i}">
+          <div class="tt-cell tt-c-time" data-label="وقت المذاكرة (البداية والمدة)">
+            <div class="tt-time-line"><input type="time" class="tt-start" value="${r.start}" /><select class="tt-dur">${durs}</select></div>
+            <div class="tt-end">ينتهي ${ttClock(endMin)}</div>
+          </div>
+          <div class="tt-cell tt-c-course" data-label="رمز المقرر"><select class="tt-course">${ttCourseOptions(r.course)}</select></div>
+          <div class="tt-cell" data-label="عدد الدروس"><div class="tt-step"><button type="button" data-act="dec" aria-label="إنقاص">−</button><b>${r.lessons}</b><button type="button" data-act="inc" aria-label="زيادة">+</button></div></div>
+          <div class="tt-cell" data-label="الأولوية"><select class="tt-prio tt-prio-${r.prio}">${prios}</select></div>
+          <div class="tt-cell" data-label="تقييمي لنفسي في المذاكرة"><select class="tt-rate">${rates}</select></div>
+          <button type="button" class="tt-del" data-act="del" title="حذف الصف" aria-label="حذف الصف">✕</button>
+        </div>
+        ${last ? '' : `<div class="tt-rest" data-i="${i}"><span>☕ راحة بعد هذا الصف:</span><select class="tt-rest-sel">${rests}</select></div>`}`;
+    }
+    function ttTotals() {
+      const rows = ttState.rows; let study = 0, rest = 0, lessons = 0;
+      rows.forEach((r, i) => { study += r.dur; if (i < rows.length - 1) rest += r.rest; if (r.course) lessons += r.lessons; });
+      const first = rows.length ? ttToMin(rows[0].start) : 0;
+      const lastR = rows[rows.length - 1];
+      const end = lastR ? ttToMin(lastR.start) + lastR.dur : first;
+      return { study, rest, lessons, first, end };
+    }
+    function ttFmtMins(m) { const h = Math.floor(m / 60), r = m % 60; return h ? (h + ' س' + (r ? ' ' + r + ' د' : '')) : (r + ' د'); }
+    function ttRenderCard(card) {
+      const rows = ttState.rows;
+      card.querySelector('.tt-rows').innerHTML = rows.map((r, i) => ttRowHtml(r, i, i === rows.length - 1)).join('');
+      const t = ttTotals();
+      card.querySelector('.tt-sum').innerHTML =
+        `<div><b>${ttFmtMins(t.study)}</b><span>إجمالي المذاكرة</span></div>` +
+        `<div><b>${ttFmtMins(t.rest)}</b><span>إجمالي الراحة</span></div>` +
+        `<div><b>${t.lessons}</b><span>عدد الدروس</span></div>` +
+        `<div><b>${ttClock(t.end)}</b><span>وقت الانتهاء</span></div>`;
+      card.querySelector('.tt-chips').innerHTML = ttState.custom.map(c => `<span class="tt-chip">${ttEsc((c.code ? c.code + ' — ' : '') + c.name)}<button type="button" data-act="rmcustom" data-id="${c.id}" aria-label="حذف المقرر">✕</button></span>`).join('');
+      const nm = card.querySelector('.tt-name'); if (nm && nm !== document.activeElement) nm.value = ttState.name;
+    }
+    function ttRenderAll() { document.querySelectorAll('.tt-card').forEach(ttRenderCard); ttSave(); }
+    function ttStatus(card, msg, isErr) { const el = card.querySelector('.tt-status'); if (el) { el.textContent = msg || ''; el.classList.toggle('err', !!isErr); } }
+
+    function initTimetables() {
+      ttLoad();
+      document.querySelectorAll('.tt-card').forEach(card => {
+        if (card.dataset.ttInit) return;
+        card.dataset.ttInit = '1';
+        card.addEventListener('input', e => { if (e.target.classList.contains('tt-name')) { ttState.name = e.target.value; ttSave(); } });
+        card.addEventListener('change', e => {
+          const el = e.target, row = el.closest('.tt-row'), restBox = el.closest('.tt-rest');
+          if (restBox) { const i = +restBox.dataset.i; ttState.rows[i].rest = parseInt(el.value, 10); ttChain(i); ttRenderAll(); return; }
+          if (!row) return;
+          const i = +row.dataset.i, r = ttState.rows[i];
+          if (el.classList.contains('tt-start')) { r.start = el.value || r.start; if (i > 0) r.manual = true; ttChain(i); }
+          else if (el.classList.contains('tt-dur')) { r.dur = parseInt(el.value, 10); ttChain(i); }
+          else if (el.classList.contains('tt-course')) { r.course = el.value; }
+          else if (el.classList.contains('tt-prio')) { r.prio = el.value; }
+          else if (el.classList.contains('tt-rate')) { r.rate = el.value; }
+          ttRenderAll();
+        });
+        card.addEventListener('click', e => {
+          const b = e.target.closest('[data-act]'); if (!b) return;
+          const act = b.dataset.act, row = b.closest('.tt-row'), i = row ? +row.dataset.i : -1;
+          if (act === 'inc') { ttState.rows[i].lessons = Math.min(30, ttState.rows[i].lessons + 1); }
+          else if (act === 'dec') { ttState.rows[i].lessons = Math.max(1, ttState.rows[i].lessons - 1); }
+          else if (act === 'del') { if (ttState.rows.length > 1) { ttState.rows.splice(i, 1); } else { ttState.rows[0] = ttNewRow(ttState.rows[0].start); } ttChain(0); }
+          else if (act === 'addrow') {
+            const p = ttState.rows[ttState.rows.length - 1];
+            ttState.rows.push(ttNewRow(ttInput(ttToMin(p.start) + p.dur + p.rest)));
+          }
+          else if (act === 'autochain') { ttState.rows.forEach(r => { r.manual = false; }); ttChain(0); ttStatus(card, 'تم ترتيب الأوقات تلقائياً بعد كل صف مع فترة الراحة.'); }
+          else if (act === 'clear') { if (confirm('هل تريد مسح الجدول والبدء من جديد؟')) { const c = ttState.custom, n = ttState.name; ttState = ttDefaultState(); ttState.custom = c; ttState.name = n; } else { return; } }
+          else if (act === 'addcourse') {
+            const code = card.querySelector('.tt-new-code').value.trim(), name = card.querySelector('.tt-new-name').value.trim();
+            if (!name) { ttStatus(card, 'اكتب اسم المقرر الجديد أولاً.', true); return; }
+            ttState.custom.push({ id: Date.now().toString(36), code: code, name: name });
+            card.querySelector('.tt-new-code').value = ''; card.querySelector('.tt-new-name').value = '';
+            ttStatus(card, 'تمت إضافة المقرر، وستجده في بداية القائمة المنسدلة.');
+          }
+          else if (act === 'rmcustom') {
+            const id = b.dataset.id; ttState.custom = ttState.custom.filter(c => c.id !== id);
+            ttState.rows.forEach(r => { if (r.course === 'u' + id) r.course = ''; });
+          }
+          else if (act === 'print') { ttPrint(card); return; }
+          else if (act === 'pdf') { ttExportPdf(card, false); return; }
+          else if (act === 'wa') { ttExportPdf(card, true); return; }
+          ttRenderAll();
+        });
+      });
+      ttRenderAll();
+    }
+
+    function ttMix(t) {
+      return ttEsc(t).replace(/([0-9A-Za-z][0-9A-Za-z .\-\/+#]*)/g, '<span style="display:inline-block;direction:ltr;unicode-bidi:isolate">$1</span>');
+    }
+    function ttDocHtml() {
+      const rows = ttState.rows, t = ttTotals();
+      const today = new Date().toLocaleDateString('ar-BH', { year: 'numeric', month: 'long', day: 'numeric' });
+      let body = '';
+      rows.forEach((r, i) => {
+        const info = ttCourseInfo(r.course);
+        const rate = TT_RATES.find(x => x[0] === r.rate);
+        body += `<tr>
+          <td><b>${ttClock(ttToMin(r.start))}</b><br><span style="color:#64748b;font-size:11px">إلى ${ttClock(ttToMin(r.start) + r.dur)} • ${r.dur} د</span></td>
+          <td class="l">${info ? `<b>${ttMix(info.code)}</b><br><span style="color:#475569;font-size:12px">${ttMix(info.name)}</span>` : '<span style="color:#94a3b8">—</span>'}</td>
+          <td><b>${r.lessons}</b></td>
+          <td class="p-${r.prio}">${TT_PRIOS[r.prio]}</td>
+          <td>${rate && rate[0] ? rate[1].replace('— اختر —', '') : '<span style="color:#94a3b8">—</span>'}</td>
+        </tr>`;
+        if (i < rows.length - 1) body += `<tr class="rest"><td colspan="5">☕ راحة ${(TT_RESTS.find(x => x[0] === r.rest) || [0, r.rest + ' دقيقة'])[1]}</td></tr>`;
+      });
+      return `<div class="tt-doc">
+        <h2>📅 جدول المذاكرة</h2>
+        <div class="tt-meta"><span>${ttState.name ? 'الطالب: <b>' + ttEsc(ttState.name) + '</b>' : 'مدرسة التعاون الثانوية للبنين'}</span><span>${today}</span></div>
+        <table><thead><tr><th style="width:23%">وقت المذاكرة</th><th>رمز المقرر</th><th style="width:11%">عدد الدروس</th><th style="width:12%">الأولوية</th><th style="width:20%">تقييمي لنفسي</th></tr></thead><tbody>${body}</tbody></table>
+        <div class="tt-tot"><div><b>${ttFmtMins(t.study)}</b>إجمالي المذاكرة</div><div><b>${ttFmtMins(t.rest)}</b>إجمالي الراحة</div><div><b>${t.lessons}</b>عدد الدروس</div><div><b>${ttClock(t.end)}</b>وقت الانتهاء</div></div>
+        <div class="tt-foot">مدرسة التعاون الثانوية للبنين — مكتب الإرشاد الأكاديمي والمهني وخدمة المجتمع</div>
+      </div>`;
+    }
+    function ttValidate(card) {
+      if (!ttState.rows.some(r => r.course)) { ttStatus(card, 'اختر مقرراً واحداً على الأقل في الجدول أولاً.', true); return false; }
+      return true;
+    }
+    function ttPrint(card) {
+      if (!ttValidate(card)) return;
+      const area = document.getElementById('printScheduleArea');
+      area.innerHTML = ttDocHtml();
+      document.body.classList.add('print-schedule-mode');
+      const done = () => { document.body.classList.remove('print-schedule-mode'); area.innerHTML = ''; window.removeEventListener('afterprint', done); };
+      window.addEventListener('afterprint', done);
+      setTimeout(() => window.print(), 80);
+    }
+    function ttLoadScript(url) {
+      return new Promise((res, rej) => {
+        if (document.querySelector('script[src="' + url + '"]')) { res(); return; }
+        const sc = document.createElement('script'); sc.src = url; sc.onload = res; sc.onerror = () => rej(new Error('load ' + url)); document.head.appendChild(sc);
+      });
+    }
+    async function ttMakePdfBlob() {
+      if (!window.html2canvas) await ttLoadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+      if (!(window.jspdf && window.jspdf.jsPDF)) await ttLoadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+      const stage = document.createElement('div');
+      stage.style.cssText = 'position:fixed;left:-12000px;top:0;width:794px;background:#fff;z-index:-1';
+      stage.innerHTML = ttDocHtml();
+      document.body.appendChild(stage);
+      try {
+        if (document.fonts && document.fonts.ready) { await document.fonts.ready; }
+        const canvas = await window.html2canvas(stage.firstElementChild, { scale: 2, backgroundColor: '#ffffff', useCORS: true });
+        const pdf = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4', orientation: 'portrait' });
+        const pageW = pdf.internal.pageSize.getWidth(), pageH = pdf.internal.pageSize.getHeight();
+        const imgH = canvas.height * pageW / canvas.width;
+        if (imgH <= pageH) {
+          pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, pageW, imgH);
+        } else {
+          const sliceH = Math.floor(canvas.width * pageH / pageW);
+          let y = 0, first = true;
+          while (y < canvas.height) {
+            const h = Math.min(sliceH, canvas.height - y);
+            const part = document.createElement('canvas'); part.width = canvas.width; part.height = h;
+            const ctx = part.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, part.width, part.height);
+            ctx.drawImage(canvas, 0, y, canvas.width, h, 0, 0, canvas.width, h);
+            if (!first) pdf.addPage();
+            pdf.addImage(part.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, pageW, h * pageW / canvas.width);
+            first = false; y += h;
+          }
+        }
+        return pdf.output('blob');
+      } finally { stage.remove(); }
+    }
+    async function ttExportPdf(card, toWhatsApp) {
+      if (!ttValidate(card)) return;
+      ttStatus(card, '⏳ جارٍ تجهيز ملف PDF...');
+      try {
+        const blob = await ttMakePdfBlob();
+        const fname = 'جدول-المذاكرة' + (ttState.name ? '-' + ttState.name.replace(/[\\/:*?"<>|]/g, '').trim() : '') + '.pdf';
+        const file = new File([blob], fname, { type: 'application/pdf' });
+        if (toWhatsApp) {
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            try { await navigator.share({ files: [file], title: 'جدول المذاكرة', text: 'جدول المذاكرة' }); ttStatus(card, '✅ اختر واتساب من قائمة المشاركة لإرسال الملف.'); return; }
+            catch (err) { if (err && err.name === 'AbortError') { ttStatus(card, ''); return; } }
+          }
+          ttDownload(blob, fname);
+          window.open('https://wa.me/?text=' + encodeURIComponent('جدول المذاكرة الخاص بي (ملف PDF): أرفقه من التنزيلات في هذه المحادثة'), '_blank', 'noopener');
+          ttStatus(card, '✅ حُفظ الملف في جهازك. افتح واتساب وأرفقه من التنزيلات (متصفحك لا يدعم الإرسال المباشر).');
+        } else {
+          ttDownload(blob, fname);
+          ttStatus(card, '✅ تم حفظ ملف PDF على جهازك.');
+        }
+      } catch (err) {
+        console.error(err);
+        ttStatus(card, 'تعذّر إنشاء ملف PDF (تحقق من الاتصال بالإنترنت). يمكنك استخدام زر الطباعة ثم «حفظ بصيغة PDF».', true);
+      }
+    }
+    function ttDownload(blob, name) {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    }
+
     /* ===== Sections / navigation ===== */
     const SECTIONS = [
       { id:'study', cls:'c-study', ic:'🎓', t:'الدراسة والمعدل', d:'المسارات الثانوية وخطة رفع المعدل',
@@ -2111,6 +2456,44 @@
       setTimeout(() => { chatContainer.scrollTop = 0; }, 120);
     }
 
+
+    /* ===== University programmes data + rendering ===== */
+    const UNI_DATA = {"intros":{"arabic_lit":"يدرس اللغة العربية وآدابها: النحو والصرف والبلاغة والنقد والأدب القديم والحديث. مناسب لمن يحب القراءة والكتابة، ويؤهل للتدريس والتحرير والإعلام والترجمة والعمل الثقافي.","mass_comm":"يعنى بصناعة المحتوى الإعلامي والاتصال: الصحافة والإذاعة والتلفزيون والعلاقات العامة والإعلام الرقمي. يناسب أصحاب مهارات التعبير والإبداع والتعامل مع الجمهور.","history":"دراسة تاريخ الشعوب والحضارات ومناهج البحث التاريخي والتوثيق. يفتح مجالات التعليم والبحث والمتاحف والآثار والعمل الثقافي والإعلامي.","islamic_studies":"دراسة العقيدة والفقه والتفسير والحديث وأصول الشريعة والدعوة. يؤهل للتدريس والوعظ والإفتاء والعمل في المؤسسات والأوقاف الدينية.","arts_design":"يجمع بين الفنون البصرية والتصميم (رسم، تصميم جرافيكي، وسائط متعددة) لتنمية الإبداع والتواصل البصري. يناسب الموهوبين في الرسم والتصميم.","english_lit":"دراسة اللغة الإنجليزية وآدابها وعلم اللغة والترجمة. يؤهل للتدريس والترجمة والتحرير والتواصل الدولي والعمل في الإعلام والمؤسسات متعددة اللغات.","marketing":"علم دراسة السوق والمستهلك والترويج وبناء العلامة التجارية والمبيعات، ويشمل التسويق الرقمي وتحليل سلوك العملاء.","accounting":"تسجيل المعاملات المالية وإعداد القوائم المالية والتدقيق والضرائب والتكاليف. مهنة أساسية في كل مؤسسة، وتناسب أصحاب الدقة والاهتمام بالأرقام.","business_mgmt":"إدارة الموارد البشرية والمالية والعمليات والتخطيط الاستراتيجي وقيادة الفرق داخل المؤسسات والشركات.","business_admin":"أساسيات إدارة الأعمال: الإدارة والتسويق والمحاسبة والاقتصاد وإدارة العمليات، كمدخل عام للعمل في القطاعين الخاص والعام.","banking_finance":"دراسة المصارف والأسواق المالية والاستثمار والتمويل وإدارة المخاطر والتقنية المالية. يناسب الراغبين في العمل في البنوك وشركات الاستثمار.","finance":"إدارة الأموال والاستثمار وتحليل الأسواق المالية والتخطيط المالي وإدارة المخاطر للشركات والأفراد.","entrepreneurship":"تأسيس وإدارة المشاريع الناشئة: من الفكرة ونموذج العمل إلى التمويل والتسويق والنمو. يناسب أصحاب روح المبادرة.","business_analytics":"استخدام البيانات والإحصاء وأدوات التحليل لدعم القرارات الإدارية والمالية والتسويقية، وهو من التخصصات المطلوبة مع التحول الرقمي.","intl_business":"دراسة التجارة الدولية والاقتصاد الكلي وسلاسل الإمداد والأسواق العالمية والتعامل مع الشركات متعددة الجنسيات.","islamic_finance":"التمويل والمصرفية وفق أحكام الشريعة الإسلامية: صيغ التمويل والصكوك والتكافل. مجال تتميز به البحرين إقليمياً.","economics_finance":"يجمع بين الاقتصاد والتمويل: تحليل الأسواق والسياسات الاقتصادية والاستثمار والتنبؤ المالي.","mgmt_marketing":"يجمع بين مبادئ الإدارة واستراتيجيات التسويق لإدارة المنتجات والعلامات والعملاء.","hrm":"إدارة الموارد البشرية: الاستقطاب والتدريب وتقييم الأداء والرواتب والعلاقات الوظيفية وثقافة المؤسسة.","digital_marketing":"التسويق عبر المنصات الرقمية: وسائل التواصل، الإعلانات المدفوعة، تحسين الظهور في محركات البحث، وتحليل أداء الحملات.","mech_eng":"تصميم وتصنيع وصيانة الآلات والمحركات وأنظمة الطاقة والتبريد. من أوسع التخصصات الهندسية فرصاً في الصناعة والطاقة والطيران.","elec_eng":"الأنظمة الكهربائية: توليد الطاقة ونقلها وتوزيعها والآلات الكهربائية والتحكم. مطلوب في الكهرباء والماء والصناعة والمباني.","chem_eng":"تحويل المواد الخام إلى منتجات عبر العمليات الكيميائية في النفط والغاز والبتروكيماويات والصناعات الغذائية والدوائية.","process_control":"تصميم وصيانة أنظمة القياس والتحكم الآلي في المصانع والمصافي ومحطات الطاقة لضمان دقة العمليات وسلامتها.","electronics_comm":"الدوائر الإلكترونية وأنظمة الاتصالات والإشارات اللاسلكية والشبكات وأجهزة الاستشعار. يغطي الاتصالات والأنظمة المدمجة.","civil_eng":"تصميم وتنفيذ المباني والجسور والطرق والبنية التحتية وإدارة المشاريع الإنشائية. مجال مرتبط بمشاريع التطوير العمراني.","architecture":"تصميم المباني والفراغات العمرانية فنياً ووظيفياً مع مراعاة البيئة والثقافة. يتطلب إبداعاً ومهارة في الرسم والتصور المكاني.","interior_design":"تصميم المساحات الداخلية للمنازل والمكاتب والمنشآت التجارية بما يجمع الجمال والوظيفة والإضاءة والمواد.","math":"دراسة الرياضيات البحتة والتطبيقية: الجبر والتحليل والاحتمالات والنمذجة. أساس للبحث والتعليم وعلوم البيانات والتشفير.","physics":"فهم قوانين الطبيعة: الميكانيكا والكهرومغناطيسية والكم والمواد. يؤهل للبحث والتعليم والصناعات التقنية والطاقة.","biology":"دراسة الكائنات الحية والخلية والوراثة والأحياء الدقيقة والبيئة. مدخل للبحث والمختبرات والتقنية الحيوية والصحة.","chemistry":"دراسة تركيب المواد وتفاعلاتها: العضوية وغير العضوية والتحليلية. يؤهل للعمل في المختبرات والصناعات الدوائية والبتروكيماوية.","actuarial":"استخدام الرياضيات والإحصاء لتقدير المخاطر المالية، خاصة في التأمين والمعاشات. من التخصصات المتميزة في الدخل والطلب.","stats_ds":"جمع البيانات وتحليلها بالإحصاء وتعلم الآلة لاستخراج أنماط تدعم القرارات في البنوك والصحة والتسويق والحكومة.","nursing":"رعاية المرضى وتقديم الخدمات التمريضية والوقاية والتثقيف الصحي في المستشفيات والمراكز الصحية. مجال مطلوب بقوة ومناسب لمن يحب خدمة الناس.","pharmacy":"علم الأدوية وتركيبها واستخدامها الآمن وصرفها والتفاعلات الدوائية. يؤهل للعمل في الصيدليات والمستشفيات والصناعة الدوائية.","medlab":"إجراء الفحوص المخبرية على الدم والأنسجة والسوائل للمساعدة في التشخيص ومتابعة العلاج.","radiology":"استخدام الأشعة والتصوير الطبي (X-ray، CT، MRI) لتشخيص الأمراض بدقة مع الالتزام بمعايير السلامة الإشعاعية.","phys_ed":"إعداد معلمي ومدربي التربية البدنية والرياضة: علوم الحركة والتدريب والصحة واللياقة وإدارة الأنشطة الرياضية.","cs":"أساسيات الحوسبة: البرمجة والخوارزميات وهياكل البيانات وقواعد البيانات والذكاء الاصطناعي. من أكثر التخصصات طلباً.","info_systems":"الربط بين تقنية المعلومات والأعمال: تحليل النظم وقواعد البيانات وإدارة المشاريع التقنية داخل المؤسسات.","it":"تقنية المعلومات: الشبكات وقواعد البيانات وتطوير التطبيقات ودعم الأنظمة وأمن المعلومات في المؤسسات.","comp_eng":"يجمع الأجهزة والبرمجيات: تصميم المعالجات والأنظمة المدمجة والشبكات والبرمجة منخفضة المستوى.","software_eng":"هندسة بناء البرمجيات الكبيرة: تحليل المتطلبات والتصميم والاختبار والصيانة وإدارة دورة تطوير التطبيقات.","network_eng":"تصميم وإدارة شبكات الحاسب والاتصالات والخوادم والحوسبة السحابية وتأمينها.","cybersecurity":"حماية الأنظمة والشبكات والبيانات من الاختراق والهجمات: اختبار الاختراق وإدارة المخاطر والاستجابة للحوادث. طلب متزايد محلياً وإقليمياً.","law":"دراسة القوانين والتشريعات والقضاء والعقود والأنظمة. يؤهل للمحاماة والقضاء والنيابة والمستشار القانوني في الشركات والجهات الحكومية.","office_mgmt":"مهارات الإدارة المكتبية: تنظيم الأعمال، الأرشفة، التواصل، برامج المكتب، وتنسيق الاجتماعات (دبلوم مشارك).","cyber_ops":"تشغيل وحماية الأنظمة وكشف التهديدات الإلكترونية ومراقبة الشبكات عملياً (دبلوم مشارك).","ind_eng_tech":"تطبيق تقنيات الإنتاج والجودة وتحسين الكفاءة في المصانع وخطوط الإنتاج بشكل عملي (دبلوم مشارك).","industrial_eng":"تحسين العمليات وسلاسل الإنتاج والجودة والمخزون وتقليل الهدر لرفع كفاءة المصانع والخدمات.","data_science_ai":"استخدام البيانات والذكاء الاصطناعي وتعلم الآلة لبناء أنظمة تتنبأ وتتخذ قرارات. من أسرع المجالات نمواً عالمياً.","multimedia_design":"تصميم المحتوى الرقمي: الرسوم المتحركة والفيديو والواجهات والمواقع والتجارب التفاعلية.","graphic_design":"تصميم الهويات والإعلانات والمطبوعات والمحتوى البصري باستخدام أدوات التصميم الرقمي.","web_media":"تصميم وتطوير المواقع والمحتوى الرقمي: واجهات المستخدم والتجربة والوسائط التفاعلية والتسويق الرقمي.","visual_design":"تصميم بصري وإبداعي يشمل الجرافيك والرسوم والتصوير والهوية البصرية.","film_animation":"صناعة الأفلام والرسوم المتحركة: كتابة السيناريو والإخراج والتصوير والمونتاج والمؤثرات.","mobile_network_eng":"تصميم تطبيقات الجوال وشبكات الاتصال اللاسلكية والمتنقلة وأمنها.","physiotherapy":"العلاج الطبيعي لإعادة تأهيل المصابين وتخفيف الآلام وتحسين الحركة باستخدام التمارين والأجهزة.","medicine":"دراسة الطب البشري وتشخيص الأمراض وعلاجها والجراحة والصحة العامة، مع تدريب سريري في المستشفيات.","foundation_med":"سنة تمهيدية لتأهيل الطالب علمياً قبل الالتحاق ببرنامج الطب (شهادة تأسيسية وليست شهادة بكالوريوس).","renewable_energy":"تصميم وتشغيل أنظمة الطاقة الشمسية والرياح وتخزين الطاقة وكفاءتها لدعم الاستدامة.","electromechanical":"يجمع الميكانيكا والكهرباء: الأتمتة والروبوتات والمعدات الصناعية والصيانة.","comm_networks":"أنظمة الاتصالات والشبكات السلكية واللاسلكية وإدارتها وصيانتها.","ict_programming":"تطوير البرمجيات وتطبيقات الويب والجوال وقواعد البيانات.","ict_networking":"تصميم شبكات الحاسب وإدارتها والأمن والبنية التحتية للمؤسسات.","ict_infosys":"تحليل وإدارة نظم المعلومات وقواعد البيانات وربط التقنية بأعمال المؤسسة.","logistics":"إدارة النقل والشحن والموانئ والمستودعات وسلاسل الإمداد والتجارة الدولية. قطاع استراتيجي في رؤية البحرين.","chem_process_eng":"هندسة العمليات الكيميائية والصناعية وتحسين الإنتاج والسلامة.","ind_instrumentation":"أنظمة القياس والتحكم الآلي في الصناعة والمصانع والمصافي.","eng_tech_electronics":"التصميم والتطبيق العملي للدوائر والأنظمة الإلكترونية والأتمتة.","architectural_eng":"جمع بين التصميم المعماري والهندسة الإنشائية والأنظمة الميكانيكية والكهربائية للمباني."},"progs":{"uob":{"src":"دليل القبول الرسمي لجامعة البحرين 2026/2027","url":"https://www.uob.edu.bh/wp-content/uploads/2026/07/AdmissionGuide_Eng_2026.pdf","note":"قائمة برامج البكالوريوس والدبلوم المشارك المعتمدة للقبول في العام 2026/2027. تُحدَّد البرامج المتاحة لك حسب مسارك ومعدلك وعدد المقاعد.","colleges":[{"n":"كلية الآداب","p":[["بكالوريوس اللغة العربية وآدابها","B.A. in Arabic Language and Literature","arabic_lit","العربية",false,"all"],["بكالوريوس الإعلام والاتصال الجماهيري","B.A. in Mass Communication","mass_comm","العربية 50% والإنجليزية 50%",true,"all"],["بكالوريوس التاريخ","B.A. in History","history","العربية",true,"all"],["بكالوريوس الدراسات الإسلامية","B.A. in Islamic Studies","islamic_studies","العربية",false,"all"],["بكالوريوس الفنون والتصميم","B.A. in Arts and Design","arts_design","العربية 50% والإنجليزية 50%",true,"all"],["بكالوريوس اللغة الإنجليزية وآدابها","B.A. in English Language and Literature","english_lit","الإنجليزية",true,"all"]]},{"n":"كلية إدارة الأعمال","p":[["بكالوريوس التسويق","B.Sc. in Marketing","marketing","الإنجليزية",false,"all"],["بكالوريوس المحاسبة","B.Sc. in Accounting","accounting","الإنجليزية",false,"all"],["بكالوريوس إدارة الأعمال","B.Sc. in Business Management","business_mgmt","الإنجليزية",false,"all"],["بكالوريوس الخدمات المصرفية والمالية","B.Sc. in Banking & Finance","banking_finance","الإنجليزية",false,"all"],["بكالوريوس ريادة الأعمال","B.Sc. in Entrepreneurship","entrepreneurship","الإنجليزية",false,"all"],["بكالوريوس تحليلات الأعمال","B.Sc. in Business Analytics","business_analytics","الإنجليزية",false,"all"],["بكالوريوس الأعمال الدولية والاقتصاد","B.Sc. in International Business and Economics","intl_business","الإنجليزية",false,"all"],["بكالوريوس الخدمات المصرفية والمالية الإسلامية","B.Sc. in Islamic Banking & Finance","islamic_finance","العربية 30% والإنجليزية 70%",false,"all"]]},{"n":"كلية الهندسة","p":[["بكالوريوس الهندسة الميكانيكية","B.Sc. in Mechanical Engineering","mech_eng","الإنجليزية",false,"sci"],["بكالوريوس الهندسة الكهربائية","B.Sc. in Electrical Engineering","elec_eng","الإنجليزية",false,"sci"],["بكالوريوس الهندسة الكيميائية","B.Sc. in Chemical Engineering","chem_eng","الإنجليزية",false,"sci"],["بكالوريوس القياس والتحكم في العمليات","B.Sc. in Process Instrumentation & Control","process_control","الإنجليزية",false,"sci"],["بكالوريوس هندسة الإلكترونيات والاتصالات","B.Sc. in Electronics and Communications Engineering","electronics_comm","الإنجليزية",false,"sci"],["بكالوريوس الهندسة المدنية","B.Sc. in Civil Engineering","civil_eng","الإنجليزية",false,"sci"],["بكالوريوس العمارة","Bachelor of Architecture","architecture","الإنجليزية",true,"sci"],["بكالوريوس العمارة الداخلية","B.Sc. in Interior Architecture","interior_design","الإنجليزية",true,"sci"]]},{"n":"كلية العلوم","p":[["بكالوريوس الرياضيات","B.Sc. in Mathematics","math","الإنجليزية",false,"sci"],["بكالوريوس الفيزياء","B.Sc. in Physics","physics","الإنجليزية",false,"sci"],["بكالوريوس علم الأحياء","B.Sc. in Biology","biology","الإنجليزية",false,"sci"],["بكالوريوس الكيمياء","B.Sc. in Chemistry","chemistry","الإنجليزية",false,"sci"],["بكالوريوس العلوم الإكتوارية","B.Sc. in Actuarial Science","actuarial","الإنجليزية",true,"sci"],["بكالوريوس الإحصاء وعلم البيانات","B.Sc. in Statistics and Data Science","stats_ds","الإنجليزية",false,"sci"]]},{"n":"كلية العلوم الصحية والرياضية","p":[["بكالوريوس التمريض","B.Sc. in Nursing","nursing","الإنجليزية",true,"sci"],["بكالوريوس الصيدلة","B.Sc. in Pharmacy","pharmacy","الإنجليزية",true,"sci"],["بكالوريوس علوم المختبرات الطبية","B.Sc. in Medical Laboratory Science","medlab","الإنجليزية",true,"sci"],["بكالوريوس تقنية التصوير التشخيصي بالأشعة","B.Sc. in Radiologic Diagnostic Technology","radiology","الإنجليزية",true,"sci"],["بكالوريوس التربية البدنية","B.Sc. in Physical Education","phys_ed","العربية 40% والإنجليزية 60%",false,"all"]]},{"n":"كلية تقنية المعلومات","p":[["بكالوريوس علوم الحاسوب","B.Sc. in Computer Science","cs","الإنجليزية",false,"sci"],["بكالوريوس نظم المعلومات","B.Sc. in Information Systems","info_systems","الإنجليزية",false,"scic"],["بكالوريوس هندسة الحاسوب","B.Sc. in Computer Engineering","comp_eng","الإنجليزية",false,"sci"],["بكالوريوس هندسة البرمجيات","B.Sc. in Software Engineering","software_eng","الإنجليزية",false,"sci"],["بكالوريوس هندسة الشبكات","B.Sc. in Network Engineering","network_eng","الإنجليزية",false,"sci"],["بكالوريوس الأمن السيبراني","B.Sc. in Cybersecurity","cybersecurity","الإنجليزية",false,"sci"]]},{"n":"كلية الحقوق","p":[["بكالوريوس الحقوق (بالعربية)","Bachelor in Law (Arabic)","law","العربية",false,"all"],["بكالوريوس الحقوق (بالإنجليزية)","Bachelor in Law (English)","law","الإنجليزية",false,"all"]]},{"n":"كلية الدراسات التطبيقية (دبلوم مشارك)","p":[["دبلوم مشارك في إدارة المكاتب","Associate Degree in Office Management","office_mgmt","الإنجليزية",false,"all"],["دبلوم مشارك في إدارة الأعمال","Associate Degree in Business Administration","business_admin","الإنجليزية",false,"all"],["دبلوم مشارك في المحاسبة","Associate Degree in Accounting","accounting","الإنجليزية",false,"all"],["دبلوم مشارك في عمليات الأمن السيبراني","Associate Degree in Cybersecurity Operations","cyber_ops","الإنجليزية",false,"sci"],["دبلوم مشارك في تقنية الهندسة الصناعية","Associate Degree in Industrial Engineering Technology","ind_eng_tech","الإنجليزية",false,"sci"]]}]},"polytechnic":{"src":"موقع بوليتكنيك البحرين الرسمي (صفحات البرامج والقبول)","url":"https://www.polytechnic.bh/academics/programmes/","note":"أبرز البرامج الموثقة من الموقع الرسمي. قد تتوفر برامج ودبلومات إضافية وتتغير حسب العام؛ راجع صفحة البرامج للقائمة الكاملة.","colleges":[{"n":"كلية الهندسة","p":[["بكالوريوس تقنية الهندسة (الميكانيكية)","Bachelor of Engineering Technology (Mechanical)","mech_eng",null,null,null],["بكالوريوس تقنية الهندسة (الإلكترونيات)","Bachelor of Engineering Technology (Electronics)","eng_tech_electronics",null,null,null],["بكالوريوس تقنية الهندسة (الكهربائية)","Bachelor of Engineering Technology (Electrical)","elec_eng",null,null,null],["بكالوريوس تقنية الهندسة (الكهروميكانيكية)","Bachelor of Engineering Technology (Electromechanical)","electromechanical",null,null,null],["بكالوريوس تقنية الهندسة (الاتصالات والشبكات)","Bachelor of Engineering Technology (Communications and Networks)","comm_networks",null,null,null],["بكالوريوس الهندسة (الطاقة المتجددة والنظيفة)","Bachelor of Engineering (Renewable and Clean Energy)","renewable_energy",null,null,null],["بكالوريوس الهندسة (المدنية)","Bachelor of Engineering (Civil)","civil_eng",null,null,null],["بكالوريوس الهندسة (الكيميائية وهندسة العمليات)","Bachelor of Engineering (Chemical and Process Engineering)","chem_process_eng",null,null,null],["بكالوريوس الهندسة (القياس الصناعي والتحكم الآلي)","Bachelor of Engineering (Industrial Instrumentation and Automatic Control)","ind_instrumentation",null,null,null]]},{"n":"كلية تقنية المعلومات والاتصالات","p":[["بكالوريوس تقنية المعلومات والاتصالات (البرمجة)","Bachelor of ICT (Programming)","ict_programming",null,null,null],["بكالوريوس تقنية المعلومات والاتصالات (الشبكات)","Bachelor of ICT (Networking)","ict_networking",null,null,null],["بكالوريوس تقنية المعلومات والاتصالات (الأمن السيبراني)","Bachelor of ICT (Cybersecurity)","cybersecurity",null,null,null],["بكالوريوس تقنية المعلومات والاتصالات (نظم المعلومات)","Bachelor of ICT (Information Systems)","ict_infosys",null,null,null]]},{"n":"كلية الإعلام الإبداعي","p":[["بكالوريوس التصميم البصري","Bachelor of Visual Design","visual_design",null,null,null],["بكالوريوس الإعلام الإلكتروني (ويب ميديا)","Bachelor of Web Media","web_media",null,null,null],["برامج الأفلام والرسوم المتحركة","Film and Animation programmes","film_animation",null,null,null]]},{"n":"كلية الأعمال واللوجستيات","p":[["بكالوريوس الأعمال (المحاسبة)","Bachelor of Business (Accounting)","accounting",null,null,null],["بكالوريوس الأعمال (إدارة الموارد البشرية)","Bachelor of Business (Human Resource Management)","hrm",null,null,null],["بكالوريوس إدارة اللوجستيات الدولية","Bachelor of International Logistics Management","logistics",null,null,null]]}]},"aubh":{"src":"موقع الجامعة الأمريكية في البحرين والدليل الأكاديمي الرسمي 2025/26 – 2026/27","url":"https://aubh.edu.bh/aubh_programs","note":"ورد برنامج الموارد البشرية (BBA in HRM) في دليل 2024 ولم يظهر في فهرس دليل 2026/27؛ تأكد منه عند التقديم.","colleges":[{"n":"كلية الأعمال والإدارة","p":[["بكالوريوس إدارة الأعمال في المالية","BBA in Finance","finance",null,null,null],["بكالوريوس إدارة الأعمال في الإدارة","BBA in Management","business_mgmt",null,null,null],["بكالوريوس إدارة الأعمال في التسويق الرقمي ووسائل التواصل","BBA in Digital Marketing & Social Media","digital_marketing",null,null,null]]},{"n":"كلية الهندسة والحوسبة","p":[["بكالوريوس الهندسة المدنية","B.Sc. in Civil Engineering","civil_eng",null,null,null],["بكالوريوس الهندسة الميكانيكية","B.Sc. in Mechanical Engineering","mech_eng",null,null,null],["بكالوريوس الهندسة الصناعية","B.Sc. in Industrial Engineering","industrial_eng",null,null,null],["بكالوريوس هندسة البرمجيات","B.Sc. in Software Engineering","software_eng",null,null,null],["بكالوريوس هندسة الحاسوب","B.Sc. in Computer Engineering","comp_eng",null,null,null],["بكالوريوس علوم الحاسوب","B.Sc. in Computer Science","cs",null,null,null],["بكالوريوس الأمن السيبراني","B.Sc. in Cybersecurity","cybersecurity",null,null,null],["بكالوريوس علم البيانات والذكاء الاصطناعي","B.Sc. in Data Science and Artificial Intelligence","data_science_ai",null,null,null]]},{"n":"كلية الإعلام والتصميم","p":[["بكالوريوس الفنون في التصميم متعدد الوسائط","B.A. in Multimedia Design","multimedia_design",null,null,null]]}]},"ahlia":{"src":"دليل المقررات 2024/25 وكتيب البكالوريوس الرسمي للجامعة الأهلية","url":"https://www.ahlia.edu.bh/colleges/","note":"برامج كلية الأعمال (عدا نظم المعلومات الإدارية) مأخوذة من كتيب البكالوريوس الرسمي الأقدم؛ يُرجى التأكد من استمرار طرحها.","colleges":[{"n":"كلية الآداب والعلوم","p":[["بكالوريوس التصميم الداخلي","Bachelor’s Degree in Interior Design (BSID)","interior_design",null,null,null],["بكالوريوس الإعلام والعلاقات العامة","Bachelor’s Degree in Mass Communication and Public Relations","mass_comm",null,null,null]]},{"n":"كلية الأعمال والمالية","p":[["بكالوريوس نظم المعلومات الإدارية","Bachelor’s Degree in Management Information Systems","info_systems",null,null,null],["بكالوريوس المحاسبة والمالية","Bachelor’s Degree in Accounting & Finance","accounting",null,null,null],["بكالوريوس المصارف والمالية","Bachelor’s Degree in Banking & Finance","banking_finance",null,null,null],["بكالوريوس الاقتصاد والمالية","Bachelor’s Degree in Economics & Finance","economics_finance",null,null,null],["بكالوريوس الإدارة والتسويق","Bachelor’s Degree in Management & Marketing","mgmt_marketing",null,null,null]]},{"n":"كلية الهندسة","p":[["بكالوريوس هندسة الحاسوب والاتصالات","Bachelor’s Degree in Computer & Communication Engineering (BSCCE)","comp_eng",null,null,null],["بكالوريوس هندسة الهاتف المتنقل والشبكات","Bachelor’s Degree in Mobile & Network Engineering (BSMNE)","mobile_network_eng",null,null,null]]},{"n":"كلية تقنية المعلومات","p":[["بكالوريوس أنظمة الوسائط المتعددة","Bachelor’s Degree in Multimedia Systems (BSMS)","multimedia_design",null,null,null],["بكالوريوس تقنية المعلومات","Bachelor’s Degree in Information Technology (BSIT)","it",null,null,null]]},{"n":"كلية العلوم الطبية والصحية","p":[["بكالوريوس العلاج الطبيعي","Bachelor’s Degree in Physiotherapy (BSPT)","physiotherapy",null,null,null]]}]},"asu":{"src":"الدليل الرسمي والموقع الرسمي لجامعة العلوم التطبيقية","url":"https://www.asu.edu.bh","note":"تذكر الجامعة أنها تطرح 15 برنامجاً جامعياً، والمعروض هنا ما تأكدت منه من مصادرها الرسمية؛ راجع الموقع للقائمة الكاملة الحالية.","colleges":[{"n":"كلية العلوم الإدارية","p":[["بكالوريوس إدارة الأعمال","Bachelor in Business Administration","business_admin",null,null,null],["بكالوريوس المحاسبة","Bachelor in Accounting","accounting",null,null,null],["بكالوريوس المحاسبة والمالية","Bachelor in Accounting and Finance","accounting",null,null,null],["بكالوريوس نظم المعلومات الإدارية","Bachelor in Management Information Systems","info_systems",null,null,null]]},{"n":"كلية الحقوق","p":[["بكالوريوس الحقوق","Bachelor in Law","law",null,null,null]]},{"n":"كلية الآداب والعلوم","p":[["بكالوريوس التصميم الداخلي","Bachelor in Interior Design","interior_design",null,null,null],["بكالوريوس التصميم الجرافيكي","Bachelor in Graphic Design","graphic_design",null,null,null],["بكالوريوس علوم الحاسوب","Bachelor in Computer Science","cs",null,null,null]]},{"n":"كلية الهندسة (برامج مزدوجة مع جامعة لندن ساوث بانك)","p":[["بكالوريوس الهندسة المعمارية الإنشائية","BEng (Hons) Architectural Engineering","architectural_eng",null,null,null],["بكالوريوس الهندسة المدنية","BEng (Hons) Civil Engineering","civil_eng",null,null,null],["بكالوريوس الهندسة الميكانيكية","BEng (Hons) Mechanical Engineering","mech_eng",null,null,null],["بكالوريوس الهندسة الكهربائية والإلكترونية","BEng (Hons) Electrical and Electronic Engineering","elec_eng",null,null,null]]}]},"rcsi":{"src":"صفحة البرامج الجامعية الرسمية لـ RCSI Bahrain","url":"https://www.rcsi.com/bahrain/undergraduate","note":"تطرح الجامعة برامج البكالوريوس في الطب والتمريض فقط، إضافة إلى دراسات عليا.","colleges":[{"n":"كلية الطب","p":[["بكالوريوس الطب والجراحة (5/6 سنوات)","MB, BCh, BAO — Medicine","medicine",null,null,null],["البرنامج التأسيسي الطبي (سنة واحدة)","Certificate in Foundation Medical Science (Medical Commencement Programme)","foundation_med",null,null,null]]},{"n":"كلية التمريض والقبالة","p":[["بكالوريوس العلوم في التمريض (4 سنوات)","BSc (Hons) Nursing","nursing",null,null,null]]}]}}};
+    const UNI_ACC = { all: 'جميع المسارات', sci: 'المسار العلمي', scic: 'العلمي والتجاري' };
+    function uniEsc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+    function uniKeyFromName(name) {
+      if (/AUBH/.test(name)) return 'aubh';
+      if (/Ahlia/.test(name)) return 'ahlia';
+      if (/\(ASU\)/.test(name)) return 'asu';
+      if (/RCSI/.test(name)) return 'rcsi';
+      return null;
+    }
+    function renderUniPrograms(key, url) {
+      const P = UNI_DATA.progs[key];
+      if (!P) {
+        return `<div class="prog-pending">📚 <strong>قائمة التخصصات:</strong> لم تُدرج بعد في البوت لأنها لم تُؤكَّد من الموقع الرسمي للجامعة. للاطلاع على التخصصات الحالية ورسومها، افتح <a class="uni-link" href="${url || '#'}" target="_blank" rel="noopener">الموقع الرسمي ↗</a>.</div>`;
+      }
+      let total = 0;
+      const cols = P.colleges.map(c => {
+        total += c.p.length;
+        const items = c.p.map(p => {
+          const tags = [];
+          if (p[3]) tags.push(`<span>🗣️ لغة الدراسة: ${uniEsc(p[3])}</span>`);
+          if (p[4] === true) tags.push('<span class="warn">📝 اختبار/مقابلة مطلوبة</span>');
+          if (p[4] === false) tags.push('<span>✅ بلا اختبار قبول</span>');
+          if (p[5]) tags.push(`<span>🎓 المسار المقبول: ${UNI_ACC[p[5]]}</span>`);
+          return `<details class="prog-item"><summary><span class="pi-ar">${uniEsc(p[0])}</span><span class="pi-en">${uniEsc(p[1])}</span></summary>
+            <p>${uniEsc(UNI_DATA.intros[p[2]] || '')}</p>${tags.length ? `<div class="pi-tags">${tags.join('')}</div>` : ''}</details>`;
+        }).join('');
+        return `<details class="prog-col"><summary>${uniEsc(c.n)} <span>${c.p.length} برنامج</span></summary>${items}</details>`;
+      }).join('');
+      return `<details class="prog-wrap"><summary>📚 التخصصات والبرامج (${total})</summary>
+        <div class="prog-body">
+          <div class="prog-src">المصدر: <a href="${P.url}" target="_blank" rel="noopener">${uniEsc(P.src)} ↗</a><br>${uniEsc(P.note)}<br>التعريف بكل تخصص عام وتوضيحي، والخطة الدراسية الدقيقة تجدها في الموقع الرسمي.</div>
+          ${cols}
+        </div></details>`;
+    }
+
     function renderPrivateUnisHtml(selectedCat = 'all') {
       const cardsHtml = PRIVATE_UNIVERSITIES.map(u => {
         const isMatch = selectedCat === 'all' || u.cats.includes(selectedCat);
@@ -2122,6 +2505,7 @@
               <div class="uni-loc">📍 ${u.location}</div>
               <div class="uni-about">${u.about}</div>
               <div class="uni-tags">${badges}</div>
+              ${renderUniPrograms(uniKeyFromName(u.name), u.url)}
             </div>
             <div class="uni-footer">
               <div class="uni-cost">💰 ${u.cost}</div>
@@ -2806,7 +3190,7 @@
         case 'gpa':
           return `
             <div class="card-title">📈 خطة رفع التحصيل الدراسي وحاسبة المعدل</div>
-            <p style="font-size:0.84rem;">ابدأ بتطبيق <strong>إرشادات رفع التحصيل</strong> أولًا، ثم اضبط <strong>آلة تنظيم الوقت اليومية (3 – 4 ساعات متفاوتة)</strong> لتحديد أوقات المذاكرة والراحة وتوزيع دروسك تلقائيًا:</p>
+            <p style="font-size:0.84rem;">ابدأ بتطبيق <strong>إرشادات رفع التحصيل</strong> أولًا، ثم نظّم مذاكرتك في <strong>جدول المذاكرة</strong> أدناه، واطبعه أو أرسله بصيغة PDF:</p>
 
             <div class="info-box teal">
               <h4>📌 أولًا: إرشادات عملية لرفع التحصيل الدراسي</h4>
@@ -2818,120 +3202,33 @@
               </ul>
             </div>
 
-            <div class="planner-calc-card" oninput="updateStudyPlanner(this)" onchange="updateStudyPlanner(this)">
-              <div class="card-title" style="margin-bottom:6px;">⏱️ آلة تنظيم الوقت اليومية للمذاكرة والراحة (3 – 4 ساعات)</div>
-              <p style="font-size:0.78rem; color:var(--muted); margin-bottom:8px;">
-                اختر المدة الإجمالية للمذاكرة اليومية (من <strong>3 ساعات إلى 4 ساعات</strong> حسب رغبتك)، وحدد وقت البداية ومدة المذاكرة والراحة، ثم أضف دروسك ليحسب لك النظام الجدول الزمني الكامل تلقائيًا:
-              </p>
-
-              <div class="planner-grid-2">
-                <div class="planner-field">
-                  <label>إجمالي ساعات المذاكرة اليومية:</label>
-                  <select class="pl-total-hours">
-                    <option value="3">3 ساعات (180 دقيقة)</option>
-                    <option value="3.5" selected>3.5 ساعات (210 دقائق)</option>
-                    <option value="4">4 ساعات (240 دقيقة)</option>
-                  </select>
-                </div>
-                <div class="planner-field">
-                  <label>وقت بدء المذاكرة اليومية:</label>
-                  <input type="time" class="pl-start-time" value="16:00" />
-                </div>
-                <div class="planner-field">
-                  <label>مدة جلسة المذاكرة الواحدة:</label>
-                  <select class="pl-study-block">
-                    <option value="45">45 دقيقة مذاكرة</option>
-                    <option value="50" selected>50 دقيقة مذاكرة</option>
-                    <option value="60">60 دقيقة مذاكرة</option>
-                  </select>
-                </div>
-                <div class="planner-field">
-                  <label>مدة فترة الراحة بين الجلسات:</label>
-                  <select class="pl-rest-block">
-                    <option value="10" selected>10 دقائق راحة</option>
-                    <option value="15">15 دقيقة راحة</option>
-                  </select>
-                </div>
+            <div class="tt-card">
+              <div class="card-title" style="margin-bottom:6px;">📅 جدول المذاكرة الخاص بك</div>
+              <p style="font-size:0.8rem; color:var(--muted); margin-bottom:8px;">اختر <strong>وقت المذاكرة</strong> ثم <strong>المقرر</strong> من القائمة، وحدد <strong>عدد الدروس</strong> و<strong>الأولوية</strong> و<strong>تقييمك لنفسك</strong>. وبين كل صفين اختر مدة <strong>الراحة</strong> المناسبة.</p>
+              <div class="tt-top"><label>اسم الطالب (اختياري):</label><input type="text" class="tt-name" placeholder="يظهر في ملف PDF والطباعة" /></div>
+              <div class="tt-head"><div>⏰ وقت المذاكرة</div><div>📘 رمز المقرر</div><div>🔢 عدد الدروس</div><div>🎯 الأولوية</div><div>⭐ تقييمي لنفسي</div><div></div></div>
+              <div class="tt-rows"></div>
+              <div class="tt-actions">
+                <button type="button" class="action-btn" data-act="addrow">➕ إضافة صف</button>
+                <button type="button" class="action-btn" data-act="autochain">🔄 ترتيب الأوقات تلقائياً</button>
+                <button type="button" class="action-btn" data-act="clear">🗑️ مسح الجدول</button>
               </div>
-
-              <div class="planner-lessons-box" data-active-track="all">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px; flex-wrap:wrap; gap:6px;">
-                  <strong style="font-size:0.82rem; color:var(--primary-dark);">1️⃣ اختر المقررات من حاسبة التعاون أو أضف مقررًا:</strong>
-                  <span class="pl-course-total-badge" style="font-size:0.72rem; color:var(--primary); font-weight:700;">32 مقررًا متاحًا</span>
+              <div class="tt-sum"></div>
+              <details class="tt-add-box">
+                <summary>➕ إضافة مقرر جديد (لطلاب من خارج المدرسة)</summary>
+                <div class="tt-add-grid">
+                  <input type="text" class="tt-new-code" placeholder="الرمز (اختياري)" />
+                  <input type="text" class="tt-new-name" placeholder="اسم المقرر" />
+                  <button type="button" class="action-btn solid" data-act="addcourse">إضافة</button>
                 </div>
-
-                <div class="course-filter-bar" onclick="handleCourseTrackFilter(event)">
-                  <button type="button" class="track-f-btn active" data-track="all">جميع مقررات توحيد المسارات</button>
-                  <button type="button" class="track-f-btn" data-track="common">المشتركة</button>
-                  <button type="button" class="track-f-btn" data-track="sci">العلمي</button>
-                  <button type="button" class="track-f-btn" data-track="biz">التجاري</button>
-                  <button type="button" class="track-f-btn" data-track="lit">الأدبي</button>
-                </div>
-
-                <div style="display:flex; gap:6px; align-items:center; margin:6px 0 4px; flex-wrap:wrap;">
-                  <select class="course-quick-pick" style="flex:1; min-width:200px; margin:0;" onchange="event.stopPropagation(); quickPickCourseToPlan(this)" title="اختر مقررًا من القائمة الكاملة لإضافته مباشرة إلى خطة المذاكرة">
-                    <option value="">🔽 افتح القائمة المنسدلة لاختيار مقرر وإضافته للجدول...</option>
-                  </select>
-                  <button type="button" class="action-btn solid" style="padding:8px 12px; font-size:0.78rem; white-space:nowrap;" onclick="addSelectedDropdownCourse(this)">➕ إضافة المقرر</button>
-                </div>
-                <div class="pl-pick-status" style="font-size:0.74rem; color:#0f766e; font-weight:700; min-height:18px; margin-bottom:6px;"></div>
-
-                <div style="font-size:0.74rem; color:var(--muted); font-weight:700; margin-bottom:4px;">المقررات المختارة في الجدول (اضغط × لإزالة أي مقرر):</div>
-                <div class="planner-courses-bar"></div>
-
-                <div class="custom-course-row">
-                  <input type="text" class="pl-new-course-inp" placeholder="أضف اسم مقرر جديد (مثال: تفاضل وتكامل أو اقتصاد)..." />
-                  <button type="button" class="action-btn" style="padding:5px 10px; font-size:0.75rem;" onclick="addCustomCourse(this)">+ إضافة مقرر</button>
-                </div>
-
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px; flex-wrap:wrap; gap:6px;">
-                  <strong style="font-size:0.82rem; color:var(--primary-dark);">2️⃣ حدد عدد الدروس لكل مقرر وأولوية المذاكرة:</strong>
-                  <button type="button" class="action-btn" style="padding:5px 10px; font-size:0.75rem;" onclick="addPlannerLesson(this)">+ إضافة مقرر/بند</button>
-                </div>
-
-                <div class="pl-lessons-list">
-                  <div class="planner-lesson-row">
-                    <select class="lesson-sub-sel"></select>
-                    <div class="lesson-count-wrap" title="عدد الدروس المراد مذاكرتها في هذا المقرر">
-                      <button type="button" class="cnt-btn" onclick="stepLessonCount(this, -1)">-</button>
-                      <span class="cnt-val">2</span>
-                      <input type="hidden" class="lesson-cnt-inp" value="2" />
-                      <button type="button" class="cnt-btn" onclick="stepLessonCount(this, 1)">+</button>
-                      <span style="font-size:0.72rem; color:var(--muted);">درس</span>
-                    </div>
-                    <select class="lesson-prio-sel">
-                      <option value="high" selected>أولوية عالية</option>
-                      <option value="med">أولوية متوسطة</option>
-                      <option value="low">مراجعة / خفيف</option>
-                    </select>
-                    <button type="button" class="remove-lesson-btn" onclick="removePlannerLesson(this)" title="حذف السطر">✕</button>
-                  </div>
-                </div>
+                <div class="tt-chips"></div>
+              </details>
+              <div class="tt-actions" style="margin-top:12px;">
+                <button type="button" class="action-btn solid" data-act="print">🖨️ طباعة الجدول</button>
+                <button type="button" class="action-btn solid" data-act="pdf">📄 حفظ PDF</button>
+                <button type="button" class="action-btn" style="border-color:#25d366;background:#e8f9ee;color:#0b6b36;" data-act="wa">🟢 إرسال بالواتساب (PDF)</button>
               </div>
-
-              <div class="planner-summary-grid">
-                <div class="planner-kpi">
-                  <div class="planner-kpi-val pl-kpi-study">210 د</div>
-                  <div class="planner-kpi-lbl">إجمالي وقت المذاكرة</div>
-                </div>
-                <div class="planner-kpi">
-                  <div class="planner-kpi-val pl-kpi-rest">30 د</div>
-                  <div class="planner-kpi-lbl">إجمالي وقت الراحة</div>
-                </div>
-                <div class="planner-kpi">
-                  <div class="planner-kpi-val pl-kpi-span">4 ساعات</div>
-                  <div class="planner-kpi-lbl">المدة الكلية للجدول</div>
-                </div>
-                <div class="planner-kpi">
-                  <div class="planner-kpi-val pl-kpi-end">08:00 م</div>
-                  <div class="planner-kpi-lbl">وقت الانتهاء المتوقع</div>
-                </div>
-              </div>
-
-              <div class="schedule-timeline pl-timeline"></div>
-              <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
-                <button type="button" class="action-btn solid" style="flex:1;" onclick="printStudySchedule(this)">🖨️ طباعة جدول تنظيم الوقت</button>
-              </div>
+              <div class="tt-status" role="status"></div>
             </div>
 
             <div class="btn-grid">
@@ -3063,6 +3360,7 @@
               <p><strong>الموقع:</strong> الصخير.<br>
               الجامعة الوطنية الأم في مملكة البحرين، تضم كليات متعددة تشمل: الهندسة، تقنية المعلومات، إدارة الأعمال، العلوم، الحقوق، الآداب، العلوم الصحية والرياضية، وكلية البحرين للمعلمين، وتمنح درجات الدبلوم المشارك والبكالوريوس والدراسات العليا.</p>
               <div class="cost-pill">💰 التكاليف للطلبة البحرينيين: رسوم رمزية مدعومة (حوالي 8 د.ب للساعة المعتمدة للبكالوريوس، مع إعفاء للمتفوقين والمستحقين وفق الضوابط).</div>
+              ${renderUniPrograms('uob')}
               <div style="margin-top:8px;">
                 <a class="action-btn solid" href="https://www.uob.edu.bh" target="_blank" rel="noopener">🌐 الموقع الرسمي لجامعة البحرين ↗</a>
               </div>
@@ -3072,6 +3370,7 @@
               <p><strong>الموقع:</strong> مدينة عيسى.<br>
               مؤسسة تعليم عالٍ حكومية تركز على <strong>التعليم التطبيقي والتدريب العملي</strong> القائم على حل المشكلات لتخريج كفاءات جاهزة لسوق العمل، وقد تم <strong>دمج معهد البحرين للتدريب (BTI)</strong> معها لتتكامل البرامج التطبيقية والفنية والمهنية والتدريبية تحت مظلة واحدة في الهندسة، تكنولوجيا المعلومات والاتصالات، إدارة الأعمال، اللوجستيات، الإعلام الرقمي، والتصميم المرئي، والتدريب المهني.</p>
               <div class="cost-pill">💰 التكاليف للطلبة البحرينيين: رسوم حكومية مدعومة (حوالي 120 د.ب للفصل الدراسي للبكالوريوس وفق الشروط المعتمدة، مع خيارات الدعم والمنح).</div>
+              ${renderUniPrograms('polytechnic')}
               <div style="margin-top:8px;">
                 <a class="action-btn teal-btn" href="https://www.polytechnic.bh" target="_blank" rel="noopener">🌐 الموقع الرسمي لبوليتكنيك البحرين ↗</a>
               </div>
@@ -3775,8 +4074,7 @@
             const lastCard = chatContainer.querySelector('.msg-row.bot:last-child .budget-calc-card');
             updateUsaBudget(lastCard);
           } else if (topic === 'gpa') {
-            const lastPlanner = chatContainer.querySelector('.msg-row.bot:last-child .planner-calc-card');
-            updateStudyPlanner(lastPlanner);
+            initTimetables();
           }
         }, 220);
       }
