@@ -1503,6 +1503,11 @@
     /* text size control */
     .fs-btn{font-weight:800}
     @media(max-width:380px){.sec-grid{gap:8px}.sec-card{padding:10px}.nav-tab .nt-tx{font-size:.66rem}.quick-btn{font-size:.72rem}}
+    .quick-contact{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 4px}
+    .qc-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;border-radius:14px;border:1px solid #f0d9d2;background:#fff7f4;color:#8a3b25;text-decoration:none;font-size:1.3rem;font-weight:800}
+    .qc-btn span{font-size:.76rem}
+    .qc-btn:hover,.qc-btn:active{background:#fde7e0}
+    a.sec-item{text-decoration:none;color:inherit}
     /* fixes after visual review */
     .sec-card .sc-txt{display:flex;flex-direction:column;gap:2px;width:100%}
     .sec-card .sc-t,.sec-card .sc-d{display:block}
@@ -2013,19 +2018,28 @@
           {k:'career_world', ic:'🧭', t:'عالم المهن والميول', d:'اكتشف ما يناسبك'},
           {k:'quiz', ic:'📝', t:'اختبار الميول السريع', d:'أسئلة قصيرة تعطيك اتجاهاً'},
           {k:'brochure', ic:'📄', t:'نشرة سوق العمل والتخصصات', d:'التخصصات المطلوبة وفرصها'} ] },
-      { id:'school', cls:'c-school', ic:'🏫', t:'مدرستي', d:'الدوام والزي والتواصل وحسابي',
+      { id:'school', cls:'c-school', ic:'🏫', t:'مدرستي', d:'عن المدرسة والدوام والزي وخدمة المجتمع',
         items:[
           {k:'school', ic:'🏫', t:'عن مدرسة التعاون', d:'من نحن والإدارة ومكاتب الدعم'},
           {k:'school_schedule', ic:'⏰', t:'الدوام وجدول الحصص', d:'الطابور والحصص والفسحة'},
           {k:'school_uniform', ic:'👔', t:'الزي المدرسي', d:'المسموح والممنوع'},
-          {k:'school_contact', ic:'📞', t:'التواصل مع المدرسة', d:'هاتف وواتساب وبريد وخريطة'},
           {k:'school_links', ic:'🔗', t:'روابط مهمة', d:'اللائحة والتقويم والباصات'},
-          {k:'account_help', ic:'🔐', t:'كلمة المرور والحساب المدرسي', d:'نسيت كلمة المرور أو عندي مشكلة'} ] },
-      { id:'contact', cls:'c-contact', ic:'🤝', t:'خدمة المجتمع والتواصل', d:'الساعات والمراسلة والشكر',
-        items:[
           {k:'community', ic:'🤝', t:'خدمة المجتمع', d:'كيف أنجز وأوثّق ساعاتي'},
-          {k:'teams_contact', ic:'💬', t:'راسل المرشد عبر Teams', d:'تواصل مباشر مع المكتب'},
-          {k:'credits', ic:'🏅', t:'الإشراف والإعداد والشكر', d:'من وراء هذا العمل'} ] }
+          {k:'credits', ic:'🏅', t:'الإشراف والإعداد والشكر', d:'من وراء هذا العمل'} ] },
+      { id:'contact', cls:'c-contact', ic:'📞', t:'التواصل', d:'هواتف وواتساب المدرسة وTeams مع الأقسام',
+        pre:`<div class="quick-contact">
+               <a class="qc-btn" href="tel:+97317623497">📞<span>اتصال</span></a>
+               <a class="qc-btn" href="https://wa.me/97317623497" target="_blank" rel="noopener">💬<span>واتساب</span></a>
+               <a class="qc-btn" href="mailto:tawon.se.b@moe.bh">✉️<span>بريد</span></a>
+               <a class="qc-btn" href="https://maps.app.goo.gl/uwKrf8SdwMHYEETb7" target="_blank" rel="noopener">📍<span>الموقع</span></a>
+             </div>`,
+        items:[
+          {k:'school_contact', ic:'📞', t:'هاتف وبريد وموقع المدرسة', d:'الهاتف والواتساب والبريد والخريطة'},
+          {k:'wa_groups', ic:'🟢', t:'مجتمعات التعاون على واتساب', d:'مجتمع لكل مستوى دراسي'},
+          {k:'teams_depts', ic:'💬', t:'Teams مع أقسام المدرسة', d:'الإرشاد والإدارة والدعم'},
+          {k:'teams_contact', ic:'👨‍🏫', t:'المرشد واختصاصي خدمة المجتمع', d:'محادثة مباشرة عبر Teams'},
+          {k:'account_help', ic:'🛠️', t:'الدعم الفني وكلمة المرور', d:'نموذج الدعم وبوت تيليجرام'},
+          {k:'feedback', ic:'📝', t:'الملاحظات والاقتراحات', d:'شاركنا رأيك لتطوير المدرسة'} ] }
     ];
 
     function sectionOfTopic(topic) {
@@ -2059,7 +2073,8 @@
           <span class="si-go">‹</span>
         </button>`).join('');
       return `<div class="card-title">${sec.ic} ${sec.t}</div>
-        <p style="font-size:0.86rem; color:var(--muted);">اختر ما تريد معرفته:</p>
+        <p style="font-size:0.86rem; color:var(--muted);">${sec.pre ? 'تواصل مباشرة بضغطة واحدة، أو اختر من القنوات:' : 'اختر ما تريد معرفته:'}</p>
+        ${sec.pre || ''}
         <div class="sec-list">${items}</div>
         <div class="sec-back"><button type="button" class="action-btn" onclick="handleTopic('home')">🏠 الأقسام الرئيسية</button></div>`;
     }
@@ -2081,15 +2096,19 @@
       const greetingHtml = `
         <div class="card-title">👋 أهلاً وسهلاً بك في مكتب الإرشاد الأكاديمي والمهني وخدمة المجتمع</div>
         <p>حياك الله يا بطل في <strong>مدرسة التعاون الثانوية للبنين</strong>. يسعدني جداً أكون معك خطوة بخطوة في رحلتك الدراسية، واختيار مسارك، وتنظيم وقتك، واستكشاف فرصك الجامعية والمهنية.</p>
-        <p style="margin-top:6px; color:var(--muted); font-size:0.84rem;">خذ راحتك واطرح أي سؤال يدور في بالك كأنك تسأل مرشدك مباشرة، أو اختر القسم المناسب لك من الأسفل:</p>
+        <div class="info-box teal">
+          <h4>🧭 كيف تصل لما تحتاجه بسهولة؟</h4>
+          <ul class="clean-list">
+            <li><strong>⬆️ في أعلى الشاشة:</strong> أقسام جاهزة (الدراسة، الجامعات، المهن، مدرستي، التواصل). اضغط أي قسم لتظهر لك محاوره ومعلوماته المفيدة.</li>
+            <li><strong>⬇️ في أسفل الشاشة:</strong> اختصارات سريعة للأقسام والمسارات والبعثات وكلمة المرور.</li>
+            <li><strong>✍️ أو اكتب سؤالك مباشرة</strong> كأنك تسأل مرشدك، وسأجيبك بأبسط شكل.</li>
+          </ul>
+        </div>
+        <p style="margin-top:8px; color:var(--muted); font-size:0.86rem;">خذ راحتك، وأنا بانتظار سؤالك 😊</p>
       `;
-
-      const questionsHtml = homeHtml();
-
       appendMessage(greetingHtml, 'bot');
-      setTimeout(() => {
-        appendMessage(questionsHtml, 'bot');
-      }, 480);
+      requestAnimationFrame(() => { chatContainer.scrollTop = 0; });
+      setTimeout(() => { chatContainer.scrollTop = 0; }, 120);
     }
 
     function renderPrivateUnisHtml(selectedCat = 'all') {
@@ -3425,6 +3444,52 @@
             </div>
           `;
 
+        case 'wa_groups':
+          return `
+            <div class="card-title">🟢 مجتمعات التعاون على واتساب</div>
+            <p style="font-size:0.86rem; margin-bottom:6px;">انضم إلى مجتمع مستواك الدراسي لتصلك الإعلانات والتنبيهات المهمة أولاً بأول:</p>
+            <div class="sec-list">
+              <a class="sec-item" href="https://chat.whatsapp.com/BvuuJXs8FGs6b0NXf6Nr3e?mode=ac_t" target="_blank" rel="noopener"><span class="si-ic">1️⃣</span><span class="si-txt"><span class="si-t">المستوى الأول</span><span class="si-d">انضمام عبر واتساب</span></span><span class="si-go">↗</span></a>
+              <a class="sec-item" href="https://chat.whatsapp.com/GQdl5chXDEi4atFOOwIu7s?mode=ac_t" target="_blank" rel="noopener"><span class="si-ic">2️⃣</span><span class="si-txt"><span class="si-t">المستوى الثاني</span><span class="si-d">انضمام عبر واتساب</span></span><span class="si-go">↗</span></a>
+              <a class="sec-item" href="https://chat.whatsapp.com/Gm3Q4dfzrnHGrkb1u3kpOa?mode=ac_t" target="_blank" rel="noopener"><span class="si-ic">3️⃣</span><span class="si-txt"><span class="si-t">المستوى الثالث</span><span class="si-d">انضمام عبر واتساب</span></span><span class="si-go">↗</span></a>
+            </div>
+            <div class="sec-back"><button type="button" class="action-btn" onclick="handleTopic('sec_contact')">📞 قسم التواصل</button></div>
+          `;
+
+        case 'teams_depts': {
+          const mk = (title, icon, desc, link, btnCls, fallback) => `
+            <div class="info-box ${btnCls === 'teams-btn' ? 'teams' : 'teal'}">
+              <h4>${icon} ${title}</h4>
+              <p>${desc}</p>
+              <div style="margin-top:8px;">${link
+                ? `<a class="action-btn ${btnCls}" href="${link}" target="_blank" rel="noopener">💬 محادثة Teams ↗</a>`
+                : fallback}</div>
+            </div>`;
+          const callBtns = `<a class="action-btn solid" href="tel:+97317623497">📞 اتصل بالمدرسة</a> <a class="action-btn solid" href="https://wa.me/97317623497" target="_blank" rel="noopener">💬 واتساب</a>`;
+          return `
+            <div class="card-title">💬 التواصل عبر Teams مع أقسام المدرسة</div>
+            <p style="font-size:0.86rem; margin-bottom:6px;">اختر القسم الذي تريد مراسلته:</p>
+            ${mk('الإرشاد الأكاديمي والمهني','👨‍🏫','المسارات، المعدل، الجامعات، البعثات والمنح، والتوجيه المهني.',buildTeamsUrl(cfg.counselorTeams),'teams-btn','')}
+            ${mk('خدمة المجتمع','🤝','الفرص التطوعية وتوثيق واعتماد ساعات خدمة المجتمع.',buildTeamsUrl(cfg.communityTeams),'teal-btn','')}
+            ${mk('الإرشاد الاجتماعي','🫶','للاستشارات الاجتماعية والنفسية والسلوكية للطلبة.',(cfg.socialTeams ? buildTeamsUrl(cfg.socialTeams) : ''),'teams-btn',callBtns)}
+            ${mk('الإشراف الإداري','📋','الغياب والتأخر والأمور الإدارية والانضباط الطلابي.',(cfg.adminTeams ? buildTeamsUrl(cfg.adminTeams) : ''),'teams-btn',callBtns)}
+            ${mk('التمكين الرقمي','💻','الحساب المدرسي ومايكروسوفت تيمز والبوابة التعليمية.',(cfg.digitalTeams ? buildTeamsUrl(cfg.digitalTeams) : ''),'teams-btn','<a class="action-btn solid" href="https://forms.cloud.microsoft/r/hgm8BN3Cfw" target="_blank" rel="noopener">📝 نموذج طلب الدعم</a> <a class="action-btn solid" href="https://t.me/altawonBot" target="_blank" rel="noopener">💬 دردشة الدعم الفني</a>')}
+            ${mk('إدارة المدرسة','🏛️','للأمور التي تحتاج مراجعة مدير المدرسة أو مساعديه.',(cfg.principalTeams ? buildTeamsUrl(cfg.principalTeams) : ''),'teams-btn',callBtns)}
+            <div class="sec-back"><button type="button" class="action-btn" onclick="handleTopic('sec_contact')">📞 قسم التواصل</button></div>
+          `;
+        }
+
+        case 'feedback':
+          return `
+            <div class="card-title">📝 الملاحظات والاقتراحات</div>
+            <div class="info-box accent">
+              <h4>رأيك يهمنا</h4>
+              <p>شاركنا ملاحظاتك واقتراحاتك لنطوّر المدرسة ونخدمك بشكل أفضل.</p>
+              <a class="action-btn solid" href="https://forms.office.com/r/AdYBW7pxdH" target="_blank" rel="noopener">✍️ أرسل ملاحظة أو اقتراحاً ↗</a>
+            </div>
+            <div class="sec-back"><button type="button" class="action-btn" onclick="handleTopic('sec_contact')">📞 قسم التواصل</button></div>
+          `;
+
         case 'school_schedule':
           return `
             <div class="card-title">⏰ الدوام وجدول الحصص</div>
@@ -3671,7 +3736,7 @@
         sec_uni: '🏛️ قسم الجامعات والبعثات',
         sec_career: '🧭 قسم المهن وسوق العمل',
         sec_school: '🏫 قسم مدرستي',
-        sec_contact: '🤝 قسم خدمة المجتمع والتواصل',
+        sec_contact: '📞 قسم التواصل',
         tracks: 'ما هي المسارات الثانوية والتخصصات المتاحة؟',
         gpa: 'أريد استخدام حاسبة المعدل الفصلي والتراكمي',
         scholarships: 'أعطني معلومات عن البعثات والمنح الدراسية ومقارنة بينهما',
@@ -3691,7 +3756,10 @@
         school_uniform: 'ما هو الزي المدرسي؟',
         school_contact: 'كيف أتواصل مع المدرسة؟',
         school_links: 'أريد الروابط المهمة للمدرسة',
-        account_help: 'نسيت كلمة المرور أو عندي مشكلة في الحساب المدرسي'
+        account_help: 'نسيت كلمة المرور أو عندي مشكلة في الحساب المدرسي',
+        wa_groups: 'أريد الانضمام إلى مجتمعات التعاون على واتساب',
+        teams_depts: 'أريد التواصل عبر Teams مع أقسام المدرسة',
+        feedback: 'أريد إرسال ملاحظة أو اقتراح'
       };
 
       if (labels[topic]) {
@@ -3702,6 +3770,7 @@
       if (reply) {
         setTimeout(() => {
           appendMessage(reply, 'bot');
+          (function () { const rows = chatContainer.querySelectorAll('.msg-row.bot'); const last = rows[rows.length - 1]; if (last) { last.style.scrollMarginTop = '10px'; last.scrollIntoView({ block: 'start' }); } })();
           if (topic === 'study_usa') {
             const lastCard = chatContainer.querySelector('.msg-row.bot:last-child .budget-calc-card');
             updateUsaBudget(lastCard);
@@ -3810,6 +3879,11 @@
       if (hasWords(/(نسيت.*(كلمه|الرقم|الباسورد|الباسوورد|باسورد|الحساب)|كلمه المرور|كلمه السر|الباسورد|الباسوورد|باسورد|password|استرجاع (الحساب|كلمه)|استرجع (حسابي|الحساب|كلمه)|استعاده (الحساب|حسابي|كلمه)|نسيت حسابي|حسابي|اسم المستخدم|تغيير كلمه|مشكله في الحساب|مشكله بالحساب|مشكله في حسابي|الحساب المدرسي|حسابي (المدرسي|مقفل|معلق)|مايكروسوفت|ما اقدر ادخل|ما استطيع الدخول|تسجيل الدخول|دخول تيمز|مشكله تيمز|مشكله في تيمز|الدعم الفني|دعم فني|تيليجرام|تلغرام|بوت الدعم)/)) {
         return getTopicResponse('account_help');
       }
+      if (hasWords(/(مدير المدرسه|من هو المدير|المدير المساعد|المديرين المساعدين|المدير المساعدون|ادارة المدرسه|مجلس الاداره)/)) { return getTopicResponse('school'); }
+      // contact channels
+      if (hasWords(/(مجتمعات التعاون|قروب|جروب|مجتمع المستوى|مجتمع واتساب|واتساب المستوى)/)) { return getTopicResponse('wa_groups'); }
+      if (hasWords(/(ملاحظات واقتراحات|ملاحظاتي|اقتراحاتي|اقدم اقتراح|ارسال اقتراح|ارسل اقتراح|صندوق الاقتراحات|شكوي|شكاوي|شكوى)/)) { return getTopicResponse('feedback'); }
+      if (hasWords(/(تيمز مع|تواصل مع (قسم|الاقسام)|اقسام المدرسه|الارشاد الاجتماعي|الاخصائي الاجتماعي|الاشراف الاداري|التمكين الرقمي|الاداره المدرسيه)/)) { return getTopicResponse('teams_depts'); }
       // school: schedule / uniform / contact / links
       if (hasWords(/(جدول الحصص|اوقات الحصص|توقيت الحصص|توقيت الدوام|وقت الدوام|مواعيد الدوام|دوام المدرسه|اوقات الدوام|بدايه الدوام|متي يبدا الدوام|متي الدوام|الدوام|الفسحه|الطابور|التاخر|تاخير|حصص اليوم)/)) {
         return getTopicResponse('school_schedule');
@@ -3820,7 +3894,7 @@
       if (hasWords(/(رقم المدرسه|هاتف المدرسه|تلفون المدرسه|واتساب المدرسه|ايميل المدرسه|بريد المدرسه|تواصل مع المدرسه|اتواصل مع المدرسه|تواصل مع الاداره|رقم الهاتف|رقم التلفون|واتساب|الوتساب|ايميل|بريد الكتروني|عنوان المدرسه|موقع المدرسه|اين المدرسه|وين المدرسه|خريطه المدرسه|مجتمعات التعاون|قروب)/)) {
         return getTopicResponse('school_contact');
       }
-      if (hasWords(/(روابط مهمه|لايحه الانضباط|لائحه الانضباط|الانضباط الطلابي|خط سير|باصات|الباص|حافلات المدرسه|التقويم الاكاديمي|دليل التقويم|اسئله شايعه|الاسئله الشائعه|ملاحظات واقتراحات|اقتراحات|شكوى|شكاوي|دعم office|دعم اوفس|البوابه التعليميه)/)) {
+      if (hasWords(/(روابط مهمه|لايحه الانضباط|لائحه الانضباط|الانضباط الطلابي|خط سير|باصات|الباص|حافلات المدرسه|التقويم الاكاديمي|دليل التقويم|اسئله شايعه|الاسئله الشائعه|دعم office|دعم اوفس|البوابه التعليميه)/)) {
         return getTopicResponse('school_links');
       }
       // school information
