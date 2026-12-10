@@ -1526,6 +1526,46 @@
       .cb-row{min-height:34px;padding:4px 10px}
       .prep-bar{padding:3px 8px}
     }
+    /* ===== Career lookup ===== */
+    .cu-row{border:1px solid #dbe6f0;border-radius:12px;background:#fff;padding:9px 11px;margin-top:7px}
+    .cu-row b{display:block;font-size:.9rem;color:#1b3a57}
+    .cu-row .cu-p{display:block;font-size:.8rem;color:#475569;line-height:1.7;margin-top:2px}
+    .cu-row .cu-c{display:block;font-size:.78rem;font-weight:800;color:#0f766e;margin-top:3px}
+    .cu-row .cu-t{display:inline-block;font-size:.7rem;font-weight:800;color:#7a5200;background:#fff7e6;border:1px solid #f0d9a4;border-radius:999px;padding:1px 8px;margin-top:4px}
+    .cu-note{font-size:.74rem;color:var(--muted);line-height:1.7;margin-top:8px}
+    .cg-title{font-size:.86rem;font-weight:800;color:var(--primary-dark);margin:12px 0 6px}
+    .cg-chips{display:flex;flex-wrap:wrap;gap:7px}
+    .cg-chip{border:1px solid #cfe0f0;background:#f6faff;color:#1d3b57;border-radius:999px;padding:7px 13px;font-size:.82rem;font-weight:800;cursor:pointer;font-family:inherit}
+    .cg-chip:hover,.cg-chip:active{background:var(--primary-light);border-color:#9fc0de}
+    .lead-in{font-size:.9rem;margin:0 0 6px;color:#1d3b57;font-weight:700}
+    .follow-up{font-size:.8rem;color:var(--muted);margin-top:10px}
+    /* ===== Desktop refinements (same top-tabs design, roomier) ===== */
+    @media (min-width:1024px){
+      html{font-size:104%}
+      body{background:linear-gradient(135deg,#dfe8f2 0,#f4f8fc 100%)}
+      .app-shell{max-width:1180px;width:96vw;height:96dvh;border-radius:22px}
+      .app-shell .nav-tabs{grid-template-columns:repeat(6,1fr);gap:8px;padding:8px 14px}
+      .app-shell .chat-container{padding:26px 40px 30px;gap:18px}
+      .app-shell .footer-area{padding:12px 40px 18px}
+      .app-shell .msg-row:not(.user){width:92%;max-width:92%}
+      .app-shell .msg-bubble{font-size:1.02rem;line-height:1.9;padding:18px 24px}
+      .app-shell .info-box{padding:14px 18px}
+      .app-shell .card-title{font-size:1.1rem}
+      .app-shell .sec-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      .app-shell .btn-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+      .app-shell .quick-row{max-width:820px;margin:0 auto}
+      .app-shell .msg-row.user .msg-bubble{padding:12px 20px;font-size:.98rem}
+      .app-shell .chat-input{font-size:1.05rem;padding:14px 18px}
+    }
+    @media (min-width:1600px){
+      html{font-size:108%}
+      .app-shell{max-width:1320px}
+    }
+    @media (min-width:768px) and (max-width:1023px){
+      .app-shell{max-width:100%;width:100%;height:100dvh;border-radius:0}
+      .app-shell .msg-row:not(.user){width:94%}
+    }
+    }
     /* ===== University programmes ===== */
     .prog-wrap{margin-top:10px;border:1px solid #cfe0f0;border-radius:14px;background:#f7fbff;overflow:hidden}
     .prog-wrap>summary{cursor:pointer;padding:11px 13px;font-weight:800;font-size:.88rem;color:var(--primary-dark);list-style:none;display:flex;justify-content:space-between;gap:8px}
@@ -1652,7 +1692,7 @@
         </div>
         <div class="brand-info">
           <h1>مرشد التعاون الذكي</h1>
-          <p>مكتب الإرشاد الأكاديمي والمهني وخدمة المجتمع • مدرسة التعاون الثانوية للبنين</p>
+          <p>مكتب الإرشاد الأكاديمي والمهني وخدمة المجتمع • مدرسة التعاون</p>
         </div>
       </div>
       <div class="header-actions">
@@ -1683,8 +1723,8 @@
         <span class="cb-icon">🏅</span>
         <div class="cb-ticker" id="cbTicker" aria-label="الإشراف والإعداد والشكر">
           <div class="cb-track" id="cbTrack">
-            <div class="cb-group"><span class="cb-item" dir="rtl"><b>الإشراف العام:</b> <span>أ. محمود عبدالحسين الإسكافي</span></span><span class="cb-sep" aria-hidden="true">✦</span><span class="cb-item" dir="rtl"><b>المتابعة:</b> <span>أ. عادل أحمد جاسم</span></span><span class="cb-sep" aria-hidden="true">✦</span><span class="cb-item" dir="rtl"><b>المديرون المساعدون:</b> <span>أ. عادل احمد جاسم • أ. وليد جاسم القلاف • أ. هاشم عبدالحميد الكوهجي</span></span><span class="cb-sep" aria-hidden="true">✦</span><span class="cb-item" dir="rtl"><b>الإعداد:</b> <span>أ. عبدالنبي آل سعيد</span></span><span class="cb-sep" aria-hidden="true">✦</span><span class="cb-item" dir="rtl"><b>شكر خاص:</b> <span>أ. محمد خليل ابراهيم• أ. السيد مجيد باقر عبدالله</span></span><span class="cb-sep" aria-hidden="true">✦</span></div>
-            <div class="cb-group" aria-hidden="true"><span class="cb-item" dir="rtl"><b>الإشراف العام:</b> <span>أ. محمود عبدالحسين الإسكافي</span></span><span class="cb-sep" aria-hidden="true">✦</span><span class="cb-item" dir="rtl"><b>المتابعة:</b> <span>أ. عادل أحمد جاسم</span></span><span class="cb-sep" aria-hidden="true">✦</span><span class="cb-item" dir="rtl"><b>المديرون المساعدون:</b> <span>أ. عادل احمد جاسم • أ. وليد جاسم القلاف • أ. هاشم عبدالحميد الكوهجي</span></span><span class="cb-sep" aria-hidden="true">✦</span><span class="cb-item" dir="rtl"><b>الإعداد:</b> <span>أ. عبدالنبي آل سعيد</span></span><span class="cb-sep" aria-hidden="true">✦</span><span class="cb-item" dir="rtl"><b>شكر خاص:</b> <span>أ. محمد خليل • أ. السيد مجيد</span></span><span class="cb-sep" aria-hidden="true">✦</span></div>
+            <div class="cb-group"><span class="cb-item" dir="rtl"><b>الإشراف العام:</b> <span>أ. محمود الإسكافي</span></span><span class="cb-sep" aria-hidden="true">✦</span><span class="cb-item" dir="rtl"><b>المتابعة:</b> <span>أ. عادل أحمد جاسم</span></span><span class="cb-sep" aria-hidden="true">✦</span><span class="cb-item" dir="rtl"><b>المديرون المساعدون:</b> <span>أ. عادل جاسم • أ. وليد القلاف • أ. هاشم الكوهجي</span></span><span class="cb-sep" aria-hidden="true">✦</span><span class="cb-item" dir="rtl"><b>الإعداد:</b> <span>أ. عبدالنبي آل سعيد</span></span><span class="cb-sep" aria-hidden="true">✦</span><span class="cb-item" dir="rtl"><b>شكر خاص:</b> <span>أ. محمد خليل • أ. السيد مجيد</span></span><span class="cb-sep" aria-hidden="true">✦</span></div>
+            <div class="cb-group" aria-hidden="true"><span class="cb-item" dir="rtl"><b>الإشراف العام:</b> <span>أ. محمود الإسكافي</span></span><span class="cb-sep" aria-hidden="true">✦</span><span class="cb-item" dir="rtl"><b>المتابعة:</b> <span>أ. عادل أحمد جاسم</span></span><span class="cb-sep" aria-hidden="true">✦</span><span class="cb-item" dir="rtl"><b>المديرون المساعدون:</b> <span>أ. عادل جاسم • أ. وليد القلاف • أ. هاشم الكوهجي</span></span><span class="cb-sep" aria-hidden="true">✦</span><span class="cb-item" dir="rtl"><b>الإعداد:</b> <span>أ. عبدالنبي آل سعيد</span></span><span class="cb-sep" aria-hidden="true">✦</span><span class="cb-item" dir="rtl"><b>شكر خاص:</b> <span>أ. محمد خليل • أ. السيد مجيد</span></span><span class="cb-sep" aria-hidden="true">✦</span></div>
           </div>
         </div>
         <button type="button" class="cb-toggle" id="cbToggle" aria-expanded="false" aria-controls="cbPanel">عرض الكل ▾</button>
@@ -2344,6 +2384,175 @@
       setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
     }
 
+
+    /* ===== Career lookup + smarter conversation ===== */
+    const CAREER_DATA = {"careers":[{"id":"nursing","ic":"🩺","t":"التمريض","al":["تمريض","ممرض","ممرضه","ممرضة","تمريضي"],"m":["nursing"],"cat":"med","g":"health","w":"المستشفيات الحكومية والخاصة والمراكز الصحية والرعاية المنزلية والمدارس والتعليم التمريضي."},{"id":"pharmacy","ic":"💊","t":"الصيدلة","al":["صيدله","صيدلة","صيدلي","صيدلاني","صيدلانيه"],"m":["pharmacy"],"cat":"med","g":"health","w":"الصيدليات المجتمعية والمستشفيات وشركات الأدوية والجهات الرقابية الصحية."},{"id":"medicine","ic":"🩺","t":"الطب البشري","al":["طب بشري","الطب البشري","طبيب","دكتور","جراح","جراحه","طب"],"m":["medicine","foundation_med"],"cat":"med","g":"health","w":"المستشفيات والمراكز الصحية والعيادات والبحث الطبي والتدريس الجامعي."},{"id":"medlab","ic":"🧪","t":"علوم المختبرات الطبية","al":["مختبرات طبيه","مختبر طبي","تحاليل","فني مختبر","مختبرات"],"m":["medlab"],"cat":"med","g":"health","w":"مختبرات المستشفيات والمراكز الصحية ومختبرات التحاليل والبحث."},{"id":"radiology","ic":"🩻","t":"تقنية الأشعة التشخيصية","al":["اشعه","أشعة","تصوير طبي","اخصائي اشعه","فني اشعه"],"m":["radiology"],"cat":"med","g":"health","w":"أقسام الأشعة في المستشفيات ومراكز التصوير الطبي (X-ray وCT وMRI)."},{"id":"physiotherapy","ic":"🦵","t":"العلاج الطبيعي","al":["علاج طبيعي","فيزيوثيرابي","تاهيل","اخصائي علاج طبيعي"],"m":["physiotherapy"],"cat":"med","g":"health","w":"المستشفيات ومراكز التأهيل والأندية الرياضية والعيادات الخاصة."},{"id":"accounting","ic":"🧾","t":"المحاسبة والتدقيق","al":["محاسبه","محاسبة","محاسب","تدقيق","مدقق"],"m":["accounting"],"cat":"biz","g":"biz","w":"الشركات والبنوك ومكاتب التدقيق والجهات الحكومية، وتفتح باب الشهادات المهنية (CPA/ACCA)."},{"id":"marketing","ic":"📣","t":"التسويق","al":["تسويق","مسوق","تسويق رقمي","علامه تجاريه","سوشيال ميديا"],"m":["marketing","digital_marketing","mgmt_marketing"],"cat":"biz","g":"biz","w":"الشركات ووكالات الإعلان والتجارة الإلكترونية والمؤسسات الحكومية والخدمية."},{"id":"business_mgmt","ic":"💼","t":"إدارة الأعمال","al":["اداره اعمال","إدارة الأعمال","ادارة الاعمال","اداري","مدير"],"m":["business_mgmt","business_admin","mgmt_marketing"],"cat":"biz","g":"biz","w":"القطاعين العام والخاص في الإدارة والعمليات والتخطيط ومتابعة المشاريع."},{"id":"banking","ic":"🏦","t":"المصارف والمالية","al":["بنوك","مصارف","بنك","ماليه","مالية","تمويل","استثمار","خدمات مصرفيه","مصرفي"],"m":["banking_finance","finance","economics_finance","islamic_finance"],"cat":"biz","g":"biz","w":"البنوك وشركات التمويل والاستثمار والتأمين والتقنية المالية."},{"id":"hrm","ic":"👥","t":"الموارد البشرية","al":["موارد بشريه","الموارد البشرية","توظيف"],"m":["hrm"],"cat":"biz","g":"biz","w":"إدارات الموارد البشرية في الشركات والجهات الحكومية ومكاتب التوظيف والتدريب."},{"id":"entrepreneurship","ic":"🚀","t":"ريادة الأعمال","al":["ريادة","ريادة الأعمال","مشاريع ناشئه","مشروعي الخاص"],"m":["entrepreneurship"],"cat":"biz","g":"biz","w":"تأسيس مشروعك الخاص أو العمل في الشركات الناشئة وحاضنات الأعمال."},{"id":"logistics","ic":"🚢","t":"اللوجستيات وسلاسل الإمداد","al":["لوجستيات","لوجستي","شحن","موانئ","سلاسل امداد","مخازن"],"m":["logistics"],"cat":"biz","g":"biz","w":"الموانئ والمطار وشركات الشحن والتخليص والمستودعات والتجارة الإلكترونية."},{"id":"economics","ic":"🌐","t":"الاقتصاد والأعمال الدولية","al":["اقتصاد","اعمال دوليه","تجاره دوليه","تجارة دولية"],"m":["intl_business","economics_finance"],"cat":"biz","g":"biz","w":"الوزارات والبنوك والشركات متعددة الجنسيات ومراكز الأبحاث الاقتصادية."},{"id":"mech","ic":"⚙️","t":"الهندسة الميكانيكية","al":["هندسه ميكانيكيه","هندسة ميكانيكية","ميكانيكا","ميكانيكي"],"m":["mech_eng"],"cat":"eng","g":"eng","w":"المصانع والطاقة والنفط والغاز والطيران والتبريد وصيانة المرافق."},{"id":"elec","ic":"⚡","t":"الهندسة الكهربائية","al":["هندسه كهربائيه","هندسة كهربائية","كهرباء","كهربائي"],"m":["elec_eng","electromechanical"],"cat":"eng","g":"eng","w":"هيئة الكهرباء والماء وشركات الطاقة والمباني والمصانع."},{"id":"civil","ic":"🏗️","t":"الهندسة المدنية","al":["هندسه مدنيه","هندسة مدنية","مدني","انشاءات"],"m":["civil_eng"],"cat":"eng","g":"eng","w":"شركات المقاولات والاستشارات الهندسية والبلديات ومشاريع البنية التحتية."},{"id":"chem","ic":"🧪","t":"الهندسة الكيميائية","al":["هندسه كيميائيه","هندسة كيميائية","كيميائي"],"m":["chem_eng","chem_process_eng"],"cat":"eng","g":"eng","w":"المصافي والبتروكيماويات والألمنيوم والصناعات الغذائية والدوائية."},{"id":"industrial","ic":"🏭","t":"الهندسة الصناعية","al":["هندسه صناعيه","هندسة صناعية","تحسين العمليات"],"m":["industrial_eng","ind_eng_tech"],"cat":"eng","g":"eng","w":"المصانع وخطوط الإنتاج وشركات الخدمات والمستشفيات في تحسين الكفاءة والجودة."},{"id":"architecture","ic":"🏛️","t":"العمارة (الهندسة المعمارية)","al":["عماره","عمارة","معماري","هندسه معماريه","مهندس معماري"],"m":["architecture","architectural_eng"],"cat":"eng","g":"eng","w":"المكاتب الاستشارية الهندسية والمقاولات والبلديات وشركات التطوير العقاري."},{"id":"interior","ic":"🛋️","t":"التصميم الداخلي","al":["تصميم داخلي","ديكور","عماره داخليه","مصمم داخلي"],"m":["interior_design"],"cat":"media","g":"eng","w":"شركات التصميم والديكور والتطوير العقاري والفنادق والمعارض."},{"id":"electronics","ic":"📡","t":"هندسة الإلكترونيات والاتصالات","al":["الكترونيات","إلكترونيات","اتصالات","هندسه اتصالات"],"m":["electronics_comm","comm_networks","eng_tech_electronics"],"cat":"eng","g":"eng","w":"شركات الاتصالات والأنظمة المدمجة والصناعة والأجهزة الذكية."},{"id":"renewable","ic":"🔆","t":"الطاقة المتجددة","al":["طاقه متجدده","طاقة متجددة","طاقه شمسيه","طاقه نظيفه"],"m":["renewable_energy"],"cat":"eng","g":"eng","w":"شركات الطاقة الشمسية والاستدامة والجهات الحكومية المعنية بالطاقة."},{"id":"control","ic":"🎛️","t":"القياس والتحكم الآلي","al":["تحكم الي","اتمته","أتمتة","قياس وتحكم"],"m":["process_control","ind_instrumentation"],"cat":"eng","g":"eng","w":"المصانع والمصافي ومحطات الطاقة والمياه."},{"id":"programming","ic":"💻","t":"البرمجة وعلوم الحاسوب","al":["برمجه","برمجة","مبرمج","علوم حاسوب","علوم الحاسوب","حاسب الي","كمبيوتر","هندسه برمجيات","تطوير تطبيقات"],"m":["cs","software_eng","ict_programming","it"],"cat":"eng","g":"it","w":"شركات التقنية والبنوك والجهات الحكومية والعمل الحر وتطوير التطبيقات."},{"id":"cyber","ic":"🛡️","t":"الأمن السيبراني","al":["امن سيبراني","الأمن السيبراني","سيبراني","امن معلومات"],"m":["cybersecurity","cyber_ops"],"cat":"eng","g":"it","w":"البنوك والجهات الحكومية وشركات الاتصالات ومراكز العمليات الأمنية."},{"id":"network","ic":"🌐","t":"هندسة الشبكات","al":["شبكات","هندسه شبكات","هندسة الشبكات"],"m":["network_eng","ict_networking","mobile_network_eng"],"cat":"eng","g":"it","w":"شركات الاتصالات ومراكز البيانات والمؤسسات الكبيرة."},{"id":"compeng","ic":"🖥️","t":"هندسة الحاسوب","al":["هندسه حاسوب","هندسة الحاسوب","هندسه كمبيوتر"],"m":["comp_eng"],"cat":"eng","g":"it","w":"تصميم الأنظمة المدمجة والأجهزة الذكية وشركات التقنية."},{"id":"infosys","ic":"🗂️","t":"نظم المعلومات","al":["نظم معلومات","نظم المعلومات","تحليل نظم"],"m":["info_systems","ict_infosys"],"cat":"biz","g":"it","w":"الشركات والبنوك والجهات الحكومية في تحليل وإدارة الأنظمة."},{"id":"data","ic":"🤖","t":"علم البيانات والذكاء الاصطناعي","al":["ذكاء اصطناعي","الذكاء الاصطناعي","علم بيانات","تحليل بيانات","تعلم الي","احصاء","إحصاء"],"m":["data_science_ai","stats_ds","business_analytics"],"cat":"eng","g":"it","w":"البنوك والصحة والتسويق وشركات التقنية والجهات الحكومية."},{"id":"law","ic":"⚖️","t":"القانون","al":["قانون","القانون","حقوق","محامي","محاماه","قاضي","قضاء"],"m":["law"],"cat":"law","g":"media","w":"المحاماة والنيابة والقضاء والإدارات القانونية في الشركات والجهات الحكومية."},{"id":"mass_comm","ic":"🎙️","t":"الإعلام والاتصال","al":["اعلام","إعلام","صحافه","صحافة","علاقات عامه","اعلامي"],"m":["mass_comm","web_media"],"cat":"media","g":"media","w":"القنوات والصحف والإذاعة والعلاقات العامة والمحتوى الرقمي."},{"id":"graphic","ic":"🎨","t":"التصميم الجرافيكي والفنون","al":["جرافيك","تصميم جرافيكي","فنون","رسم","مصمم","تصميم بصري"],"m":["graphic_design","arts_design","visual_design","multimedia_design"],"cat":"media","g":"media","w":"وكالات الإعلان والإنتاج الرقمي والعمل الحر والمؤسسات الثقافية."},{"id":"film","ic":"🎬","t":"الأفلام والرسوم المتحركة","al":["افلام","أفلام","انيميشن","رسوم متحركه","مونتاج","اخراج"],"m":["film_animation","multimedia_design"],"cat":"media","g":"media","w":"شركات الإنتاج والألعاب والإعلان والمحتوى الرقمي."},{"id":"arabic","ic":"📜","t":"اللغة العربية وآدابها","al":["لغه عربيه","لغة عربية","ادب عربي","معلم عربي"],"m":["arabic_lit"],"cat":null,"g":"edu","w":"التعليم والإعلام والتحرير والترجمة والمؤسسات الثقافية."},{"id":"english","ic":"🌍","t":"اللغة الإنجليزية والترجمة","al":["لغه انجليزيه","لغة إنجليزية","ترجمه","ترجمة","مترجم"],"m":["english_lit"],"cat":null,"g":"edu","w":"التعليم والترجمة والإعلام والشركات الدولية والسياحة."},{"id":"history","ic":"🏺","t":"التاريخ","al":["تاريخ","مؤرخ","اثار"],"m":["history"],"cat":null,"g":"edu","w":"التعليم والمتاحف والأرشيف والبحث والعمل الثقافي."},{"id":"islamic","ic":"🕌","t":"الدراسات الإسلامية","al":["دراسات اسلاميه","دراسات إسلامية","شريعه","داعيه","فقه"],"m":["islamic_studies"],"cat":null,"g":"edu","w":"التعليم والإفتاء والأوقاف والمؤسسات الدينية والإعلام الديني."},{"id":"math","ic":"➗","t":"الرياضيات","al":["رياضيات","رياضي"],"m":["math"],"cat":null,"g":"edu","w":"التعليم والبحث وقطاعات البنوك والتقنية والتحليل."},{"id":"actuarial","ic":"📈","t":"العلوم الإكتوارية","al":["اكتواري","إكتواري","تامين","تأمين"],"m":["actuarial"],"cat":null,"g":"edu","w":"شركات التأمين والتقاعد والاستشارات المالية."},{"id":"physics","ic":"⚛️","t":"الفيزياء","al":["فيزياء","فيزيائي"],"m":["physics"],"cat":null,"g":"edu","w":"التعليم والبحث والصناعة والطاقة والتقنية."},{"id":"chemistry","ic":"🧫","t":"الكيمياء","al":["كيمياء","كيميائي مختبر"],"m":["chemistry"],"cat":null,"g":"edu","w":"المختبرات والصناعات الدوائية والبتروكيماوية والبحث والتعليم."},{"id":"biology","ic":"🧬","t":"علم الأحياء","al":["احياء","أحياء","بيولوجي","علم الاحياء"],"m":["biology"],"cat":null,"g":"edu","w":"المختبرات والبحث والتقنية الحيوية والبيئة والتعليم."},{"id":"pe","ic":"🏅","t":"التربية البدنية والرياضة","al":["تربيه بدنيه","تربية بدنية","رياضه","مدرب","مدرب رياضي"],"m":["phys_ed"],"cat":null,"g":"edu","w":"المدارس والأندية والاتحادات الرياضية ومراكز اللياقة."}],"groups":[["health","🏥 الصحة والطب"],["biz","💼 الأعمال والمال"],["eng","⚙️ الهندسة"],["it","💻 التقنية والبيانات"],["media","🎨 القانون والإعلام والتصميم"],["edu","📖 العلوم واللغات والتعليم"]],"groupAliases":{"health":["مجال صحي","مجال طبي","صحي","طبي","صحه","الصحه","المجال الصحي"],"eng":["هندسه","مهندس","الهندسه"],"biz":["اعمال","تجاره","مال"],"it":["تقنيه","تقنية المعلومات","تكنولوجيا","حاسوب","حاسب","معلوماتيه"],"media":["تصميم","فن","قانوني"],"edu":["علوم","تعليم","معلم","لغات"]},"topics":[{"k":"tracks","t":"المسارات الثانوية","w":["مسار","مسارات","علمي","تجاري","ادبي","اختيار المسار","تخصص ثانوي","مسارات ثانويه"]},{"k":"gpa","t":"خطة المذاكرة وجدول التنظيم","w":["معدل","مذاكره","جدول المذاكره","تنظيم الوقت","تحصيل","درجات","حاسبه المعدل","امتحانات","اختبارات نهايه","جدول دراسي"]},{"k":"scholarships","t":"البعثات والمنح الدراسية","w":["بعثه","بعثات","منحه","منح","ابتعاث","منح دراسيه","بعثه وطنيه"]},{"k":"embassies","t":"منح السفارات","w":["سفاره","سفارات","منح السفارات"]},{"k":"gov_unis","t":"جامعة البحرين وبوليتكنيك","w":["جامعه البحرين","بوليتكنيك","جامعات حكوميه","uob","جامعه حكوميه"]},{"k":"private_unis","t":"الجامعات الخاصة وتكاليفها","w":["جامعات خاصه","جامعه خاصه","تكاليف الجامعات","رسوم الجامعات","اقساط","تكلفه الجامعه"]},{"k":"study_abroad","t":"ضوابط الدراسة بالخارج","w":["دراسه بالخارج","دراسة بالخارج","خارج البحرين","معادله الشهاده","سفر للدراسه"]},{"k":"study_usa","t":"الدراسة في أمريكا","w":["امريكا","أمريكا","دراسه في امريكا","فيزا دراسه","sat","toefl"]},{"k":"career_world","t":"عالم المهن والميول","w":["عالم المهن","مهن","وظايف","وظائف","مستقبل مهني","وظيفه"]},{"k":"quiz","t":"اختبار الميول السريع","w":["ميولي","اختبار الميول","مقياس","اكتشف ميولي","ميول"]},{"k":"brochure","t":"نشرة سوق العمل والتخصصات","w":["سوق العمل","نشره","رواتب","تخصصات مطلوبه","بوصله","اكثر طلب"]},{"k":"community","t":"خدمة المجتمع","w":["خدمه المجتمع","تطوع","ساعات تطوع","ساعات خدمه","خدمه مجتمعيه"]},{"k":"teams_contact","t":"مراسلة المرشد عبر Teams","w":["تيمز","teams","اكلم المرشد","ابي المرشد","مرشد","المرشد"]},{"k":"credits","t":"الإشراف والإعداد والشكر","w":["من صمم","من اعد","من سوى","الشكر","المشرف","المعد"]}]};
+    const UNI_COST = {
+      uob: 'حوالي 8 د.ب للساعة المعتمدة للبحرينيين (رسوم مدعومة، وللمتفوقين إعفاءات وفق الضوابط)',
+      polytechnic: 'حوالي 120 د.ب للفصل الدراسي للبكالوريوس للبحرينيين (رسوم مدعومة، وتتوفر خيارات دعم ومنح)'
+    };
+    const UNI_NAMES = { uob: 'جامعة البحرين', polytechnic: 'بوليتكنيك البحرين' };
+    const CAREER_ACC = { all: 'جميع المسارات', sci: 'المسار العلمي', scic: 'العلمي والتجاري' };
+
+    function careerNorm(list) { return list.map(a => normAr(a)); }
+    CAREER_DATA.careers.forEach(c => { c.nal = careerNorm(c.al); });
+    function careerById(id) { return CAREER_DATA.careers.find(c => c.id === id); }
+    function leadIn(text) { return `<p class="lead-in">${pick(['أبشر!', 'أكيد!', 'تمام يا بطل،', 'حاضر،', 'ممتاز،'])} ${text}</p>`; }
+
+    function findCareers(raw) {
+      const n = normAr(raw);
+      if (!n || n.length < 2) return [];
+      const tokens = n.split(' ').map(t => t.replace(/^(ال|لل|وال|بال)/, ''));
+      const hits = [];
+      CAREER_DATA.careers.forEach(c => {
+        let best = 0;
+        c.nal.forEach(a => {
+          const aa = a.replace(/^ال/, '');
+          let ok = false, sc = aa.length;
+          const multi = aa.indexOf(' ') !== -1;
+          if (aa.length <= 3) { ok = tokens.indexOf(aa) !== -1 || n === a; }
+          else if (multi) { ok = n.indexOf(aa) !== -1; }
+          else {
+            ok = n.indexOf(aa) !== -1;
+            if (!ok) { const t = tokens.find(t => t.length >= 4 && (aa.indexOf(t) === 0 || t.indexOf(aa) === 0)); if (t) { ok = true; sc = Math.min(sc, t.length); } }
+          }
+          if (ok) best = Math.max(best, sc);
+        });
+        if (best) hits.push({ c: c, score: best });
+      });
+      hits.sort((a, b) => b.score - a.score);
+      // keep only the strongest tier to avoid noise (e.g. "هندسة مدنية" should not also match general words)
+      if (hits.length > 1 && hits[0].score >= 6) { const top = hits[0].score; return hits.filter(h => h.score >= top - 2).map(h => h.c); }
+      return hits.map(h => h.c);
+    }
+    function findGroupFromWords(raw) {
+      const n = normAr(raw), tokens = n.split(' ').map(t => t.replace(/^(ال|لل)/, ''));
+      for (const g of CAREER_DATA.groups) {
+        const als = CAREER_DATA.groupAliases[g[0]] || [];
+        if (als.some(a => { const aa = normAr(a).replace(/^ال/, ''); return aa.length <= 3 ? tokens.indexOf(aa) !== -1 : (n.indexOf(aa) !== -1 || tokens.indexOf(aa) !== -1); })) return g;
+      }
+      return null;
+    }
+    function careerChips(ids) {
+      return `<div class="cg-chips">${ids.map(c => `<button type="button" class="cg-chip" onclick="handleTopic('career:${c.id}')">${c.ic} ${c.t}</button>`).join('')}</div>`;
+    }
+    function careerSearchHtml() {
+      const groups = CAREER_DATA.groups.map(g => `<div class="cg-title">${g[1]}</div>${careerChips(CAREER_DATA.careers.filter(c => c.g === g[0]))}`).join('');
+      return `<div class="card-title">🔎 ابحث عن مهنة أو تخصص</div>
+        <div class="info-box teal"><h4>اكتب اسم المهنة أو التخصص</h4>
+          <p>اكتب في الأسفل مثلاً: <strong>تمريض</strong> أو <strong>هندسة مدنية</strong> أو <strong>قانون</strong> أو <strong>برمجة</strong>، وأعطيك مقدمة عنها والجامعات اللي تدرّسها وتكلفتها. أو اختر من القائمة:</p></div>
+        ${groups}`;
+    }
+    function careerUniMatches(c) {
+      const out = {};
+      Object.keys(UNI_DATA.progs).forEach(k => {
+        UNI_DATA.progs[k].colleges.forEach(col => col.p.forEach(p => {
+          if (c.m.indexOf(p[2]) !== -1) { (out[k] = out[k] || []).push({ ar: p[0], col: col.n, acc: p[5] }); }
+        }));
+      });
+      return out;
+    }
+    function uniCostText(k) {
+      if (UNI_COST[k]) return UNI_COST[k];
+      const u = PRIVATE_UNIVERSITIES.find(x => uniKeyFromName(x.name) === k);
+      return u ? u.cost : '';
+    }
+    function uniDisplayName(k) {
+      if (UNI_NAMES[k]) return UNI_NAMES[k];
+      const u = PRIVATE_UNIVERSITIES.find(x => uniKeyFromName(x.name) === k);
+      return u ? u.name : k;
+    }
+    function careerHtml(id) {
+      const c = careerById(id); if (!c) return null;
+      const intro = UNI_DATA.intros[c.m[0]] || '';
+      const matches = careerUniMatches(c);
+      const keys = Object.keys(matches);
+      const order = ['uob', 'polytechnic', 'aubh', 'ahlia', 'asu', 'rcsi'];
+      keys.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+      let accLine = '';
+      if (matches.uob) { const a = matches.uob.find(x => x.acc); if (a) accLine = `<p style="margin-top:6px;"><strong>🎓 المسار المقبول في جامعة البحرين:</strong> ${CAREER_ACC[a.acc]}</p>`; }
+      const rows = keys.map(k => {
+        const progs = Array.from(new Set(matches[k].map(x => x.ar)));
+        const first = matches[k][0];
+        return `<div class="cu-row"><b>${uniDisplayName(k)}</b>
+          <span class="cu-p">${progs.map(uniEsc).join(' • ')}${first.col ? ` — <em>${uniEsc(first.col)}</em>` : ''}</span>
+          <span class="cu-c">💰 ${uniEsc(uniCostText(k))}</span></div>`;
+      }).join('');
+      const pend = c.cat ? PRIVATE_UNIVERSITIES.filter(u => u.cats.indexOf(c.cat) !== -1 && !UNI_DATA.progs[uniKeyFromName(u.name)]) : [];
+      const pendRows = pend.map(u => `<div class="cu-row"><b>${uniEsc(u.name)}</b><span class="cu-p">تعمل في: ${uniEsc(u.labels.join('، '))}</span><span class="cu-c">💰 ${uniEsc(u.cost)}</span><a class="uni-link" href="${u.url}" target="_blank" rel="noopener">تأكد من طرح التخصص من الموقع الرسمي ↗</a></div>`).join('');
+      return `${leadIn('هذي معلومات عن <strong>' + c.t + '</strong>:')}
+        <div class="card-title">${c.ic} ${c.t}</div>
+        <div class="info-box teal"><h4>📖 نبذة عن المهنة والتخصص</h4><p>${uniEsc(intro)}</p><p style="margin-top:6px;"><strong>🏢 أين تعمل؟</strong> ${uniEsc(c.w)}</p>${accLine}</div>
+        <div class="info-box"><h4>🏛️ الجامعات التي تدرّس التخصص (موثّقة)</h4>
+          ${rows || '<p>لم أوثّق بعد برنامجاً بهذا الاسم في الجامعات المدرجة، راجع قائمة الجامعات أو اسأل المرشد.</p>'}
+        </div>
+        ${pendRows ? `<div class="info-box accent"><h4>🔎 جامعات أخرى تعمل في المجال (للتأكد من البرنامج)</h4>${pendRows}</div>` : ''}
+        <p class="cu-note">💡 التكاليف المعروضة تقديرية بحسب بيانات البوت، وتتغير كل سنة وتختلف حسب البرنامج وعدد الساعات؛ تأكد منها من الجامعة قبل التقديم. وتفاصيل كل برنامج تجدها في قسم «الجامعات».</p>
+        <div class="btn-grid" style="margin-top:8px;">
+          <button class="action-btn" onclick="handleTopic('career_search')">🔎 مهنة أخرى</button>
+          <button class="action-btn" onclick="handleTopic('private_unis')">🎓 الجامعات الخاصة وتكاليفها</button>
+          <button class="action-btn" onclick="handleTopic('gov_unis')">🏛️ جامعة البحرين وبوليتكنيك</button>
+          <button class="action-btn teams-btn" onclick="handleTopic('teams_contact')">💬 اسأل المرشد</button>
+        </div>`;
+    }
+    function careerReply(raw) {
+      const hits = findCareers(raw);
+      if (hits.length) setActiveTab('career_search');
+      if (hits.length === 1) return careerHtml(hits[0].id);
+      if (hits.length > 1) {
+        return `${leadIn('لقيت أكثر من تخصص قريب من كلامك، <strong>تقصد أي واحد؟</strong>')}${careerChips(hits.slice(0, 8))}`;
+      }
+      const g = findGroupFromWords(raw);
+      if (g) {
+        return `${leadIn('مجال حلو! اختر التخصص اللي يهمك في <strong>' + g[1].replace(/^\S+\s/, '') + '</strong>:')}${careerChips(CAREER_DATA.careers.filter(c => c.g === g[0]))}`;
+      }
+      return null;
+    }
+    function topicIndexReply(raw) {
+      const n = normAr(raw); if (n.length < 2) return null;
+      const scored = [];
+      CAREER_DATA.topics.forEach(t => {
+        let sc = 0;
+        t.w.forEach(w => { const ww = normAr(w); if (ww && n.indexOf(ww) !== -1) sc = Math.max(sc, ww.length); });
+        if (sc) scored.push({ t: t, sc: sc });
+      });
+      if (!scored.length) return null;
+      scored.sort((a, b) => b.sc - a.sc);
+      const top = scored.filter(x => x.sc >= scored[0].sc - 1).slice(0, 4);
+      const secName = (k) => { const id = sectionOfTopic(k); const sec = SECTIONS.find(x => x.id === id); return sec ? sec.t : ''; };
+      if (top.length === 1) {
+        const t = top[0].t, body = getTopicResponse(t.k);
+        setActiveTab(t.k);
+        const where = secName(t.k);
+        return leadIn(`لقيت لك <strong>${t.t}</strong>${where ? '، وتلقاه دايماً في قسم «' + where + '»' : ''} 👇`) + body;
+      }
+      return `${leadIn('كلامك يخصّ أكثر من موضوع، <strong>تقصد أي واحد؟</strong>')}<div class="btn-grid">${top.map(x => `<button class="action-btn" onclick="handleTopic('${x.t.k}')">${x.t.t}</button>`).join('')}</div>`;
+    }
+    function askCounselor(q) {
+      const cfg = getConfig();
+      let url = buildTeamsUrl(cfg.counselorTeams);
+      if (url.indexOf('/l/chat/0/0?users=') !== -1) { url += '&message=' + encodeURIComponent('سؤال من مرشد التعاون الذكي: ' + q); }
+      try { if (navigator.clipboard) navigator.clipboard.writeText(q); } catch (e) {}
+      window.open(url, '_blank', 'noopener');
+    }
+    function unknownReply(raw) {
+      const sugg = [
+        ['career_search', '🔎 أبحث لك عن مهنة أو تخصص'], ['tracks', '📚 المسارات الثانوية'], ['scholarships', '🏅 البعثات والمنح'],
+        ['private_unis', '🎓 الجامعات الخاصة وتكاليفها'], ['school', '🏫 معلومات عن المدرسة'], ['account_help', '🔐 كلمة المرور والحساب']
+      ];
+      return `<p class="lead-in">والله ما لقيت عندي إجابة جاهزة عن «${escapeHtml(raw)}» الحين 😅</p>
+        <p>بس لا تشيل هم! أنا أتطوّر باستمرار، وبنضيف مثل هذه الاستفسارات في التحديثات القادمة عشان يشمل البوت جميع أسئلتكم. وفي نفس الوقت تقدر:</p>
+        <ul class="clean-list">
+          <li>تجرّب تكتب سؤالك بكلمات ثانية (مثلاً اسم المهنة أو الموضوع فقط).</li>
+          <li>تختار من المواضيع القريبة:</li>
+        </ul>
+        <div class="btn-grid">${sugg.map(x => `<button class="action-btn" onclick="handleTopic('${x[0]}')">${x[1]}</button>`).join('')}</div>
+        <div class="btn-grid" style="margin-top:8px;">
+          <button class="action-btn teams-btn" data-q="${escapeHtml(raw)}" onclick="askCounselor(this.dataset.q)">📩 أرسل سؤالي للمرشد عبر Teams</button>
+        </div>
+        <p class="follow-up">شلون أقدر أساعدك أكثر؟ 😊</p>`;
+    }
+
     /* ===== Sections / navigation ===== */
     const SECTIONS = [
       { id:'study', cls:'c-study', ic:'🎓', t:'الدراسة والمعدل', d:'المسارات الثانوية وخطة رفع المعدل',
@@ -2360,6 +2569,7 @@
           {k:'study_usa', ic:'🇺🇸', t:'الدراسة في أمريكا', d:'الخطوات والميزانية'} ] },
       { id:'career', cls:'c-career', ic:'🧭', t:'المهن وسوق العمل', d:'ميولي ومهنتي والتخصصات المطلوبة',
         items:[
+          {k:'career_search', ic:'🔎', t:'ابحث عن مهنة أو تخصص', d:'مقدمة وجامعات وتكلفة (تمريض، هندسة، قانون…)'},
           {k:'career_world', ic:'🧭', t:'عالم المهن والميول', d:'اكتشف ما يناسبك'},
           {k:'quiz', ic:'📝', t:'اختبار الميول السريع', d:'أسئلة قصيرة تعطيك اتجاهاً'},
           {k:'brochure', ic:'📄', t:'نشرة سوق العمل والتخصصات', d:'التخصصات المطلوبة وفرصها'} ] },
@@ -2390,6 +2600,7 @@
     function sectionOfTopic(topic) {
       if (topic === 'home') return 'home';
       if (topic.indexOf('sec_') === 0) return topic.slice(4);
+      if (topic.indexOf('career:') === 0) return 'career';
       for (const sec of SECTIONS) { if (sec.items.some(i => i.k === topic)) return sec.id; }
       return null;
     }
@@ -2446,6 +2657,7 @@
           <ul class="clean-list">
             <li><strong>⬆️ في أعلى الشاشة:</strong> أقسام جاهزة (الدراسة، الجامعات، المهن، مدرستي، التواصل). اضغط أي قسم لتظهر لك محاوره ومعلوماته المفيدة.</li>
             <li><strong>⬇️ في أسفل الشاشة:</strong> اختصارات سريعة للأقسام والمسارات والبعثات وكلمة المرور.</li>
+            <li><strong>🔎 اكتب اسم مهنة أو تخصص</strong> (مثل: تمريض، هندسة مدنية، قانون، برمجة) وأعطيك مقدمة عنه والجامعات التي تدرّسه وتكلفته.</li>
             <li><strong>✍️ أو اكتب سؤالك مباشرة</strong> كأنك تسأل مرشدك، وسأجيبك بأبسط شكل.</li>
           </ul>
         </div>
@@ -3152,6 +3364,8 @@
 
     function getTopicResponse(topic) {
       if (topic === 'home') return homeHtml();
+      if (topic === 'career_search') return careerSearchHtml();
+      if (topic.indexOf('career:') === 0) return careerHtml(topic.slice(7));
       if (topic.indexOf('sec_') === 0) return sectionHtml(topic.slice(4));
       const cfg = getConfig();
 
@@ -4061,6 +4275,8 @@
         feedback: 'أريد إرسال ملاحظة أو اقتراح'
       };
 
+      if (topic.indexOf('career:') === 0) { const cc = careerById(topic.slice(7)); if (cc) labels[topic] = '🔎 ' + cc.t; }
+      labels.career_search = '🔎 أبي أبحث عن مهنة أو تخصص';
       if (labels[topic]) {
         appendMessage(labels[topic], 'user');
       }
@@ -4092,6 +4308,8 @@
       setTimeout(() => {
         const reply = routeFreeText(text);
         appendMessage(reply, 'bot');
+        (function () { const rows = chatContainer.querySelectorAll('.msg-row.bot'); const last = rows[rows.length - 1]; if (last) { last.style.scrollMarginTop = '10px'; last.scrollIntoView({ block: 'start' }); } })();
+        if (chatContainer.querySelector('.msg-row.bot:last-child .tt-card')) initTimetables();
         const lastPlanner = chatContainer.querySelector('.msg-row.bot:last-child .planner-calc-card');
         if (lastPlanner) updateStudyPlanner(lastPlanner);
         const lastBudget = chatContainer.querySelector('.msg-row.bot:last-child .budget-calc-card');
@@ -4121,9 +4339,14 @@
     }
 
     function quickButtons() {
-      return `<div class="btn-grid" style="margin-top:8px;">
-        <button class="action-btn" onclick="handleTopic('home')">🗂️ تصفّح الأقسام</button>
-        <button class="action-btn teams-btn" onclick="handleTopic('teams_contact')">💬 تواصل معي عبر Teams</button>
+      return `<p class="lead-in" style="margin-top:8px;">شلون أقدر أساعدك؟ اختر من هنا، أو اكتب سؤالك مباشرة 👇</p>
+      <div class="btn-grid" style="margin-top:4px;">
+        <button class="action-btn" onclick="handleTopic('career_search')">🔎 أبحث عن مهنة أو تخصص</button>
+        <button class="action-btn" onclick="handleTopic('tracks')">📚 المسارات الثانوية</button>
+        <button class="action-btn" onclick="handleTopic('scholarships')">🏅 البعثات والمنح</button>
+        <button class="action-btn" onclick="handleTopic('private_unis')">🎓 الجامعات وتكاليفها</button>
+        <button class="action-btn" onclick="handleTopic('home')">🗂️ تصفّح كل الأقسام</button>
+        <button class="action-btn teams-btn" onclick="handleTopic('teams_contact')">💬 كلّم المرشد عبر Teams</button>
       </div>`;
     }
 
@@ -4216,6 +4439,10 @@
     function routeFreeText(raw) {
       const talk = smallTalkReply(raw);
       if (talk) return talk;
+      const cr = careerReply(raw);
+      if (cr) return cr;
+      const ti = topicIndexReply(raw);
+      if (ti) return ti;
       const q = raw.toLowerCase();
       const intro = buildHumanIntro(raw);
 
@@ -4268,19 +4495,7 @@
         return intro + getTopicResponse('community');
       }
 
-      return `
-        <p>أبشر، سمعتك وأنت تسأل عن: <strong>«${escapeHtml(raw)}»</strong>.</p>
-        <p style="margin-top:5px;">حتى أعطيك إجابة دقيقة ومناسبة لحالتك، تحب نرتبها من خلال أي نقطة من هذه المحاور، أو تحب تكلمني مباشرة عبر Teams؟</p>
-        <div class="btn-grid">
-          <button class="action-btn" onclick="handleTopic('tracks')">📚 المسارات الثانوية</button>
-          <button class="action-btn" onclick="handleTopic('gpa')">📈 خطة المذاكرة والمعدل</button>
-          <button class="action-btn" onclick="handleTopic('scholarships')">🏅 البعثات والمنح الدراسية</button>
-          <button class="action-btn" onclick="handleTopic('embassies')">🌐 منح السفارات</button>
-          <button class="action-btn" onclick="handleTopic('private_unis')">🎓 الجامعات الخاصة وتكاليفها</button>
-          <button class="action-btn" onclick="handleTopic('study_usa')">🇺🇸 الدراسة في أمريكا</button>
-          <button class="action-btn teams-btn" onclick="handleTopic('teams_contact')">💬 محادثة مباشرة مع المرشد</button>
-        </div>
-      `;
+      return unknownReply(raw);
     }
 
     /* Modals & Settings */
