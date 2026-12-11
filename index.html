@@ -1679,6 +1679,111 @@
     .credits-strip button{color:#7a5200}
     @media(max-width:480px){.header p{font-size:.68rem}.cb-item{font-size:.72rem}.cb-track{animation-duration:34s}}
     @media(prefers-reduced-motion:reduce){.cb-track{animation:none}.cb-ticker{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.cb-group[aria-hidden]{display:none}}
+  
+    /* ===== Round / glossy icon buttons (header, top tabs, bottom shortcuts) ===== */
+    /* Header icons */
+    .header-actions{gap:9px}
+    .icon-btn{
+      position:relative;width:42px;height:42px;padding:0;border-radius:50%;
+      justify-content:center;gap:0;font-size:1.1rem;line-height:1;
+      background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.38),rgba(255,255,255,.10) 70%);
+      border:1.5px solid rgba(255,255,255,.45);
+      box-shadow:0 4px 10px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.35);
+    }
+    .icon-btn span:nth-child(2){display:none !important}
+    .icon-btn:hover,.icon-btn:active{transform:translateY(-2px) scale(1.06);background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.5),rgba(255,255,255,.16) 70%)}
+    .icon-btn.fs-btn{font-size:.95rem;font-weight:800;letter-spacing:0}
+    .icon-btn.visitor-badge{
+      background:radial-gradient(circle at 30% 25%,rgba(110,231,183,.55),rgba(16,185,129,.25) 70%);
+      border-color:rgba(110,231,183,.7);
+    }
+    .icon-btn.visitor-badge span:nth-child(2){
+      display:flex !important;position:absolute;top:-5px;left:-5px;min-width:20px;height:20px;padding:0 5px;
+      align-items:center;justify-content:center;border-radius:999px;
+      background:var(--gold);color:#3b2a05;font-size:.66rem;font-weight:800;
+      border:2px solid #0b4a7d;box-shadow:0 2px 5px rgba(0,0,0,.3)
+    }
+    @media(max-width:560px){
+      .header-actions{gap:6px}
+      .icon-btn{width:36px;height:36px;font-size:.95rem;padding:0}
+      .icon-btn.fs-btn{font-size:.82rem}
+      .icon-btn.visitor-badge span:nth-child(2){min-width:17px;height:17px;font-size:.58rem;top:-4px;left:-4px}
+    }
+
+    /* Top tabs: circular bubbles with label below */
+    .nav-tabs{padding:8px 6px 7px;gap:2px;align-items:start}
+    .nav-tab{min-height:0;gap:4px;padding:2px 0;border:none;border-radius:14px;background:transparent;box-shadow:none}
+    .nav-tab:hover{background:transparent}
+    .nav-tab .nt-ic{
+      width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;
+      background:radial-gradient(circle at 30% 25%,#ffffff,var(--tab-c,#e6f0fa) 75%);
+      border:2px solid #fff;box-shadow:0 0 0 1.5px var(--tab-b,#c9dcee),0 4px 10px rgba(11,74,125,.16);
+      transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+    }
+    .nav-tab .nt-tx{font-size:.7rem;color:#41566b}
+    .nav-tab:hover .nt-ic{transform:translateY(-2px)}
+    .nav-tab:active .nt-ic{transform:scale(.94)}
+    .nav-tab.active{background:transparent;border:none;box-shadow:none;color:var(--primary-dark)}
+    .nav-tab.active .nt-ic{
+      background:linear-gradient(145deg,#1a6fb0,var(--primary-dark));
+      box-shadow:0 0 0 3px var(--gold),0 6px 14px rgba(11,74,125,.35);
+      transform:translateY(-2px) scale(1.06);
+    }
+    .nav-tab.active .nt-tx{color:var(--primary-dark);font-weight:800}
+    .nav-tab[data-sec="home"]{--tab-c:#dbeafe;--tab-b:#9cc2f0}
+    .nav-tab[data-sec="study"]{--tab-c:#d9f5ea;--tab-b:#8fd7b8}
+    .nav-tab[data-sec="uni"]{--tab-c:#e8e2fb;--tab-b:#b7a8ee}
+    .nav-tab[data-sec="career"]{--tab-c:#fde8cf;--tab-b:#f0bd82}
+    .nav-tab[data-sec="school"]{--tab-c:#fbdde6;--tab-b:#eda4bb}
+    .nav-tab[data-sec="contact"]{--tab-c:#d6f3f6;--tab-b:#86d2da}
+
+    /* Bottom shortcuts: circular buttons with label below */
+    .quick-row{gap:4px;padding:8px 10px 4px}
+    .quick-btn{
+      display:flex;flex-direction:column;align-items:center;gap:4px;
+      min-height:0;padding:0;border:none;background:transparent;border-radius:14px;white-space:nowrap;
+    }
+    .quick-btn:hover,.quick-btn:active{background:transparent}
+    .qb-ic{
+      width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:1.35rem;
+      background:linear-gradient(145deg,var(--qb1),var(--qb2));
+      border:2px solid #fff;box-shadow:0 0 0 1.5px var(--qb2),0 5px 12px rgba(11,74,125,.22),inset 0 1px 0 rgba(255,255,255,.5);
+      transition:transform .18s ease,box-shadow .18s ease;
+    }
+    .qb-tx{font-size:.74rem;font-weight:800;color:var(--primary-dark)}
+    .quick-btn:hover .qb-ic{transform:translateY(-3px) scale(1.05);box-shadow:0 0 0 1.5px var(--qb2),0 9px 16px rgba(11,74,125,.28),inset 0 1px 0 rgba(255,255,255,.5)}
+    .quick-btn:active .qb-ic{transform:scale(.93)}
+    .qb-home{--qb1:#cfe4fb;--qb2:#7fb2ea}
+    .qb-tracks{--qb1:#cdf2e3;--qb2:#78cfa9}
+    .qb-schol{--qb1:#fdeab8;--qb2:#e8b54a}
+    .qb-acc{--qb1:#e3dcfa;--qb2:#a592e6}
+    @media(max-width:380px){
+      .nav-tab .nt-ic{width:40px;height:40px;font-size:1.12rem}
+      .nav-tab .nt-tx{font-size:.62rem}
+      .qb-ic{width:44px;height:44px;font-size:1.2rem}
+      .qb-tx{font-size:.68rem}
+    }
+    @media(max-height:640px){
+      .nav-tab .nt-ic{width:38px;height:38px;font-size:1.05rem}
+      .qb-ic{width:38px;height:38px;font-size:1.05rem}
+    }
+    @media(min-width:1024px){
+      .app-shell .nav-tabs{padding:10px 14px 8px}
+      .app-shell .nav-tab .nt-ic{width:52px;height:52px;font-size:1.45rem}
+      .app-shell .nav-tab .nt-tx{font-size:.8rem}
+      .app-shell .qb-ic{width:54px;height:54px;font-size:1.5rem}
+      .app-shell .qb-tx{font-size:.82rem}
+    }
+  
+    /* ===== Merged shortcuts: all circular buttons live in the top bar ===== */
+    .nav-tabs,.app-shell .nav-tabs{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:8px 0;padding:8px 4px 7px}
+    .nav-tab{flex:0 0 20%;max-width:20%}
+    .nav-tab[data-sec="x-tracks"]{--tab-c:#cdf2e3;--tab-b:#78cfa9}
+    .nav-tab[data-sec="x-scholarships"]{--tab-c:#fdeab8;--tab-b:#e8b54a}
+    .nav-tab[data-sec="x-account"]{--tab-c:#e3dcfa;--tab-b:#a592e6}
+    .nav-tab .nt-tx{white-space:nowrap}
+    .nav-tab[data-sec="x-time"]{--tab-c:#ffe2d3;--tab-b:#f2a98a}
+    @media(min-width:700px){.nav-tab,.app-shell .nav-tab{flex:0 0 10%;max-width:10%}}
   </style>
 </head>
 <body>
@@ -1696,14 +1801,14 @@
         </div>
       </div>
       <div class="header-actions">
-        <button class="icon-btn fs-btn" id="fsBtn" onclick="cycleFontSize()" title="حجم الخط">Aa</button>
-        <button class="icon-btn visitor-badge" onclick="openModal('statsModal')" title="إحصائيات الزوار من جميع الأجهزة">
+        <button class="icon-btn fs-btn" id="fsBtn" onclick="cycleFontSize()" title="حجم الخط" aria-label="حجم الخط">Aa</button>
+        <button class="icon-btn visitor-badge" onclick="openModal('statsModal')" title="إحصائيات الزوار من جميع الأجهزة" aria-label="إحصائيات الزوار">
           <span>👥</span><span id="headerVisitorCount">...</span>
         </button>
-        <button class="icon-btn" onclick="openModal('qrModal')" title="رمز الاستجابة السريعة">
+        <button class="icon-btn" onclick="openModal('qrModal')" title="رمز الاستجابة السريعة" aria-label="رمز QR">
           <span>📱</span><span>QR</span>
         </button>
-        <button class="icon-btn" onclick="openModal('settingsModal')" title="تخصيص روابط المكتب">
+        <button class="icon-btn" onclick="openModal('settingsModal')" title="تخصيص روابط المكتب" aria-label="الإعدادات">
           <span>⚙️</span><span>الإعدادات</span>
         </button>
       </div>
@@ -1723,7 +1828,7 @@
         <span class="cb-icon">🏅</span>
         <div class="cb-ticker" id="cbTicker" aria-label="الإشراف والإعداد والشكر">
           <div class="cb-track" id="cbTrack">
-            <div class="cb-group"><span class="cb-item" dir="rtl"><b>الإشراف العام:</b> <span>أ. محمود عبدالحسيين الإسكافي</span></span><span class="cb-sep" aria-hidden="true">✦</span><span class="cb-item" dir="rtl"><b>المتابعة:</b> <span>أ. عادل أحمد جاسم</span></span><span class="cb-sep" aria-hidden="true">✦</span><span class="cb-item" dir="rtl"><b>المديرون المساعدون:</b> <span>أ. عادل أحمد جاسم • أ. وليد جاسم القلاف • أ. هاشم عبدالحميد الكوهجي</span></span><span class="cb-sep" aria-hidden="true">✦</span><span class="cb-item" dir="rtl"><b>الإعداد:</b> <span>أ. عبدالنبي منصور آل سعيد</span></span><span class="cb-sep" aria-hidden="true">✦</span><span class="cb-item" dir="rtl"><b>شكر خاص:</b> <span>أ. محمد خليل ابراهيم • أ. السيد مجيد باقر عبدالله</span></span><span class="cb-sep" aria-hidden="true">✦</span></div>
+            <div class="cb-group"><span class="cb-item" dir="rtl"><b>الإشراف العام:</b> <span>أ. محمود عبدالحسين الإسكافي</span></span><span class="cb-sep" aria-hidden="true">✦</span><span class="cb-item" dir="rtl"><b>المتابعة:</b> <span>أ. عادل أحمد جاسم</span></span><span class="cb-sep" aria-hidden="true">✦</span><span class="cb-item" dir="rtl"><b>المديرون المساعدون:</b> <span>أ. عادل أحمد جاسم • أ. وليد جاسم القلاف • أ. هاشم عبدالحميد الكوهجي</span></span><span class="cb-sep" aria-hidden="true">✦</span><span class="cb-item" dir="rtl"><b>الإعداد:</b> <span>أ. عبدالنبي منصور آل سعيد</span></span><span class="cb-sep" aria-hidden="true">✦</span><span class="cb-item" dir="rtl"><b>شكر خاص:</b> <span>أ. محمد خليل ابراهيم • أ. السيد مجيد باقر عبدالله</span></span><span class="cb-sep" aria-hidden="true">✦</span></div>
             <div class="cb-group" aria-hidden="true"><span class="cb-item" dir="rtl"><b>الإشراف العام:</b> <span>أ. محمود عبدالحسين الإسكافي</span></span><span class="cb-sep" aria-hidden="true">✦</span><span class="cb-item" dir="rtl"><b>المتابعة:</b> <span>أ. عادل أحمد جاسم</span></span><span class="cb-sep" aria-hidden="true">✦</span><span class="cb-item" dir="rtl"><b>المديرون المساعدون:</b> <span>أ. عادل أحمد جاسم • أ. وليد جاسم القلاف • أ. هاشم عبدالحميد الكوهجي</span></span><span class="cb-sep" aria-hidden="true">✦</span><span class="cb-item" dir="rtl"><b>الإعداد:</b> <span>أ. عبدالنبي منصور آل سعيد</span></span><span class="cb-sep" aria-hidden="true">✦</span><span class="cb-item" dir="rtl"><b>شكر خاص:</b> <span>أ. محمد خليل ابراهيم • أ. السيد مجيد باقر عبدالله</span></span><span class="cb-sep" aria-hidden="true">✦</span></div>
           </div>
         </div>
@@ -1742,10 +1847,14 @@
     <nav class="nav-tabs" id="navTabs" aria-label="الأقسام الرئيسية">
       <button type="button" class="nav-tab active" data-sec="home" onclick="handleTopic('home')"><span class="nt-ic">🏠</span><span class="nt-tx">الرئيسية</span></button>
       <button type="button" class="nav-tab" data-sec="study" onclick="handleTopic('sec_study')"><span class="nt-ic">🎓</span><span class="nt-tx">الدراسة</span></button>
+      <button type="button" class="nav-tab" data-sec="x-time" onclick="handleTopic('gpa')"><span class="nt-ic">⏰</span><span class="nt-tx">تنظيم الوقت</span></button>
       <button type="button" class="nav-tab" data-sec="uni" onclick="handleTopic('sec_uni')"><span class="nt-ic">🏛️</span><span class="nt-tx">الجامعات</span></button>
       <button type="button" class="nav-tab" data-sec="career" onclick="handleTopic('sec_career')"><span class="nt-ic">🧭</span><span class="nt-tx">المهن</span></button>
       <button type="button" class="nav-tab" data-sec="school" onclick="handleTopic('sec_school')"><span class="nt-ic">🏫</span><span class="nt-tx">مدرستي</span></button>
       <button type="button" class="nav-tab" data-sec="contact" onclick="handleTopic('sec_contact')"><span class="nt-ic">🤝</span><span class="nt-tx">تواصل</span></button>
+      <button type="button" class="nav-tab nt-tracks" data-sec="x-tracks" onclick="handleTopic('tracks')"><span class="nt-ic">📚</span><span class="nt-tx">المسارات</span></button>
+      <button type="button" class="nav-tab nt-schol" data-sec="x-scholarships" onclick="handleTopic('scholarships')"><span class="nt-ic">🏅</span><span class="nt-tx">البعثات</span></button>
+      <button type="button" class="nav-tab nt-acc" data-sec="x-account" onclick="handleTopic('account_help')"><span class="nt-ic">🔐</span><span class="nt-tx">الحساب</span></button>
     </nav>
 
     <!-- Chat Container -->
@@ -1753,12 +1862,6 @@
 
     <!-- Footer Input -->
     <footer class="footer-area">
-      <div class="quick-row" aria-label="اختصارات سريعة">
-        <button type="button" class="quick-btn" onclick="handleTopic('home')">🏠 الأقسام</button>
-        <button type="button" class="quick-btn" onclick="handleTopic('tracks')">📚 المسارات</button>
-        <button type="button" class="quick-btn" onclick="handleTopic('scholarships')">🏅 البعثات</button>
-        <button type="button" class="quick-btn" onclick="handleTopic('account_help')">🔐 الحساب</button>
-      </div>
       <form class="input-row" onsubmit="handleUserSubmit(event)">
         <input
           type="text"
@@ -2656,7 +2759,7 @@
           <h4>🧭 كيف تصل لما تحتاجه بسهولة؟</h4>
           <ul class="clean-list">
             <li><strong>⬆️ في أعلى الشاشة:</strong> أقسام جاهزة (الدراسة، الجامعات، المهن، مدرستي، التواصل). اضغط أي قسم لتظهر لك محاوره ومعلوماته المفيدة.</li>
-            <li><strong>⬇️ في أسفل الشاشة:</strong> اختصارات سريعة للأقسام والمسارات والبعثات وكلمة المرور.</li>
+            <li><strong>⬆️ في أعلى الشاشة:</strong> أزرار دائرية للأقسام والمسارات والبعثات وكلمة المرور.</li>
             <li><strong>🔎 اكتب اسم مهنة أو تخصص</strong> (مثل: تمريض، هندسة مدنية، قانون، برمجة) وأعطيك مقدمة عنه والجامعات التي تدرّسه وتكلفته.</li>
             <li><strong>✍️ أو اكتب سؤالك مباشرة</strong> كأنك تسأل مرشدك، وسأجيبك بأبسط شكل.</li>
           </ul>
