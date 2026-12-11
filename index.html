@@ -1784,6 +1784,18 @@
     .nav-tab .nt-tx{white-space:nowrap}
     .nav-tab[data-sec="x-time"]{--tab-c:#ffe2d3;--tab-b:#f2a98a}
     @media(min-width:700px){.nav-tab,.app-shell .nav-tab{flex:0 0 10%;max-width:10%}}
+  
+    /* ===== Desktop: full-screen layout ===== */
+    @media (min-width:1024px){
+      body{display:block;background:#fff}
+      .app-shell{max-width:none !important;width:100vw !important;height:100dvh !important;border-radius:0 !important;box-shadow:none}
+      .app-shell .chat-container{padding:26px clamp(40px,6vw,140px) 30px}
+      .app-shell .footer-area{padding:12px clamp(40px,6vw,140px) 18px}
+      .app-shell .msg-row:not(.user){width:100%;max-width:100%}
+    }
+    @media (min-width:1280px){
+      .app-shell .sec-grid{grid-template-columns:repeat(3,1fr)}
+    }
   </style>
 </head>
 <body>
