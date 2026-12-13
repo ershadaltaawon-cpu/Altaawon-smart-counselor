@@ -1472,7 +1472,136 @@
 
   <!-- Printable Study Schedule Area -->
   <div id="printScheduleArea"></div>
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
 
+function formatInlineMarkdown(text) {
+  return escapeHtml(text)
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*(.+?)\*/g, "<em>$1</em>");
+}
+
+function formatMarkdownToHtml(rawText) {
+  if (!rawText) return "";
+
+  const lines = String(rawText).replace(/\r\n/g, "\n").split("\n");
+  let html = "";
+  let inUl = false;
+  let tableRows = [];
+
+  const closeList = () => {
+    if (inUl) {
+      html += "</ul>";
+      inUl = false;
+    }
+  };
+
+  const flushTable = () => {
+    if (tableRows.length === 0) return;
+
+    const parsedRows = tableRows
+      .map((row) =>
+        row
+          .trim()
+          .replace(/^\|/, "")
+          .replace(/\|$/, "")
+          .split("|")
+          .map((cell) => cell.trim())
+      )
+      .filter((cells) => cells.length > 0);
+
+    // تجاهل صف الفاصل مثل | --- | --- |
+    const dataRows = parsedRows.filter(
+      (cells) => !cells.every((c) => /^:?-{2,}:?$/.test(c))
+    );
+
+    if (dataRows.length > 0) {
+      html += '<div class="table-wrap"><table class="bot-table">';
+      html += "<thead><tr>";
+      dataRows[0].forEach((headerCell) => {
+        html += `<th>${formatInlineMarkdown(headerCell)}</th>`;
+      });
+      html += "</tr></thead>";
+
+      if (dataRows.length > 1) {
+        html += "<tbody>";
+        for (let i = 1; i < dataRows.length; i++) {
+          html += "<tr>";
+          dataRows[i].forEach((cell) => {
+            html += `<td>${formatInlineMarkdown(cell)}</td>`;
+          });
+          html += "</tr>";
+        }
+        html += "</tbody>";
+      }
+
+      html += "</table></div>";
+    }
+
+    tableRows = [];
+  };
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim();
+
+    // صف جدول
+    if (/^\|.*\|$/.test(line)) {
+      closeList();
+      tableRows.push(line);
+      continue;
+    } else {
+      flushTable();
+    }
+
+    // سطر فارغ
+    if (!line) {
+      closeList();
+      continue;
+    }
+
+    // خط فاصل ---
+    if (/^-{3,}$/.test(line)) {
+      closeList();
+      html += "<hr class='bot-divider'>";
+      continue;
+    }
+
+    // عناوين # أو ## أو ### أو ####
+    const headingMatch = line.match(/^(#{1,4})\s+(.*)$/);
+    if (headingMatch) {
+      closeList();
+      const level = headingMatch[1].length;
+      const tag = level <= 2 ? "h3" : "h4";
+      html += `<${tag} class="bot-heading">${formatInlineMarkdown(headingMatch[2])}</${tag}>`;
+      continue;
+    }
+
+    // عناصر قائمة نقطية * أو -
+    const bulletMatch = line.match(/^[\*\-]\s+(.*)$/);
+    if (bulletMatch) {
+      if (!inUl) {
+        html += "<ul class='bot-list'>";
+        inUl = true;
+      }
+      html += `<li>${formatInlineMarkdown(bulletMatch[1])}</li>`;
+      continue;
+    }
+
+    // فقرة عادية
+    closeList();
+    html += `<p class="bot-paragraph">${formatInlineMarkdown(line)}</p>`;
+  }
+
+  flushTable();
+  closeList();
+
+  return html;
+}
   <script>
     /* ======================== 1. CONFIGURATION & TOAST ======================== */
     const DEFAULT_CONFIG = {
